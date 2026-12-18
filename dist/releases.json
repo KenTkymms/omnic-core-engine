@@ -1,0 +1,14 @@
+{
+  "version": "1.0.1",
+  "channel": "experimental",
+  "latest": "1.0.1",
+  "updatedAt": "2026-12-18",
+  "stable": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "note": "首个稳定正式版（星仪双形态、三通道自愈入口、2次右滑解锁）",
+      "file": "./versions/v1.0.0.min.js"
+    }
+  ]
+}
