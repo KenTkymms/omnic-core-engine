@@ -1,11 +1,11 @@
 {
-  "display_name": "智械核芯 · 星仪重铸引擎 (实验分支)",
+  "display_name": "智械核芯 · 星仪重铸引擎 (实验室分支)",
   "loading_order": 90,
   "requires": [],
   "optional": [],
   "js": "dist/core.min.js",
   "author": "KenTkymms",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "homePage": "https://github.com/KenTkymms/omnic-core-engine",
   "auto_update": true,
   "hooks": {
