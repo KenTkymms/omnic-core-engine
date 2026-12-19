@@ -1,0 +1,23 @@
+{
+  "version": "1.0.2",
+  "channel": "stable",
+  "latest": "1.0.2",
+  "updatedAt": "2026-12-19",
+  "experimental": [],
+  "stable": [
+    {
+      "version": "1.0.2",
+      "date": "2026-12-19",
+      "note": "模块化分层与双向版本切换正式版",
+      "channel": "stable",
+      "file": "./engine/runtime.min.js"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-19",
+      "note": "正式版",
+      "channel": "stable",
+      "file": "./versions/v1.0.0.min.js"
+    }
+  ]
+}
