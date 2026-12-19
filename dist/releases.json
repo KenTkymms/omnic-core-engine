@@ -1,16 +1,23 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "channel": "stable",
-  "latest": "2.0.0",
+  "latest": "2.0.1",
   "updatedAt": "2026-12-19",
   "experimental": [],
   "stable": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-19",
+      "note": "零卡顿深度提速正式版：根除同步回流、延迟校准与冗余监听开销",
+      "channel": "stable",
+      "file": "./engine/runtime.min.js"
+    },
     {
       "version": "2.0.0",
       "date": "2026-12-19",
       "note": "2.0 里程碑正式版：深度管线加速、双锚点返回、长列表校准、可选静态壁纸与真机深度兼容",
       "channel": "stable",
-      "file": "./engine/runtime.min.js"
+      "file": "./versions/v2.0.0.min.js"
     },
     {
       "version": "1.0.4",
@@ -18,13 +25,6 @@
       "note": "GPU合成器分层接力平滑定位与新楼层异步解码正式版",
       "channel": "stable",
       "file": "./versions/v1.0.4.min.js"
-    },
-    {
-      "version": "1.0.3",
-      "date": "2026-12-19",
-      "note": "双向版本切换与移动端滚屏顺滑深度优化正式版",
-      "channel": "stable",
-      "file": "./versions/v1.0.3.min.js"
     }
   ]
 }
