@@ -1,18 +1,25 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "channel": "experimental",
-  "latest": "1.0.3",
+  "latest": "1.0.4",
   "updatedAt": "2026-12-19",
   "experimental": [
     {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "date": "2026-12-19",
-      "note": "双向实验/正式版本切换与移动端滚屏顺滑深度优化",
+      "note": "融合GPU合成器分层接力平滑定位与新楼层异步解码优化",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-19",
+      "note": "双向版本切换与移动端滚屏顺滑深度优化正式版",
+      "channel": "stable",
+      "file": "./versions/v1.0.3.min.js"
+    },
     {
       "version": "1.0.2",
       "date": "2026-12-19",
