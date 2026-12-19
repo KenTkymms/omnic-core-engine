@@ -1,18 +1,25 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "channel": "experimental",
-  "latest": "1.0.4",
+  "latest": "1.0.5",
   "updatedAt": "2026-12-19",
   "experimental": [
     {
-      "version": "1.0.4",
+      "version": "1.0.5",
       "date": "2026-12-19",
-      "note": "融合GPU合成器分层接力平滑定位与新楼层异步解码优化",
+      "note": "新增深度管线加速栏目：下拉分页快搜、重型表单键盘防抖、隐藏面板合帧与宏存盘快通路",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
+    {
+      "version": "1.0.4",
+      "date": "2026-12-19",
+      "note": "GPU合成器分层接力平滑定位与新楼层异步解码正式版",
+      "channel": "stable",
+      "file": "./versions/v1.0.4.min.js"
+    },
     {
       "version": "1.0.3",
       "date": "2026-12-19",
@@ -26,13 +33,6 @@
       "note": "模块化分层与双向版本切换正式版",
       "channel": "stable",
       "file": "./versions/v1.0.2.min.js"
-    },
-    {
-      "version": "1.0.0",
-      "date": "2026-12-19",
-      "note": "正式版",
-      "channel": "stable",
-      "file": "./versions/v1.0.0.min.js"
     }
   ]
 }
