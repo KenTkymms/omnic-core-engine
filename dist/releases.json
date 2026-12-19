@@ -1,13 +1,30 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "channel": "experimental",
-  "latest": "1.0.2",
-  "updatedAt": "2026-12-18",
+  "latest": "1.0.3",
+  "updatedAt": "2026-12-19",
+  "experimental": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-19",
+      "note": "双向实验/正式版本切换与移动端滚屏顺滑深度优化",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js"
+    }
+  ],
   "stable": [
+    {
+      "version": "1.0.2",
+      "date": "2026-12-19",
+      "note": "模块化分层与双向版本切换正式版",
+      "channel": "stable",
+      "file": "./versions/v1.0.2.min.js"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-19",
       "note": "正式版",
+      "channel": "stable",
       "file": "./versions/v1.0.0.min.js"
     }
   ]
