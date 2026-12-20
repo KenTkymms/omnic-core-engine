@@ -56,11 +56,6 @@ dist/
 - **样式表与 `:has()` 雷达**：点击按需扫描全页 `<style>` 规则数、`:has()` 数量与毛玻璃大户 Top 5，快速揪出拖慢渲染的重型主题或插件样式。
 - **扩展配置体积雷达 & 智能体检建议**：毫秒级估算超大扩展配置（如 `quickReplyV2`、`tavern_helper`），并结合 `streaming_fps`、自定义 CSS 体积与 TT 原生设置，直接给出可落地的调优建议。
 
-## 快捷键与安全逃生
-- **唤出 / 恢复**：聊天输入 `/omnic` 打开面板，`/omnic orb` 恢复悬浮球，`/omnic latest` 恢复最新版。
-- **关闭面板**：点击遮罩空白处、按键盘 `ESC` 或移动端返回手势。
-- **安全模式跳过**：在页面网址末尾追加 `?omnic_safe=1` 临时跳过加载。
-
 ## 版权与使用声明
 Copyright © 2026 **KenTkymms**. All Rights Reserved.  
 本项目仅供个人非商业使用，未经许可禁止去名二改、换壳搬运或用于任何商业售卖，详见 [LICENSE](https://www.google.com/search?q=.%2FLICENSE)。
