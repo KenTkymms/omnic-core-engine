@@ -1,0 +1,30 @@
+{
+  "version": "3.1.2",
+  "channel": "stable",
+  "latest": "3.1.2",
+  "updatedAt": "2026-12-20",
+  "experimental": [],
+  "stable": [
+    {
+      "version": "3.1.2",
+      "date": "2026-12-20",
+      "note": "v3.1.2 稳定提速诊断版：基于 lab v3.1.1 全面减负（黑匣子 20s 节流落盘 + 60s 心跳降频 + 零热路径 DOM 遍历），新增遥测面板 localStorage 存储体检、超限预警、一键清理第三方缓存日志与单条二次确认删除",
+      "channel": "stable",
+      "file": "./engine/runtime.min.js"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-19",
+      "note": "零卡顿深度提速正式版：根除同步回流、延迟校准与冗余监听开销",
+      "channel": "stable",
+      "file": "./versions/v2.0.1.min.js"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-19",
+      "note": "2.0 里程碑正式版：深度管线加速、双锚点返回、长列表校准与可选静态壁纸",
+      "channel": "stable",
+      "file": "./versions/v2.0.0.min.js"
+    }
+  ]
+}
