@@ -1,0 +1,30 @@
+{
+  "version": "3.2.0",
+  "channel": "stable",
+  "latest": "3.2.0",
+  "updatedAt": "2026-12-20",
+  "experimental": [],
+  "stable": [
+    {
+      "version": "3.2.0",
+      "date": "2026-12-20",
+      "note": "v3.2.0 零负担全闭环正式版：正式版黑匣子改为默认关闭按需开启（平时零监听零落盘）并根治满盘重复重试 Bug；新增遥测 localStorage 超限预警与白名单一键清缓存/单条二次确认删除、按需 CSS/:has() 样式大户雷达、智能体检建议与 ST/TT 双端弹窗根节点自适应居中",
+      "channel": "stable",
+      "file": "./engine/runtime.min.js"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-19",
+      "note": "零卡顿深度提速正式版：根除同步回流、延迟校准与冗余监听开销",
+      "channel": "stable",
+      "file": "./versions/v2.0.1.min.js"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-19",
+      "note": "2.0 里程碑正式版：深度管线加速、双锚点返回、长列表校准与可选静态壁纸",
+      "channel": "stable",
+      "file": "./versions/v2.0.0.min.js"
+    }
+  ]
+}
