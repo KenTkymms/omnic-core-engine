@@ -3,15 +3,7 @@
   "channel": "stable",
   "latest": "3.2.0",
   "updatedAt": "2026-12-22",
-  "experimental": [
-    {
-      "version": "3.2.0-lab",
-      "date": "2026-12-22",
-      "note": "v3.2.0 实验分支：移动端 OOM 阈值收紧、核弹卡纯 CSS 一键脱壳、遥测元凶禁用与扩展配置穿透瘦身、切卡延迟空闲轻清场",
-      "channel": "experimental",
-      "file": "./engine/experimental-runtime.min.js"
-    }
-  ],
+  "experimental": [],
   "stable": [
     {
       "version": "3.2.0",
