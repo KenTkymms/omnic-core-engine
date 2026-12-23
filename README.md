@@ -61,13 +61,6 @@ dist/
 - **关闭面板**：点击遮罩空白处、按键盘 `ESC` 或移动端返回手势。
 - **安全模式跳过**：在页面网址末尾追加 `#astro-off` 临时跳过启动。
 
-## 致谢与参考
-本项目在酒馆移动端性能优化思路、离屏渲染保护与多扩展共存让权规范上，参考并受益于社区多个优秀开源项目的探索，特此致谢：
-- **[ST-LightBoat（轻舟）](https://github.com/3577241779/ST-LightBoat)**（MIT License）
-- **[Better Tavern UI](https://github.com/sjuasie/better-tavern-ui)**
-- **[worldbook-organizer](https://github.com/Mio-Ame/worldbook-organizer)**、**[LittleWhiteBox](https://github.com/RT15548/LittleWhiteBox)** 与 **[tavern-selection-helper](https://github.com/m61-oss/tavern-selection-helper)**
-- **ST-Mate** 及 SillyTavern / TauriTavern 开源社区开发者
-
 ## 版权与使用声明
 Copyright © 2026 **KenTkymms**. All Rights Reserved.  
 本项目仅供个人非商业使用，未经许可禁止去名二改、换壳搬运或用于任何商业售卖，详见 [LICENSE](./LICENSE)。
