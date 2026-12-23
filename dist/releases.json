@@ -1,14 +1,14 @@
 {
-  "version": "3.4.5",
+  "version": "3.4.7",
   "channel": "stable",
-  "latest": "3.4.5",
-  "updatedAt": "2026-12-23",
+  "latest": "3.4.7",
+  "updatedAt": "2026-12-24",
   "experimental": [],
   "stable": [
     {
-      "version": "3.4.5",
-      "date": "2026-12-23",
-      "note": "v3.4.5 正式版 TT 完美收口：为预设条目搜索（pm_sync）与世界书作用域栏（wi_sync）升级 0/120/450/1000ms 多阶懒加载补检（带抽屉开启态与第三方让路守卫，挂载成功即零开销跳过），彻底解决低端机或超大预设下 TT 首次打开面板慢于 120ms 时搜索栏偶发漏挂的边缘问题。",
+      "version": "3.4.7",
+      "date": "2026-12-24",
+      "note": "v3.4.7 正式版（由真机顺滑验证的 v3.4.7 LAB 同步）：新增 worldbook-organizer 精确避让与第三方沉浸阅读 O(1) 避让、pm_sync/wi_sync 重试定时器生命周期收口、移除 2 处死 CSS 类名写入、移动端诊断导出升级 octet-stream/15s 回收与 navigator.share 兜底，无全文档扫描与多帧回流。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
