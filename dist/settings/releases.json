@@ -1,13 +1,13 @@
 {
-  "version": "3.5.1",
+  "version": "3.5.3",
   "channel": "experimental",
   "latest": "3.5.3",
   "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.5.1",
+      "version": "3.5.3",
       "date": "2026-12-24",
-      "note": "v3.5.1 LAB：深度管线加速新增「localStorage 等值写入短路」（0 内存缓存、原生读校验、100% 强一致、TT/ST 通吃），并补齐深卸载图片恢复 decoding=async 与神经清道夫 1 秒防连点冷却。",
+      "note": "v3.5.3 LAB：全分区深度体验升级（离屏视频硬件解码真释放、切后台防杀进程瘦身、长 Markdown 表格零回流折叠、草稿防丢、滑屏收键盘、断点续读胶囊、防连点重发、流式断流 45s 提醒与正文极速换行）+ 悬浮球松手抖动与遮罩残留热修复。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
