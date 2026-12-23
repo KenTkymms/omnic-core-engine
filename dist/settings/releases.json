@@ -1,38 +1,24 @@
 {
-  "version": "3.3.9",
+  "version": "3.4.5",
   "channel": "experimental",
-  "latest": "3.3.9",
+  "latest": "3.4.5",
   "updatedAt": "2026-12-23",
   "experimental": [
     {
-      "version": "3.3.9",
+      "version": "3.4.5",
       "date": "2026-12-23",
-      "note": "v3.3.9 LAB 顺手工具增量包（全部默认关闭、全量插件避让、完整 TT 适配）：新增「三连击正文编辑」（兼容 blockAutoFocus 焦点放行、沉浸阅读防闪联动、TT ER/前端卡/思维链排除）、新增「预设条目搜索」（过滤态锁拖拽、中文 IME 防抖、列表重绘保活、自动避让外部搜索框）、新增「世界书归属状态栏」（全局/角色主书与附加书/群聊/聊天书/人设书只读标识与一键跳书，适配 jQuery/Select2 与 TT 抽屉栏）；顺手补全沉浸阅读对 TT ER 与 .TH-render 卡片的点击避让。",
+      "note": "v3.4.5 LAB 与正式版完全同步：含顶栏包含块美化兼容、pm_check 嵌套父节点修复、qn() 子模块 try/catch 隔离，以及 pm_sync/wi_sync 0/120/450/1000ms TT 懒加载多阶补检。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
     {
-      "version": "3.3.4",
+      "version": "3.4.5",
       "date": "2026-12-23",
-      "note": "v3.3.4 紧急热修：移除世界书等内层列表容器上的 overscroll-behavior-y: contain，彻底修复移动端触摸世界书中间区域无法滑动的问题。",
+      "note": "v3.4.5 正式版 TT 完美收口",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
-    },
-    {
-      "version": "2.0.1",
-      "date": "2026-12-19",
-      "note": "零卡顿深度提速正式版：根除同步回流、延迟校准与冗余监听开销",
-      "channel": "stable",
-      "file": "./versions/v2.0.1.min.js"
-    },
-    {
-      "version": "2.0.0",
-      "date": "2026-12-19",
-      "note": "2.0 里程碑正式版：深度管线加速、双锚点返回、长列表校准与可选静态壁纸",
-      "channel": "stable",
-      "file": "./versions/v2.0.0.min.js"
     }
   ]
 }
