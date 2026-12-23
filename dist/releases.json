@@ -1,14 +1,14 @@
 {
-  "version": "3.3.4",
+  "version": "3.4.0",
   "channel": "stable",
-  "latest": "3.3.4",
+  "latest": "3.4.0",
   "updatedAt": "2026-12-23",
   "experimental": [],
   "stable": [
     {
-      "version": "3.3.4",
+      "version": "3.4.0",
       "date": "2026-12-23",
-      "note": "v3.3.4 紧急热修：移除 v3.3.3 在世界书/角色库/提示词等内层列表容器上新增的 overscroll-behavior-y: contain 规则，彻底修复移动端触摸世界书中间区域无法滑动、只能拖右侧滚动条的问题。",
+      "note": "v3.4.0 里程碑正式版：新增核心必开基座(14项只读托管)、移动端顺手工具(三连击编辑防跳屏/沉浸阅读动态底栏/预设搜索/世界书归属栏/深夜压暗，桌面端自动锁定纯手机项)、jqFxOff/离屏显存与破图熔断、ST-LightBoat 协同避让；彻底修复顶栏插头/世界书等抽屉点击无响应(移除顶栏 will-change 包含块与闭合抽屉 content-visibility 隐患，抽屉直出稳态 1ms)。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
