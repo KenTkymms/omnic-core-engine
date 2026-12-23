@@ -1,22 +1,22 @@
 {
-  "version": "3.3.3",
+  "version": "3.3.5",
   "channel": "experimental",
-  "latest": "3.3.3",
+  "latest": "3.3.5",
   "updatedAt": "2026-12-23",
   "experimental": [
     {
-      "version": "3.3.3",
+      "version": "3.3.5",
       "date": "2026-12-23",
-      "note": "v3.3.3 LAB：基于 v3.3.2 分支精简合并 3 组同源开关（图像与头像惰性解码、移动端键盘与 Resize 护盾、ST 底层防漏护盾）；新增离屏 SVG/动效精准冻帧（0 通配符开销）、历史思维链自动收起、重型文本框拼写检查熔断、原生重型抽屉防穿透滚动、按需 DOM 内存雷达 + 0 开销单轮耗时探针、以及 TT WebView 适配版配置一键导出/导入。",
+      "note": "v3.3.5 LAB：新增「核心必开基座（只读托管）」独立分区，将 14 项零副作用底层护盾归并只读常驻防误关（支持 4 秒内连按 2 次强制关闭排错）；新增隐形 GPU 滤镜与废图层剥离（SVG 滤镜/混合模式/历史 will-change）、长文 HarfBuzz 极速字形整形、闭合百卡抽屉图片显存回收；无感补齐非尾 2 楼 iframe 懒加载、audio 断缓冲与 QR 列表虚拟化。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
     {
-      "version": "3.3.2",
+      "version": "3.3.4",
       "date": "2026-12-23",
-      "note": "v3.3.2 正式版：修复正式版顶栏误显示 LAB 标识的问题（按稳定/实验通道自动区分）；全量 49 项开关升级「关态讲用途 / 开态讲已生效状态」双文案，点击原地瞬切零重绘零跳动。",
+      "note": "v3.3.4 紧急热修：移除世界书等内层列表容器上的 overscroll-behavior-y: contain，彻底修复移动端触摸世界书中间区域无法滑动的问题。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
