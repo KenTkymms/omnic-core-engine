@@ -1,4 +1,4 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.4.7`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.4.9`
 
 面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端的**零侵入高性能流畅引擎**——采用「引擎 / 美化 / 基本设置」模块化分层架构，以「纯事件驱动、平时零监控负担、零强制同步回流（FSL）、全生态智能让权」为核心准则，内置双形态星仪控制台、五维按需性能遥测与离线版本回退。
 
@@ -13,7 +13,7 @@ https://github.com/KenTkymms/omnic-core-engine
 
 3. 安装完成后刷新或重启一次即可自动启用；支持在扩展管理器内一键更新，禁用或卸载时自动清理全部 DOM、样式与类名，零残留。
 
-- **正式版分支（`main` · 当前 `v3.4.7`）**：经过 TT 真机顺滑验证，默认关闭后台黑匣子监控，日常聊天零监控开销，需要排查卡顿时可在「遥测」页一键开启。
+- **正式版分支（`main` · 当前 `v3.4.9`）**：经过 TT 真机顺滑验证，默认关闭后台黑匣子监控，日常聊天零监控开销，需要排查卡顿时可在「遥测」页一键开启。
 - **实验室分支（`lab`）**：用于前沿性能实验与默认常驻黑匣子采样的测试分支；在扩展管理列表中点 **切换分支（Branch）** 即可自由切换。
 
 ## 模块化分层结构 (`dist/`)
@@ -29,8 +29,8 @@ dist/
 ├── settings/
 │   └── releases.min.js       # 版本元数据模块
 └── versions/                 # 历史正式版离线快照（支持一键热切换回滚）
-    ├── v3.4.5.min.js
-    └── v3.4.4.min.js
+    ├── v3.4.8.min.js
+    └── v3.4.7.min.js
 ```
 
 ## 核心特性
@@ -61,17 +61,32 @@ dist/
 - **关闭面板**：点击遮罩空白处、按键盘 `ESC` 或移动端返回手势。
 - **安全模式跳过**：在页面网址末尾追加 `#astro-off` 临时跳过启动。
 
+## 致谢与参考
+本项目在酒馆移动端性能优化思路、离屏渲染保护与多扩展共存让权规范上，参考并受益于社区多个优秀开源项目的探索，特此致谢：
+- **[ST-LightBoat（轻舟）](https://github.com/3577241779/ST-LightBoat)**（MIT License）
+- **[Better Tavern UI](https://github.com/sjuasie/better-tavern-ui)**
+- **[worldbook-organizer](https://github.com/Mio-Ame/worldbook-organizer)** 与 **[LittleWhiteBox](https://github.com/RT15548/LittleWhiteBox)**
+- **ST-Mate** 及 SillyTavern / TauriTavern 开源社区开发者
+
 ## 版权与使用声明
 Copyright © 2026 **KenTkymms**. All Rights Reserved.  
 本项目仅供个人非商业使用，未经许可禁止去名二改、换壳搬运或用于任何商业售卖，详见 [LICENSE](./LICENSE)。
 
 ## 版本记录
 
+### `v3.4.9`（2026-12-24 · 正式版）
+- **悬浮球三级救命手势（无冲突应急刷新）**：保留短按打开控制台与 `0.9s` 长按脱壳降温，新增继续按住 **`5s` 倒计时提示** → **`8s` 强制刷新页面 / TT酒馆**（位移取消阈值放宽至 `12px`，不依赖总开关，覆盖 `pointerdown` / `pointermove` / `ga()` / `lostpointercapture` / `click` / 切后台 / `destroy()` 全部 7 条退出路径）。
+- **回退归档同步滚动**：控制台回退槽位更新为 **`3.4.9` → `3.4.8` → `3.4.7`**，内置 `dist/versions/v3.4.8.min.js` 与 `dist/versions/v3.4.7.min.js` 离线快照。
+
+### `v3.4.8`（2026-12-24 · 正式版）
+- **面板内置检查更新与直更闭环**：「版本切换」新增按需 **「检查更新」**（拉取当前通道远端 `releases.json`，平时零后台轮询）、宿主扩展直更按钮（SillyTavern 走 `/api/extensions/update`，TT 不支持时优雅降级提示前往扩展管理器更新），以及 **「更新后自动刷新页面」** 开关（带 AI 流式生成防误刷保护与手动 **「立即刷新」** 按钮）。
+- **回退归档同步滚动**：控制台回退槽位更新为 **`3.4.8` → `3.4.7` → `3.4.5`**，内置 `dist/versions/v3.4.7.min.js` 与 `dist/versions/v3.4.5.min.js` 离线快照。
+
 ### `v3.4.7`（2026-12-24 · 正式版）
 - **第三方插件精确避让**：世界书作用域栏新增 `worldbook-organizer` 精确避让（`[data-wbo-defer-group]` / `.wbo-group-body-deferred`）；移动端沉浸阅读新增纯 `O(1)` 外部沉浸模式避让检测（仅检查 `html`/`body` 标记与 `#lwb-immersive-bar`），零全文档扫描开销。
 - **生命周期与热路径收口**：`pm_sync` / `wi_sync` 延迟重试定时器改为受控数组并在关闭抽屉/卸载时统一清理；移除 `qn()` 中 2 处死 CSS 类名写入（`st-oce-has-tt-panel-rt`、`st-oce-has-stmate-turbo`）；预设搜索保持单帧一次性更新以消除多帧布局抖动。
 - **移动端诊断导出增强**：升级为 `application/octet-stream` 下载、15 秒 `revokeObjectURL` 回收并追加 `navigator.share` 兜底。
-- **版本回退归档补齐**：同步更新 `releases.json` / `releases.min.js`，内置 **`v3.4.5`** 与 **`v3.4.4`** 离线回退快照（移除过期 `2.0.1` / `2.0.0` 记录），控制台支持 **`3.4.7` → `3.4.5` → `3.4.4`** 一键切换。
+- **版本回退归档补齐**：同步更新 `releases.json` / `releases.min.js`，内置 **`v3.4.7`** 与 **`v3.4.5`** 离线回退快照，控制台支持 **`3.4.8` → `3.4.7` → `3.4.5`** 一键切换。
 
 ### `v3.4.5`（2026-12-23 · 正式版）
 - 预设条目搜索（`pm_sync`）与世界书作用域栏（`wi_sync`）升级 `0 / 120 / 450 / 1000ms` 多阶懒加载补检，解决超大预设或低端机在 TT 首次打开面板慢于 120ms 时搜索栏偶发漏挂的边缘问题。
