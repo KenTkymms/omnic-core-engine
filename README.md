@@ -64,9 +64,7 @@ dist/
 ## 致谢与参考
 本项目在酒馆移动端性能优化思路、离屏渲染保护与多扩展共存让权规范上，参考并受益于社区多个优秀开源项目的探索，特此致谢：
 - **[ST-LightBoat（轻舟）](https://github.com/3577241779/ST-LightBoat)**（MIT License）
-- **[Better Tavern UI](https://github.com/sjuasie/better-tavern-ui)**
-- **[worldbook-organizer](https://github.com/Mio-Ame/worldbook-organizer)** 与 **[LittleWhiteBox](https://github.com/RT15548/LittleWhiteBox)**
-- **ST-Mate** 及 SillyTavern / TauriTavern 开源社区开发者
+SillyTavern / TauriTavern 开源社区开发者
 
 ## 版权与使用声明
 Copyright © 2026 **KenTkymms**. All Rights Reserved.  
