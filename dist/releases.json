@@ -1,14 +1,14 @@
 {
-  "version": "3.4.2",
+  "version": "3.4.5",
   "channel": "stable",
-  "latest": "3.4.2",
+  "latest": "3.4.5",
   "updatedAt": "2026-12-23",
   "experimental": [],
   "stable": [
     {
-      "version": "3.4.2",
+      "version": "3.4.5",
       "date": "2026-12-23",
-      "note": "v3.4.2 正式版抽屉兼容清扫：从软键盘瞬切保护（st-oce-ime-shifting）中移除 .drawer-content 的 transition: none !important 覆写，彻底消除收起键盘后 220ms 窗口内点顶栏抽屉可能撞车的隐患；同步清理 qn() 中已废弃的 st-oce-tt-fast-drawers 死类名切换（保留卸载兜底清理）。",
+      "note": "v3.4.5 正式版 TT 完美收口：为预设条目搜索（pm_sync）与世界书作用域栏（wi_sync）升级 0/120/450/1000ms 多阶懒加载补检（带抽屉开启态与第三方让路守卫，挂载成功即零开销跳过），彻底解决低端机或超大预设下 TT 首次打开面板慢于 120ms 时搜索栏偶发漏挂的边缘问题。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
