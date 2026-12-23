@@ -1,13 +1,13 @@
 {
-  "version": "3.3.8",
+  "version": "3.3.9",
   "channel": "experimental",
-  "latest": "3.3.8",
+  "latest": "3.3.9",
   "updatedAt": "2026-12-23",
   "experimental": [
     {
-      "version": "3.3.8",
+      "version": "3.3.9",
       "date": "2026-12-23",
-      "note": "v3.3.8 LAB 文案修正：明确「切后台静音保活（bgAudioKeepAlive）」双态说明——标注该开关仅适用手机浏览器且不抗系统级冻网，TT Android WebView 下请以客户端前台通知保活、电池无限制或小窗挂起为准。",
+      "note": "v3.3.9 LAB 顺手工具增量包（全部默认关闭、全量插件避让、完整 TT 适配）：新增「三连击正文编辑」（兼容 blockAutoFocus 焦点放行、沉浸阅读防闪联动、TT ER/前端卡/思维链排除）、新增「预设条目搜索」（过滤态锁拖拽、中文 IME 防抖、列表重绘保活、自动避让外部搜索框）、新增「世界书归属状态栏」（全局/角色主书与附加书/群聊/聊天书/人设书只读标识与一键跳书，适配 jQuery/Select2 与 TT 抽屉栏）；顺手补全沉浸阅读对 TT ER 与 .TH-render 卡片的点击避让。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
