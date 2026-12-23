@@ -1,13 +1,13 @@
 {
-  "version": "3.3.6",
+  "version": "3.3.7",
   "channel": "experimental",
-  "latest": "3.3.6",
+  "latest": "3.3.7",
   "updatedAt": "2026-12-23",
   "experimental": [
     {
-      "version": "3.3.6",
+      "version": "3.3.7",
       "date": "2026-12-23",
-      "note": "v3.3.6 LAB：新增「jQuery 主线程 76Hz 动画旁路（jqFxOff）」可选开关（世界书/抽屉/弹窗 0ms 秒开）；新增 9 项零开关 TT 底层静默加固——TT Android 后台保活与移动端全屏遮罩双态 WAAPI 冻结、TT bounded 批量挂载与冷启动 240ms 尾节流让路窗、ER 占位符隔离、高频 Swipe 防抖并修复复用楼层媒体漏扫老坑、展开态思维链流式重排隔离、TT OLED 隐藏壁纸纹理卸载、整楼移除重型 Canvas 显存归零与真隐藏幽灵焦点清理、gpuFilterLayerStrip 遮罩补盲、TT bounded 跨域外链死图 404 会话熔断；同步补齐轻舟 ST-LightBoat v0.5.0 新版 DOM 标记识别。",
+      "note": "v3.3.7 LAB 热修：彻底移除 v3.3.6 中导致进房/翻页架空懒加载的 240ms 延迟队列与开抽屉触发全树重算的 JS 动画遍历（改回纯 CSS 零开销切换）；完整保留 jqFxOff（jQuery 76Hz 动画旁路）、Swipe 复用楼层媒体修复、展开态思维链隔离、TT OLED 隐藏壁纸卸载、ER 占位符隔离、整楼 Canvas 显存归零与幽灵焦点清理、gpuFilterLayerStrip 遮罩补盲、TT bounded 跨域死图 404 熔断及轻舟 v0.5.0 识别。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
