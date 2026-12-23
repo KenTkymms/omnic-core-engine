@@ -1,14 +1,22 @@
 {
-  "version": "3.2.0",
-  "channel": "stable",
-  "latest": "3.2.0",
-  "updatedAt": "2026-12-22",
-  "experimental": [],
+  "version": "3.3.3",
+  "channel": "experimental",
+  "latest": "3.3.3",
+  "updatedAt": "2026-12-23",
+  "experimental": [
+    {
+      "version": "3.3.3",
+      "date": "2026-12-23",
+      "note": "v3.3.3 LAB：基于 v3.3.2 分支精简合并 3 组同源开关（图像与头像惰性解码、移动端键盘与 Resize 护盾、ST 底层防漏护盾）；新增离屏 SVG/动效精准冻帧（0 通配符开销）、历史思维链自动收起、重型文本框拼写检查熔断、原生重型抽屉防穿透滚动、按需 DOM 内存雷达 + 0 开销单轮耗时探针、以及 TT WebView 适配版配置一键导出/导入。",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js"
+    }
+  ],
   "stable": [
     {
-      "version": "3.2.0",
-      "date": "2026-12-20",
-      "note": "v3.2.0 零负担全闭环正式版：正式版黑匣子改为默认关闭按需开启（平时零监听零落盘）并根治满盘重复重试 Bug；新增遥测 localStorage 超限预警与白名单一键清缓存/单条二次确认删除、按需 CSS/:has() 样式大户雷达、智能体检建议与 ST/TT 双端弹窗根节点自适应居中",
+      "version": "3.3.2",
+      "date": "2026-12-23",
+      "note": "v3.3.2 正式版：修复正式版顶栏误显示 LAB 标识的问题（按稳定/实验通道自动区分）；全量 49 项开关升级「关态讲用途 / 开态讲已生效状态」双文案，点击原地瞬切零重绘零跳动。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
