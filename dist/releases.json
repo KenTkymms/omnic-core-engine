@@ -1,14 +1,14 @@
 {
-  "version": "3.4.0",
+  "version": "3.4.2",
   "channel": "stable",
-  "latest": "3.4.0",
+  "latest": "3.4.2",
   "updatedAt": "2026-12-23",
   "experimental": [],
   "stable": [
     {
-      "version": "3.4.0",
+      "version": "3.4.2",
       "date": "2026-12-23",
-      "note": "v3.4.0 里程碑正式版：新增核心必开基座(14项只读托管)、移动端顺手工具(三连击编辑防跳屏/沉浸阅读动态底栏/预设搜索/世界书归属栏/深夜压暗，桌面端自动锁定纯手机项)、jqFxOff/离屏显存与破图熔断、ST-LightBoat 协同避让；彻底修复顶栏插头/世界书等抽屉点击无响应(移除顶栏 will-change 包含块与闭合抽屉 content-visibility 隐患，抽屉直出稳态 1ms)。",
+      "note": "v3.4.2 正式版抽屉兼容清扫：从软键盘瞬切保护（st-oce-ime-shifting）中移除 .drawer-content 的 transition: none !important 覆写，彻底消除收起键盘后 220ms 窗口内点顶栏抽屉可能撞车的隐患；同步清理 qn() 中已废弃的 st-oce-tt-fast-drawers 死类名切换（保留卸载兜底清理）。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
