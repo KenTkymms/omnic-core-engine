@@ -1,13 +1,13 @@
 {
-  "version": "3.7.1",
+  "version": "3.7.2",
   "channel": "experimental",
-  "latest": "3.7.1",
+  "latest": "3.7.2",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.1",
+      "version": "3.7.2",
       "date": "2026-12-25",
-      "note": "v3.7.1 LAB：新增「预设界面折叠」（presetUiFold，div role=button 免受主题 button 样式污染、支持 #left-nav-panel 回退定位、切 API 自动清理、隔 <hr> 仍保留第三方辅助条、柏宝箱配置键正则通配让权）与「世界书折叠与减压」（worldInfoFold），均完成多轮 TT 深度兼容审计与端到端仿真。",
+      "note": "v3.7.2 LAB：TT 四块式预设界面三段跨块折叠全面适配（兼容 st-mate 与 TT 激进抽屉回收）、严格校验鸡尾酒/柏宝箱让权防误判、完成两轮深度审计与复核共 20 项健壮性修复（含异常隔离、防误伤原图与断网自愈、持久化崩溃看门狗、panel 内容哈希防缓存）。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,17 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.7.2",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "TT 四块式预设折叠全适配 + 两轮深度审计健壮性加固",
+      "highlights": [
+        "「预设界面折叠」升级三段树区间算法，原生兼容 TauriTavern 四块式拆分结构（#ai_response_configuration 跨块折叠采样/开关/Logit 区，完整保留顶部预设分组与上下文/回复长度及底部 AUY 预设助手与提示词），解除 .openDrawer 硬门槛与祖先选择器耦合，新增捕获期点击踢醒兼容 st-mate 弹窗与 TT 激进抽屉回收。",
+        "严格化第三方扩展让权检测（oce_flag_on / oce_ext_loaded），修复鸡尾酒插件关闭或残留配置导致的误让权，黑匣子诊断新增 worldInfoFold / presetUiFold 让权原因上报。",
+        "完成两轮全量代码审计与独立复核（20 项实锤修复）：core 探测锁 finally 回收、AbortController 同引用校验防竞态、WakeLock 并发锁、destroy/qn 逐步异常隔离、_cfgSnap.undo 正确恢复默认配置键、持久化崩溃看门狗、死图占位保留原 src 并支持联网/卸载自动还原、panel 懒加载自动附带 SHA-256 短哈希防升级缓存失配。"
+      ]
+    },
     {
       "version": "3.7.1",
       "date": "2026-12-25",
