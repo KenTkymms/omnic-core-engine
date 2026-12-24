@@ -5,7 +5,7 @@
   "optional": [],
   "js": "dist/core.min.js",
   "author": "KenTkymms",
-  "version": "3.5.3",
+  "version": "3.5.4",
   "homePage": "https://github.com/KenTkymms/omnic-core-engine",
   "auto_update": true,
   "hooks": {
