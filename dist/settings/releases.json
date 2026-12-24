@@ -1,13 +1,13 @@
 {
-  "version": "3.6.5",
+  "version": "3.7.0",
   "channel": "experimental",
-  "latest": "3.6.5",
+  "latest": "3.7.0",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.6.5",
+      "version": "3.7.0",
       "date": "2026-12-25",
-      "note": "v3.6.5 LAB：新增事件通道静默自动去重（切卡≥30秒冷却后空闲2秒、长聊每10轮或10分钟后空闲1.5秒静默清理同引用重复监听，0弹窗、0常驻定时器）；补强 _panelLoad 并发参数保留、destroy() 面板模块引用释放与 modal-css 版本头同步。",
+      "note": "v3.7.0 LAB：修复 panel.min.js c._sync 遮蔽、导入配置撤回快照覆盖、bgDoneAlert 静默/停止误报、destroy() 清理与 _panelLoad 重试破缓存；新增「☢️ 极危操作」独立抽屉（3项TT适配开关+启动防崩看门狗）与「久聊高负载软刷新提醒」（50轮/OOM，点×延后2小时，全重载入口自动保草稿）；事件静默去重窗 20 分钟，streamingFocus 补齐流式淡入动画压制，ra() 补清断连视频引用。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,18 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.7.0",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "极危操作抽屉 + 50轮软刷新提醒 + 面板同步修复",
+      "highlights": [
+        "修复 panel.min.js 参数 c 遮蔽导致的 c._sync 报错、补齐 destroy() 全量卸载、_panelLoad 重试追加 &r= 破除失败缓存",
+        "修复导入配置后撤回快照被覆盖 Bug、bgDoneAlert 静默生成/手动停止误报 Bug，全重载入口（长按悬浮球/更新刷新/久聊提醒）统一瞬时保草稿，ra() 补清 _vidSet 断连视频引用",
+        "引擎区新增「☢️ 极危操作」独立抽屉（默认全关、4秒二次确认 + 启动防崩 20s 看门狗）：历史楼层独立 <style> 失活、第三方高频 setInterval 限速、同源码匿名监听截断",
+        "体验区「网络与续航」新增「久聊高负载软刷新提醒」（50轮/OOM高水位空闲轻浮条，点×延后2小时+25轮），事件通道静默去重时间窗放宽至 20 分钟，streamingFocus 补齐流式淡入动画压制"
+      ]
+    },
     {
       "version": "3.6.5",
       "date": "2026-12-25",
