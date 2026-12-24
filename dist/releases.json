@@ -1,13 +1,13 @@
 {
-  "version": "3.6.0",
+  "version": "3.6.1",
   "channel": "experimental",
-  "latest": "3.6.0",
+  "latest": "3.6.1",
   "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.6.0",
+      "version": "3.6.1",
       "date": "2026-12-24",
-      "note": "v3.6.0 LAB：修复 QR 入口按钮在移动端横向滚动 QR 栏或嵌套容器下被误踢出、在输入框上方单独突出成一行的问题；改为深层并入现有 .qr--buttons 行内，仅在无任何其它入口时启用兜底栏。",
+      "note": "v3.6.1 LAB：为 omnic-core:v9:hostBackup 新增共享单次内存缓存 _hb，启动仅读取/解析一次 localStorage，消除 ttTailLock 与 mobileStreamCap 的重复同步读取与跨模块覆写风险。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -23,7 +23,28 @@
   ],
   "versions": [
     {
+      "version": "3.6.1",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "hostBackup 升级为共享单次内存缓存",
+      "highlights": [
+        "新增共享 _hb 缓存：ttTailLock 与 mobileStreamCap 共用同一份内存快照，整个会话最多读取/解析一次 localStorage",
+        "仅在真正改写、还原或清理原值时触发写入，避免重复同步读取及双模块并发覆写风险"
+      ]
+    },
+    {
       "version": "3.6.0",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "宿主设置崩溃防丢备份 + 断流提醒免误报 + 社区插件避让升级",
+      "highlights": [
+        "新增 omnic-core:v9:hostBackup 持久化原值备份：ttTailLock（chat_truncation）与 mobileStreamCap（streaming_fps）在崩溃/强杀重开后可自动恢复原值，且尊重用户手动修改",
+        "修复 genStallAlert（45s 断流提醒）在 TH-render、iframe、图片/视频为主的富楼层上因纯文本不变导致的误报",
+        "保留并延续 v3.5.9 鸡尾酒+（cocktail-plus）探测与柏宝箱 v1.2.0 禁用校验/头像懒加载自动让权"
+      ]
+    },
+    {
+      "version": "3.5.8",
       "date": "2026-12-24",
       "channel": "lab",
       "title": "修复 QR 入口脱离输入栏单独突出一行的 Bug",
