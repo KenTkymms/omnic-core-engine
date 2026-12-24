@@ -38,3 +38,20 @@
 打开控制台 → **「⌬ 遥测 → 黑匣子诊断日志」** 即可查看与导出：
 - 固定双槽环形缓冲（当前槽 + 上次/闪退槽），单槽硬顶 `≤ 52 KB`，慢帧高峰零同步写盘，闪退重启自动保留现场。
 - 自动根因识别（`autoFindings`）与严格隐私脱敏：绝不采集聊天正文、角色卡、提示词、密钥或主机域名。
+
+## 分支文件结构与版本回退 (`dist/`)
+
+```text
+dist/
+├── core.min.js               # 版本路由与防黑屏离线切换加载器
+├── releases.json             # 当前通道清单（与 settings/releases.json 同步）
+├── engine/
+│   └── runtime.min.js        # v3.5.3 LAB 引擎核心运行时
+├── theme/
+│   └── modal-css.min.js      # 双形态控制台样式（由 core.min.js 按需加载）
+├── settings/
+│   ├── releases.json         # 在线检查更新清单（lab 通道读取源）
+│   └── releases.min.js       # 本地版本元数据模块
+└── versions/
+    └── v3.5.0.min.js         # 正式版 v3.5.0 离线快照（支持面板内一键热切换对比）
+```

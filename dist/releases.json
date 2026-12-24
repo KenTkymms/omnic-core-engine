@@ -1,38 +1,52 @@
 {
-  "version": "3.3.7",
+  "version": "3.5.3",
   "channel": "experimental",
-  "latest": "3.3.7",
-  "updatedAt": "2026-12-23",
+  "latest": "3.5.3",
+  "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.3.7",
-      "date": "2026-12-23",
-      "note": "v3.3.7 LAB 热修：彻底移除 v3.3.6 中导致进房/翻页架空懒加载的 240ms 延迟队列与开抽屉触发全树重算的 JS 动画遍历（改回纯 CSS 零开销切换）；完整保留 jqFxOff（jQuery 76Hz 动画旁路）、Swipe 复用楼层媒体修复、展开态思维链隔离、TT OLED 隐藏壁纸卸载、ER 占位符隔离、整楼 Canvas 显存归零与幽灵焦点清理、gpuFilterLayerStrip 遮罩补盲、TT bounded 跨域死图 404 熔断及轻舟 v0.5.0 识别。",
+      "version": "3.5.3",
+      "date": "2026-12-24",
+      "note": "v3.5.3 LAB：全分区深度体验升级（离屏视频硬件解码真释放、切后台防杀进程瘦身、长 Markdown 表格零回流折叠、草稿防丢、滑屏收键盘、断点续读胶囊、防连点重发、流式断流 45s 提醒与正文极速换行）+ 悬浮球松手抖动与遮罩残留热修复。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
     {
-      "version": "3.3.4",
-      "date": "2026-12-23",
-      "note": "v3.3.4 紧急热修：移除世界书等内层列表容器上的 overscroll-behavior-y: contain，彻底修复移动端触摸世界书中间区域无法滑动的问题。",
+      "version": "3.5.0",
+      "date": "2026-12-24",
+      "note": "v3.5.0 正式版",
       "channel": "stable",
-      "file": "./engine/runtime.min.js"
+      "file": "./versions/v3.5.0.min.js"
+    }
+  ],
+  "versions": [
+    {
+      "version": "3.5.3",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "全分区深度体验升级（显存真释放 / 防杀后台 / 草稿防丢 / 断点续读 / 防连点断流）",
+      "highlights": [
+        "渲染增强：长文 HarfBuzz 极速字形整形新增正文排版标签 text-wrap: wrap，消除现代主题 pretty/balance 断行回溯重排开销",
+        "计算与内存新增 3 项：离屏视频硬件解码器真释放（支持多 source、联动星轨滑块与 TT 虚拟化让权）、切后台防杀进程瘦身（8s 节流与 TT 双托管自动让权）、历史超长 Markdown 表格收容（零回流且避让 TT 哨兵与前端卡片）",
+        "输入法护盾新增 2 项：输入框草稿防丢暂存（按聊天 ID LRU 5 房、双事件发后即清）、手机端滑屏看文自动收起软键盘（全 passive:true 零掉帧）",
+        "阅读体验新增：长聊天断点续读胶囊（二分查找、顶部悬浮避让 TT 抽屉栏、点击自动终止进房滚屏并唤醒离屏节点）",
+        "防误触与续航新增 2 项：防误触连点重发（仅拦 1.5s 内未清空的真实连点）、流式断流 45s 超时提醒（5s 极轻采样，免疫推理首字与非流式误报）"
+      ]
     },
     {
-      "version": "2.0.1",
-      "date": "2026-12-19",
-      "note": "零卡顿深度提速正式版：根除同步回流、延迟校准与冗余监听开销",
-      "channel": "stable",
-      "file": "./versions/v2.0.1.min.js"
-    },
-    {
-      "version": "2.0.0",
-      "date": "2026-12-19",
-      "note": "2.0 里程碑正式版：深度管线加速、双锚点返回、长列表校准与可选静态壁纸",
-      "channel": "stable",
-      "file": "./versions/v2.0.0.min.js"
+      "version": "3.5.2",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "插件协同与兼容舱扩容（四重防护 + 一键脱困）",
+      "highlights": [
+        "新增「输入法组字热键护盾」：中文拼音组字期及 30ms 滞后窗内，document 捕获级拦截回车/Esc/Tab/方向键冒泡，防第三方插件误触且零损耗原生上屏",
+        "新增「WebView / 局域网剪贴板兜底」：非 HTTPS 或安卓 WebView 剪贴板失效时自动回退兼容复制，免检 blockAutoFocus 且不误弹软键盘、不引起页面滚跳",
+        "新增「前端卡片防横溢护盾」：默认关闭按需开启，精准压制超宽卡片 iframe/video/canvas 防撑破横屏，不误裁宽表格",
+        "新增「功能型 iframe 免疫保护」：离屏卸载时统一豁免显式微尺寸通信桥、显式标记及同源活跃播放中音视频 iframe（免疫折叠态 0x0 误判）",
+        "新增「僵死遮罩 / 滚动锁一键脱困」按钮：严格不删 DOM，精准解除第三方弹窗报错遗留的孤立滚动锁与无交互全屏透明遮罩"
+      ]
     }
   ]
 }
