@@ -1,13 +1,13 @@
 {
-  "version": "3.7.2",
+  "version": "3.7.5",
   "channel": "experimental",
-  "latest": "3.7.2",
+  "latest": "3.7.5",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.2",
+      "version": "3.7.5",
       "date": "2026-12-25",
-      "note": "v3.7.2 LAB：TT 四块式预设界面三段跨块折叠全面适配（兼容 st-mate 与 TT 激进抽屉回收）、严格校验鸡尾酒/柏宝箱让权防误判、完成两轮深度审计与复核共 20 项健壮性修复（含异常隔离、防误伤原图与断网自愈、持久化崩溃看门狗、panel 内容哈希防缓存）。",
+      "note": "v3.7.5 LAB：工程底座全面加固——新增单源自动化发版管线（自动计算 panel SHA-256 哈希与版本/通道/README/回退链同步校验）、panel/runtime 版本契约握手与失配自动强制刷新、统一配额守卫存储层 _ls 与 _hb 30s TTL + storage 跨页签失效、中央生命周期注册表 _life 兜底回收，以及最小冒烟回归测试。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,40 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.7.5",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "工程底座加固（自动化发版管线 + 面板契约握手 + 统一存储层 + 中央生命周期注册表）",
+      "highlights": [
+        "构建管线单源自动化：同一脚本统一注入版本号、通道常量（experimental/stable）、manifest 与构建期 panel.min.js SHA-256 短哈希，校验所有 releases.json 离线回退指针存在性，并自动同步 README 的页签数、开关数与回退槽位。",
+        "panel / runtime 契约握手：panel.min.js 导出 PANEL_VERSION，加载期与渲染期双端校验运行时版本，一旦因缓存失配自动带时间戳 &r= 强制重载一次，消除白屏/半旧面板隐患。",
+        "存储层收口与 _hb 刷新：新增统一守卫封装 _ls（配额探测、JSON schema 校验、写满/写失败 30 秒节流轻提示），收口核心配置保存与宿主备份；_hb 新增 30 秒 TTL 与跨标签页 storage 事件自动失效。",
+        "中央生命周期注册表 _life：统一托管事件监听、观察器与定时器，destroy() 末尾调用 _life.disposeAll() 兜底清零，防止未来新模块遗漏解绑；配套自动化冒烟回归测试每版必跑。"
+      ]
+    },
+    {
+      "version": "3.7.4",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "零侵入 API 连接界面整理 + 坏缓存绕过加固 + README 同步",
+      "highlights": [
+        "新增「API 连接界面整理」（✦ 体验 → ✨ 编辑与检索，默认关闭）：#rm_api_block 顶栏只读显示当前源/模型/在线状态并铺出原生 connectionManager 配置档一键切换与快捷连接按钮；绝不另存明文 API Key。",
+        "API 抽屉低频高级区（代理/自定义请求头/后处理等）采用核心白名单保护 + 零回流纯 CSS 折叠；长模型列表提供 100% 零侵入只读候选快筛（绝不增删改原生 <select> 的 <option>，TT Android WebView 完全生效）。",
+        "内置四层精准避让（api-manager / ST-ApiLink / st-mate API 接管 / 外部框架）并写入黑匣子 host.yields.apiUiEnhance；修复 _panelTry 达上限 5 次后改拼时间戳绕过坏缓存；同步对齐 lab README.md。"
+      ]
+    },
+    {
+      "version": "3.7.3",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "世界书整理升级（参考鸡尾酒：参数收纳 + 排序态减负 + 细粒度让权与 TT 自愈）",
+      "highlights": [
+        "新增「条目高级参数收纳」：展开世界书条目时默认保留标题/关键词/正文/位置深度顺序等核心区，低频参数（概率/粘滞/冷却/递归/分组/角色过滤等）通过纯 CSS 收进条内轻巧的「⚙ 高级参数」按钮，支持单条独立展开与工具条全局「⚙ 精简参数」切换，绝不搬家原生 DOM。",
+        "新增显式「⇅ 排序态」轻量拖拽：开启后整页条目统一压成等高单行紧凑条并同步刷新 jQuery UI sortable 几何位置，避免拖拽瞬间高度突变导致的落点漂移与 TT 手机端断拖；切书或一键全折/全展自动退出排序态。",
+        "TT 兼容与精细让权升级：工具条全面改用 div[role=button] 免疫全局 button 主题污染；TT panel=aggressive 懒重建 #WorldInfo 时自动重挂观察器与单点委托事件；鸡尾酒参数隐藏与拖拽优化按子能力独立让权，柏宝箱或外部框架接管全量退让并写入黑匣子 host.yields。"
+      ]
+    },
     {
       "version": "3.7.2",
       "date": "2026-12-25",
