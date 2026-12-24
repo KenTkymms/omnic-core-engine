@@ -1,13 +1,13 @@
 {
-  "version": "3.6.1",
+  "version": "3.6.5",
   "channel": "experimental",
-  "latest": "3.6.1",
-  "updatedAt": "2026-12-24",
+  "latest": "3.6.5",
+  "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.6.1",
-      "date": "2026-12-24",
-      "note": "v3.6.1 LAB：为 omnic-core:v9:hostBackup 新增共享单次内存缓存 _hb，启动仅读取/解析一次 localStorage，消除 ttTailLock 与 mobileStreamCap 的重复同步读取与跨模块覆写风险。",
+      "version": "3.6.5",
+      "date": "2026-12-25",
+      "note": "v3.6.5 LAB：新增事件通道静默自动去重（切卡≥30秒冷却后空闲2秒、长聊每10轮或10分钟后空闲1.5秒静默清理同引用重复监听，0弹窗、0常驻定时器）；补强 _panelLoad 并发参数保留、destroy() 面板模块引用释放与 modal-css 版本头同步。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,48 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.6.5",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "事件通道静默自动去重 + 面板加载细节补强",
+      "highlights": [
+        "新增零常驻定时器静默自动去重：切聊天（≥30 秒冷却，2 秒空闲防抖）或同一聊天每满 10 轮 / 10 分钟（生成结束后 1.5 秒空闲防抖）自动调用 G(u) 清理同函数引用重复监听，全程无弹窗提示",
+        "_panelLoad 并发加载期间保留最新渲染参数 _panelArg，destroy() 同步释放 _panelMod/_panelLoading 引用",
+        "同步 dist/theme/modal-css.min.js 头部版本注释至 v3.6.5 LAB"
+      ]
+    },
+    {
+      "version": "3.6.4",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "面板懒加载防缓存错配与判空兜底",
+      "highlights": [
+        "_panelLoad() 动态导入 panel.min.js 时附带 ?v= 版本参数，防止升级后浏览器或 CDN 命中旧版面板缓存",
+        "_panelShell() 顶部增加 if(!Dt)return 判空保护，避免极端初始化时序下触发 TypeError"
+      ]
+    },
+    {
+      "version": "3.6.3",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "长按强制刷新缩短至 3.9 秒",
+      "highlights": [
+        "悬浮球长按强制刷新/重启触发时间由 8 秒（8000ms）改为 3.9 秒（3900ms）",
+        "同步将倒计时提示调整至 2.4 秒触发（“再按 1.5 秒强制刷新页面”）"
+      ]
+    },
+    {
+      "version": "3.6.2",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "面板按需懒加载 + 电脑端三连击编辑",
+      "highlights": [
+        "控制台面板 UI（Fa 渲染器）拆出为按需懒加载的 dist/engine/panel.min.js，首屏 runtime.min.js 瘦身约 66 KB，打开面板时再动态载入并缓存（附失败重试壳）",
+        "三连击正文编辑放开电脑端支持（仅响应鼠标左键，避免右键菜单与中键误触），移动端逻辑保持不变",
+        "af_mark 的 touchstart 监听补齐 { capture: true, passive: true }"
+      ]
+    },
     {
       "version": "3.6.1",
       "date": "2026-12-24",
