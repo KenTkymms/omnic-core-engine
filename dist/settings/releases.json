@@ -1,13 +1,13 @@
 {
-  "version": "3.5.6",
+  "version": "3.5.9",
   "channel": "experimental",
-  "latest": "3.5.6",
+  "latest": "3.5.9",
   "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.5.6",
+      "version": "3.5.9",
       "date": "2026-12-24",
-      "note": "v3.5.6 LAB：修复 TauriTavern/移动端全局 button min-height/min-width 样式将胶囊开关撑成正圆、圆点偏右上角的布局 Bug（同步锁死开关/关闭/主题切换/页签/按钮尺寸）；包含 v3.5.5 四页签与「性能优化全入引擎」最终归类（60 项开关）。",
+      "note": "v3.5.9 LAB：修复 QR 入口按钮在移动端横向滚动 QR 栏或嵌套容器下被误踢出、在输入框上方单独突出成一行的问题；改为深层并入现有 .qr--buttons 行内，仅在无任何其它入口时启用兜底栏。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,27 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.5.9",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "修复 QR 入口脱离输入栏单独突出一行的 Bug",
+      "highlights": [
+        "改为在 #qr--bar 内深层查找可见 .qr--buttons 容器（自动避开脚本/Vue 容器），正常并入现有 QR 按钮行内",
+        "移除横向滚动 QR 栏右边界溢出的误判踢出逻辑，不再因为按钮自然右溢出就把 ✦ 智械核芯 抽出来单独占一行",
+        "移除对 body.qra-enabled 的一刀切跳过；无 QR 栏且已开启悬浮球/魔棒入口时不再凭空创建独立兜底栏 #omnic-qr-fallback-bar"
+      ]
+    },
+    {
+      "version": "3.5.7",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "遥测文案去焦虑优化：区分硬风险与正常参考",
+      "highlights": [
+        "「扩展配置体积雷达」告警阈值从 1 MB / 512 KB 放宽至 8 MB，并常驻说明「此处为各扩展核心脚本与配置体积，不是垃圾缓存，平时不卡顿无需删除」",
+        "「智能体检建议」拆分为两档：仅 localStorage ≥4 MB 配额逼近与手机端 streaming_fps ≥30 标橙「需关注」；扩展配置体积、custom_css 与 TT 面板惰性卸载均归为中性「参考」，无硬风险时芯片显示「健康 · X 条参考」"
+      ]
+    },
     {
       "version": "3.5.6",
       "date": "2026-12-24",

@@ -1,6 +1,6 @@
 # 智械核芯 · 星仪重铸引擎 (实验室分支 `lab`)
 
-> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.5.6 LAB`，共 **60 项**按需可逆开关，稳定版 `main` 当前为 `v3.5.0`），基于零回流引擎构建并率先验证各项新特性与 TauriTavern / SillyTavern 双端适配，同时保留 `lab` 专属「黑匣子诊断日志」。
+> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.5.9 LAB`，共 **60 项**按需可逆开关，稳定版 `main` 当前为 `v3.5.0`），基于零回流引擎构建并率先验证各项新特性与 TauriTavern / SillyTavern 双端适配，同时保留 `lab` 专属「黑匣子诊断日志」。
 
 ## 安装方式（酒馆原生扩展）
 
@@ -8,6 +8,15 @@
 
 - **仓库地址**：`https://github.com/KenTkymms/omnic-core-engine`
 - **分支名**：`lab`
+
+## `v3.5.9 LAB` 更新重点
+
+- **修复 QR 入口单独突出一行 Bug**：移除 `body.qra-enabled` 一刀切跳过、改为深层查找 `.qr--buttons` 容器正常并入现有 QR 按钮行，并移除横向滚动 QR 栏右溢出误判踢出逻辑；无 QR 栏且已启用悬浮球/魔棒时不再凭空插入独立兜底栏 `#omnic-qr-fallback-bar`。
+
+## `v3.5.7 LAB` 更新重点
+
+- **扩展配置体积雷达去焦虑**：告警阈值放宽至 `8 MB`（不再因正常的 `1–3 MB` 脚本/配置亮黄灯），并常驻注明属各扩展核心配置而非垃圾缓存，平时不卡顿无需删除。
+- **智能体检建议两档分级**：拆分为 **`⚠ 需关注`**（`localStorage ≥ 4 MB` 配额逼近上限、手机端 `streaming_fps ≥ 30` 等客观硬风险）与 **`ℹ 参考`**（扩展配置偏大、主题 CSS、TT 面板惰性卸载等中性参考，流畅可忽略）；无硬风险时顶部芯片保持绿色「健康」。
 
 ## `v3.5.6 LAB` 更新重点
 
@@ -65,7 +74,7 @@ dist/
 ├── core.min.js               # 版本路由与防黑屏离线切换加载器
 ├── releases.json             # 当前通道清单（与 settings/releases.json 同步）
 ├── engine/
-│   └── runtime.min.js        # v3.5.6 LAB 引擎核心运行时
+│   └── runtime.min.js        # v3.5.9 LAB 引擎核心运行时
 ├── theme/
 │   └── modal-css.min.js      # 双形态控制台样式（由 core.min.js 按需加载）
 ├── settings/
