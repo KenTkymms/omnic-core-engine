@@ -1,13 +1,13 @@
 {
-  "version": "3.5.9",
+  "version": "3.6.0",
   "channel": "experimental",
-  "latest": "3.5.9",
+  "latest": "3.6.0",
   "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.5.9",
+      "version": "3.6.0",
       "date": "2026-12-24",
-      "note": "v3.5.9 LAB：修复 QR 入口按钮在移动端横向滚动 QR 栏或嵌套容器下被误踢出、在输入框上方单独突出成一行的问题；改为深层并入现有 .qr--buttons 行内，仅在无任何其它入口时启用兜底栏。",
+      "note": "v3.6.0 LAB：修复 QR 入口按钮在移动端横向滚动 QR 栏或嵌套容器下被误踢出、在输入框上方单独突出成一行的问题；改为深层并入现有 .qr--buttons 行内，仅在无任何其它入口时启用兜底栏。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -23,7 +23,7 @@
   ],
   "versions": [
     {
-      "version": "3.5.9",
+      "version": "3.6.0",
       "date": "2026-12-24",
       "channel": "lab",
       "title": "修复 QR 入口脱离输入栏单独突出一行的 Bug",

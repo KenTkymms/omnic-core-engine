@@ -1,13 +1,13 @@
 {
-  "version": "3.5.9",
+  "version": "3.6.0",
   "channel": "experimental",
-  "latest": "3.5.9",
+  "latest": "3.6.0",
   "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.5.9",
+      "version": "3.6.0",
       "date": "2026-12-24",
-      "note": "v3.5.9 LAB：修复 QR 入口按钮在移动端横向滚动 QR 栏或嵌套容器下被误踢出、在输入框上方单独突出成一行的问题；改为深层并入现有 .qr--buttons 行内，仅在无任何其它入口时启用兜底栏。",
+      "note": "v3.6.0 LAB：为 chat_truncation（ttTailLock）与 streaming_fps（mobileStreamCap）增加 localStorage 持久化原值备份（omnic-core:v9:hostBackup），崩溃/强杀重开可自动无感恢复且不覆盖手动修改；修复 genStallAlert 在 TH-render / 图片 / iframe 富楼层上的 45s 误报；同步升级鸡尾酒+ 与柏宝箱 v1.2.0 头像懒加载避让。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -23,7 +23,18 @@
   ],
   "versions": [
     {
-      "version": "3.5.9",
+      "version": "3.6.0",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "宿主设置崩溃防丢备份 + 断流提醒免误报 + 社区插件避让升级",
+      "highlights": [
+        "新增 omnic-core:v9:hostBackup 持久化原值备份：ttTailLock（chat_truncation）与 mobileStreamCap（streaming_fps）在崩溃/强杀重开后可自动恢复原值，且尊重用户手动修改",
+        "修复 genStallAlert（45s 断流提醒）在 TH-render、iframe、图片/视频为主的富楼层上因纯文本不变导致的误报",
+        "保留并延续 v3.5.9 鸡尾酒+（cocktail-plus）探测与柏宝箱 v1.2.0 禁用校验/头像懒加载自动让权"
+      ]
+    },
+    {
+      "version": "3.5.8",
       "date": "2026-12-24",
       "channel": "lab",
       "title": "修复 QR 入口脱离输入栏单独突出一行的 Bug",
