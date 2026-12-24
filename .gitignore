@@ -5,3 +5,6 @@ Thumbs.db
 *.log
 *.tmp
 node_modules/
+*.zip
+.vscode/
+.idea/
