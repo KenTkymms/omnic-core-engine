@@ -1,13 +1,13 @@
 {
-  "version": "3.5.4",
+  "version": "3.5.6",
   "channel": "experimental",
-  "latest": "3.5.4",
+  "latest": "3.5.6",
   "updatedAt": "2026-12-24",
   "experimental": [
     {
-      "version": "3.5.4",
+      "version": "3.5.6",
       "date": "2026-12-24",
-      "note": "v3.5.4 LAB：四页签架构升级（◎ 仪表 / ⟐ 引擎 / ✦ 体验 / ⌬ 遥测）+ 14 舱清爽细分；新增弱网/断网瞬时感知（0 轮询防抖 + 首点轻拦 4s 放行）、聊天框超大粘贴/原图防崩拦截、星核配置上一步快照撤回与全站存储配额按需体检（共 60 项开关）。",
+      "note": "v3.5.6 LAB：修复 TauriTavern/移动端全局 button min-height/min-width 样式将胶囊开关撑成正圆、圆点偏右上角的布局 Bug（同步锁死开关/关闭/主题切换/页签/按钮尺寸）；包含 v3.5.5 四页签与「性能优化全入引擎」最终归类（60 项开关）。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,17 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.5.6",
+      "date": "2026-12-24",
+      "channel": "lab",
+      "title": "修复移动端胶囊开关被宿主样式撑成正圆 + 锁死面板按钮尺寸",
+      "highlights": [
+        "修复 TauriTavern/移动端主题全局 button min-height/min-width 将 .omnic-toggle（42×24）撑成正圆、滑块偏在右上角的 Bug，强制锁死 width/height/min/max/padding/box-sizing",
+        "同步锁死 .omnic-close（29×29）、.omnic-theme-btn（高 29px）及 .omnic-tab / .omnic-btn 的 min-width/min-height，免疫宿主全局按钮样式污染",
+        "完整收口前期未升版本号的小修：性能优化项全归入 ⟐ 引擎（7 舱 34 项），✦ 体验保持纯交互与宿主兼容（7 舱 24 项），遥测页保持原样不变"
+      ]
+    },
     {
       "version": "3.5.4",
       "date": "2026-12-24",

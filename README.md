@@ -1,6 +1,6 @@
 # 智械核芯 · 星仪重铸引擎 (实验室分支 `lab`)
 
-> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.5.4 LAB`，共 **60 项**按需可逆开关，稳定版 `main` 当前为 `v3.5.0`），基于零回流引擎构建并率先验证各项新特性与 TauriTavern / SillyTavern 双端适配，同时保留 `lab` 专属「黑匣子诊断日志」。
+> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.5.6 LAB`，共 **60 项**按需可逆开关，稳定版 `main` 当前为 `v3.5.0`），基于零回流引擎构建并率先验证各项新特性与 TauriTavern / SillyTavern 双端适配，同时保留 `lab` 专属「黑匣子诊断日志」。
 
 ## 安装方式（酒馆原生扩展）
 
@@ -8,6 +8,12 @@
 
 - **仓库地址**：`https://github.com/KenTkymms/omnic-core-engine`
 - **分支名**：`lab`
+
+## `v3.5.6 LAB` 更新重点
+
+- **修复移动端开关变形 Bug**：为 `#omnic-core-tt-modal .omnic-toggle` 锁死 `42×24` 尺寸、`padding: 0` 与 `box-sizing: border-box`，彻底解决 TauriTavern / 移动端主题全局 `button { min-height / min-width }` 将胶囊开关撑成正圆、滑块偏右上角的问题。
+- **面板按钮尺寸防污染**：同步加固 `.omnic-close`（`29×29`）、`.omnic-theme-btn`（高 `29px`）以及 `.omnic-tab` / `.omnic-btn`（解除宿主最小宽高限制）。
+- **版本收口与分类对齐**：完整包含四页签 + 14 舱清爽细分（性能优化全归 `⟐ 引擎` 34 项，`✦ 体验` 保留纯交互与宿主兼容 24 项），版本号正式对齐为 `v3.5.6 LAB`。
 
 ## `v3.5.4 LAB` 更新重点
 
@@ -59,7 +65,7 @@ dist/
 ├── core.min.js               # 版本路由与防黑屏离线切换加载器
 ├── releases.json             # 当前通道清单（与 settings/releases.json 同步）
 ├── engine/
-│   └── runtime.min.js        # v3.5.4 LAB 引擎核心运行时
+│   └── runtime.min.js        # v3.5.6 LAB 引擎核心运行时
 ├── theme/
 │   └── modal-css.min.js      # 双形态控制台样式（由 core.min.js 按需加载）
 ├── settings/
