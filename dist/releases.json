@@ -1,13 +1,13 @@
 {
-  "version": "3.8.10",
+  "version": "4.0.2",
   "channel": "experimental",
-  "latest": "3.8.10",
-  "updatedAt": "2026-12-25",
+  "latest": "4.0.2",
+  "updatedAt": "2026-12-26",
   "experimental": [
     {
-      "version": "3.8.10",
-      "date": "2026-12-25",
-      "note": "v3.8.10 LAB（TT Canary 2026.12.25 对齐版）：① 修复 hazard.min.js 中 _diAct 异步回调裸 ln 引发的 ReferenceError，并基于 TT 1a916348 源码解除对 right-nav-panel 头像卸载的误让权；② 适配 TT Embedded Runtime managed-iframe-slot.js 微任务删标与小贝 LWB .xiaobaix-iframe-wrapper（保护 [data-tt-runtime-slot-id] 内 iframe/canvas/details 并校验 embedded_runtime_profile !== \"off\"）；③ blockAutoFocus 放行 TT 应用内助手（#tt-assistant / .ttia-root）与设置窗，backGuard G() 纳入 #tt-assistant；④ 世界书折叠跳过 TT 原生 .world_entry.dormant（c4aeeccf）离屏备注加锁与锚点布局读取；⑤ 修正 README 开关计数为 64 项。",
+      "version": "4.0.2",
+      "date": "2026-12-26",
+      "note": "v4.0.2 LAB（全生态真解绑 · iOS 补盲 · 聊天体积 X 光与结构无损瘦身版）：① 全生态真让权=真解绑：oo()/_syncChatObs()/Un()/Vn()/楼层事件全面接入 hasExternalFloorOpt 真解绑（0 空转）；补齐 Mobile-Focus-Interceptor（聚焦/抽屉/粘贴/:has()）、cocktail-plus 全子插件（UI动画/世界书精简/保存防阻塞）、Pretext 虚拟滚动、TavernSprint、BetterTavernUI 返回键与 APP_READY hljs 避让；合并 3 对重复生成监听并将 3 个非核心消息监听下沉至 ui-fold 按需绑定；② iOS / WebKit 专项补齐：无 performance.memory 环境启用复合代理压测（90s 冷却 + 严避 TT 虚拟化/ER 托管），黑匣子看门狗卡死并入阻塞统计并新增闪退前冻结/TT 未开虚拟化长聊/重叠优化插件/单键体积过重等 5 条自动诊断；③ 聊天体积 X 光透视 & 瘦身导出 v2（懒加载 diag 内）：透视 6 类体积占比、自动扫出带属性/中文/数字/自闭合标签与真实存在的冗余扩展字段（思维链签名/供应商回放/原生附件报文/星图插画/绘图记录/勾画快照/费用记录/剧情任务，有的才显示）；支持数据库刷卡楼（TavernDB_ACU）与 display_text 自动保护、Markdown 代码块免疫、反空安全阀、标签三态循环切换（忽略/删整块/仅去XML外壳）与配置自动保存、可选清理 XML 注释（含 <!–– ––>）、只留正文标签（高风险告知+外壳保护）及近 N 楼分卷，全流程绝不改原档；④ 切房错峰卸压（安全收敛版）：CHAT_LOADED 预清自身缓存并错峰延后非关键后处理，严禁触碰 TT 软停泊池 #tt-embedded-runtime-iframe-parking-lot；⑤ 单次按需·切房慢扩展抓捕器（0 常驻、不改 events 数组）；⑥ 面板内高危长聊轻量体检条（可关闭，一键直达 TT 设置或体积透视）。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -23,11 +23,11 @@
   ],
   "versions": [
     {
-      "version": "3.8.10",
-      "date": "2026-12-25",
+      "version": "4.0.2",
+      "date": "2026-12-26",
       "channel": "experimental",
-      "title": "TT Canary 2026.12.25 对齐：修 _diAct / ER & LWB 护盾 / 助手焦点与返回 / WI dormant",
-      "note": "v3.8.10 LAB（TT Canary 2026.12.25 对齐版）：① 修复 hazard.min.js 中 _diAct 异步回调裸 ln 引发的 ReferenceError，并基于 TT 1a916348 源码解除对 right-nav-panel 头像卸载的误让权；② 适配 TT Embedded Runtime managed-iframe-slot.js 微任务删标与小贝 LWB .xiaobaix-iframe-wrapper（保护 [data-tt-runtime-slot-id] 内 iframe/canvas/details 并校验 embedded_runtime_profile !== \"off\"）；③ blockAutoFocus 放行 TT 应用内助手（#tt-assistant / .ttia-root）与设置窗，backGuard G() 纳入 #tt-assistant；④ 世界书折叠跳过 TT 原生 .world_entry.dormant（c4aeeccf）离屏备注加锁与锚点布局读取；⑤ 修正 README 开关计数为 64 项。",
+      "title": "v4.0.2 LAB（全生态真解绑 / iOS 补盲 / 智能X光瘦身导出v2 / 慢扩展抓捕器）",
+      "note": "v4.0.2 LAB（全生态真解绑 · iOS 补盲 · 聊天体积 X 光与结构无损瘦身版）：① 全生态真让权=真解绑：oo()/_syncChatObs()/Un()/Vn()/楼层事件全面接入 hasExternalFloorOpt 真解绑（0 空转）；补齐 Mobile-Focus-Interceptor（聚焦/抽屉/粘贴/:has()）、cocktail-plus 全子插件（UI动画/世界书精简/保存防阻塞）、Pretext 虚拟滚动、TavernSprint、BetterTavernUI 返回键与 APP_READY hljs 避让；合并 3 对重复生成监听并将 3 个非核心消息监听下沉至 ui-fold 按需绑定；② iOS / WebKit 专项补齐：无 performance.memory 环境启用复合代理压测（90s 冷却 + 严避 TT 虚拟化/ER 托管），黑匣子看门狗卡死并入阻塞统计并新增闪退前冻结/TT 未开虚拟化长聊/重叠优化插件/单键体积过重等 5 条自动诊断；③ 聊天体积 X 光透视 & 瘦身导出 v2（懒加载 diag 内）：透视 6 类体积占比、自动扫出带属性/中文/数字/自闭合标签与真实存在的冗余扩展字段（思维链签名/供应商回放/原生附件报文/星图插画/绘图记录/勾画快照/费用记录/剧情任务，有的才显示）；支持数据库刷卡楼（TavernDB_ACU）与 display_text 自动保护、Markdown 代码块免疫、反空安全阀、标签三态循环切换（忽略/删整块/仅去XML外壳）与配置自动保存、可选清理 XML 注释（含 <!–– ––>）、只留正文标签（高风险告知+外壳保护）及近 N 楼分卷，全流程绝不改原档；④ 切房错峰卸压（安全收敛版）：CHAT_LOADED 预清自身缓存并错峰延后非关键后处理，严禁触碰 TT 软停泊池 #tt-embedded-runtime-iframe-parking-lot；⑤ 单次按需·切房慢扩展抓捕器（0 常驻、不改 events 数组）；⑥ 面板内高危长聊轻量体检条（可关闭，一键直达 TT 设置或体积透视）。",
       "file": "./engine/runtime.min.js"
     },
     {
