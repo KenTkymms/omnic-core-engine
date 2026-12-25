@@ -1,45 +1,41 @@
 {
-  "version": "3.8.3",
+  "version": "3.8.5",
   "channel": "experimental",
-  "latest": "3.8.3",
+  "latest": "3.8.5",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.8.3",
+      "version": "3.8.5",
       "date": "2026-12-25",
-      "note": "v3.8.3 LAB（世界书热修）：修复 v3.8.2 wf_toggle_all 时间片循环 break 跳过 a++ 导致的单条目死循环卡死（始终卡在“处理中… (点击取消)”且顶部条目不折叠）；修复 wf_ensure_bar 在条目列表晚挂载时工具条停留在 WorldInfo 顶部被遮挡的问题（自动归位到 #world_popup_entries_list 正上方）。",
+      "note": "v3.8.5 LAB（同步正式版 v3.8.4 + Phase 2 二级懒加载分包）：完整合入正式版 v3.8.4 世界书 5 项升级（活节点工具条去重与晚挂载归位、条目/表单宽度锁定、极速同步一键展开/折叠、备注标题默认锁定防误触与双击/双触解锁及失焦复锁、仅三条杠 .drag-handle 可拖拽）并修复原版 25 处乱码、重引入的 :has() 与 sortable 未还原问题；将 diag/ui-fold/hazard 拆为按需懒加载 ES 模块并把面板描述与弹窗事件收口进 panel.min.js，核心 runtime.min.js 瘦身至 190.3 KB（桌面端默认冷启动 0 额外请求）；同时修复 _bindHostEvents wi_bound 抛错阻断事件注册、_obsBus 重建 takeRecords() 漏记录、_syncChatObs 替换 #chat 残留旧监听、wf_toggle_all 锚点相对滚动锁定、_seLab $(e) 与 CSS 插值压缩空格丢失等隐患。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
     {
-      "version": "3.8.1",
+      "version": "3.8.4",
       "date": "2026-12-25",
-      "note": "v3.8.1 正式版（世界书折叠热修）：修复开启世界书极简折叠后“一键展开再点一键折叠只折第一条”及 PC 顶部列标题同步问题。（LAB 回退包已内联 panel.min.js，支持 100% 离线无损切换）",
+      "note": "v3.8.4 正式版（零乱码 · 零 :has() · 自包含离线回退快照）",
       "channel": "stable",
-      "file": "./versions/v3.8.1.min.js"
+      "file": "./versions/v3.8.4.min.js"
     }
   ],
   "versions": [
     {
-      "version": "3.8.3",
+      "version": "3.8.5",
       "date": "2026-12-25",
       "channel": "experimental",
-      "title": "世界书批量折叠死循环修复 & 工具条归位",
-      "highlights": [
-        "修复 wf_toggle_all 时间片循环 break 跳过 a++ 造成的单条目无限死循环卡死",
-        "wf_ensure_bar 自动将晚挂载的工具条归位到 #world_popup_entries_list 正上方"
-      ],
+      "title": "同步 v3.8.4 + Phase 2 二级懒加载分包 + 全量修复",
+      "note": "v3.8.5 LAB（同步正式版 v3.8.4 + Phase 2 二级懒加载分包）：完整合入正式版 v3.8.4 世界书 5 项升级（活节点工具条去重与晚挂载归位、条目/表单宽度锁定、极速同步一键展开/折叠、备注标题默认锁定防误触与双击/双触解锁及失焦复锁、仅三条杠 .drag-handle 可拖拽）并修复原版 25 处乱码、重引入的 :has() 与 sortable 未还原问题；将 diag/ui-fold/hazard 拆为按需懒加载 ES 模块并把面板描述与弹窗事件收口进 panel.min.js，核心 runtime.min.js 瘦身至 190.3 KB（桌面端默认冷启动 0 额外请求）；同时修复 _bindHostEvents wi_bound 抛错阻断事件注册、_obsBus 重建 takeRecords() 漏记录、_syncChatObs 替换 #chat 残留旧监听、wf_toggle_all 锚点相对滚动锁定、_seLab $(e) 与 CSS 插值压缩空格丢失等隐患。",
       "file": "./engine/runtime.min.js"
     },
     {
-      "version": "3.8.1",
+      "version": "3.8.4",
       "date": "2026-12-25",
       "channel": "stable",
-      "title": "正式版 v3.8.1（世界书折叠热修 · 自包含回退）",
-      "note": "v3.8.1 正式版（世界书折叠热修）：修复开启世界书极简折叠后“一键展开再点一键折叠只折第一条”及 PC 顶部列标题同步问题。（LAB 回退包已内联 panel.min.js，支持 100% 离线无损切换）",
-      "file": "./versions/v3.8.1.min.js"
+      "title": "正式版 v3.8.4（自包含离线回退）",
+      "file": "./versions/v3.8.4.min.js"
     }
   ]
 }

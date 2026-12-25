@@ -1,45 +1,40 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.8.2 LAB`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.8.5 LAB`
 
-> **实验室分支（`lab`）** · 基于 `v3.8.1` 正式版递增测试（面板哈希 `40678712` · **67 项**开关 · 默认关闭黑匣子诊断）
+> **实验室分支（`lab`）** · 同步 `main v3.8.4` + Phase 2 二级按需懒加载分包（**67 项**开关 · 桌面端默认冷启动 **0 额外模块请求**）
+> 模块哈希：`panel=4a0c69e6` · `diag=f0f23b7d` · `ui-fold=ce5a6d5f` · `hazard=861ce698`
 
-面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端的零侵入高性能流畅引擎。
-
-## 模块化分层结构 (`dist/`)
+## 分层目录 (`dist/`)
 
 ```text
 dist/
-├── core.min.js               # 轻量版本路由与防黑屏切换加载器（带并发锁）
-├── releases.json             # 通道、版本号与回退快照清单
+├── core.min.js               # 轻量版本路由与防黑屏切换加载器
+├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时（含 _obsBus 统一观测总线与重构 _life）
-│   └── panel.min.js          # 四页签控制台（首次打开按需懒加载）
-├── theme/
-│   └── modal-css.min.js      # 双形态面板样式
-├── settings/
-│   ├── releases.json         # 版本通道清单（JSON）
-│   └── releases.min.js       # 版本元数据模块
-└── versions/
-    └── v3.8.1.min.js         # 自包含离线回退快照（已内联面板，零 404）
+│   ├── runtime.min.js        # 核心运行时 (190.3 KB)
+│   ├── panel.min.js          # 控制台渲染 + 描述 + 弹窗事件 (按需) · `4a0c69e6`
+│   ├── diag.min.js           # 黑匣子 / 探针 / 存储与样式雷达 (按需) · `f0f23b7d`
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · `ce5a6d5f`
+│   └── hazard.min.js         # 极危舱 / 静态模糊 / 管线可选加速 (按需) · `861ce698`
+├── theme/modal-css.min.js    # 双形态面板样式
+├── settings/                 # 版本通道元数据
+└── versions/v3.8.4.min.js    # 零乱码自包含离线回退快照（零 404）
 ```
 
-## `v3.8.2 LAB` 更新内容（Phase 1）
+## `v3.8.5 LAB` 更新内容
 
-1. **`v3.8.1` 世界书折叠热修严谨重构（零 `:has()` / 防卡顿 / 防乱跳）**
-   - 移除热修引入的 `:has()` CSS 规则，回归零 `:has()` O(1) `st-oce-wi-all-folded` 同步，兼容 `#WIEntryHeaderTitlesPC` 在列表内/外的全部布局，避免大世界书样式失效风暴。
-   - 精准定位条目**外层**抽屉开关与图标，绝不误触嵌套在正文里的子抽屉；`wf_toggle_all` 不跳过 `.dormant`，折叠时自下而上按 8ms 帧预算分批执行、批处理期临时关闭 `jQuery.fx` 动画并实时钳位恢复滚动位置，彻底消除展开后乱跳与点击风暴。
-   - 修复单条开关时 `inline-drawer-toggle`（原生 + jQuery）与微任务同帧更新顶部列标题及计数（移除 `e.all > e.total` 冗余死分支）。
-2. **统一 DOM 观测总线（`_obsBus`）**
-   - 合并 `document.documentElement`、`document.body`、`#left-nav-panel` 与 `#WorldInfo` 的重复 `MutationObserver`，微任务批处理分发；流式吐字期自动挂起非必要抽屉订阅。
-   - TT 有界虚拟化（`Sn() === true`）下 `#chat` 保持 **0** 个观察器，且支持运行时动态切换即刻解绑。
-3. **`_life` 生命周期重构**
-   - 新增 `timeout()` / `interval()`（执行后自动出队，防止长会话闭包堆积）与 `scope()` 子作用域回收机制；`_obsBus.clearAll()` 纳入 `disposeAll()` 兜底清零。
-4. **清零 5 项审计真 Bug**
-   - 流式期 `Vn()` Short-circuit 改用 `IntersectionObserver` 集合 `Te`（O(1)、0 次 `getBoundingClientRect()` 回流）并补前置 `Sn()` 守卫；
-   - 补齐 `freeze-flagged`、`_onSwipeTrim()` 与 `#chat` 新增楼层 `_deadImgSweep`/`jn()` 的 `Sn()` 有界虚拟化守卫；
-   - 修复 `restore-latest` 失败吞错，补齐错误日志与 Toast 提示；
-   - 统一 `MESSAGE_SWIPED`、`runDomRadar`、`ra()` 清道夫文案与 `offscreenAnimPause` 状态读值为实时 `Sn()`。
-5. **修复 `v3.8.1` 离线回退快照 404**
-   - `dist/versions/v3.8.1.min.js` 已内联 `v3.8.1` 对应 `panel.min.js`，从 `v3.8.2 LAB` 回退至 `v3.8.1` 100% 离线可用。
+1. **完整同步 `v3.8.4` 世界书 5 项升级（零乱码 / 零 `:has()`）**
+   - 活节点引用 `wf_bar_el` + `wf_dedupe_bars()` 根治工具条重复增殖，条目列表晚挂载时自动归位至正上方；
+   - 锁定世界书条目与表单容器宽度，消除展开态与折叠态卡片宽度不一致；
+   - 极速同步一键展开/折叠（无 8ms 分片中断与“处理中…”卡死），并升级为**单次锚点相对滚动锁定**；
+   - 条目备注框 `textarea[name="comment"]` 默认只读防误触，双击/双触解锁编辑，失焦自动复锁，禁用时全量解锁；
+   - 仅允许按住三条杠（`.drag-handle`）拖拽排序，滑屏不误拖，且禁用时自动恢复原有 jQuery sortable 选项。
+2. **二级按需懒加载分包（Phase 2）**
+   - 将 `diag` / `ui-fold` / `hazard` 拆为按需懒加载 ES 模块，面板描述与弹窗事件收口进 `panel.min.js`，冷启动核心 `runtime.min.js` 从 `468.8 KB` 降至 **`190.3 KB`**；
+   - 全部按需分包统一带 SHA-8 缓存戳、版本握手与单次失配重试防死循环；桌面端默认冷启动 **0 额外模块请求**，`charSearchImeDebounce` / `customCssHeal` / `bgWakeLock` / `bgAudioKeepAlive` / `bgHiddenSlim` / `longSessionReload` 均为事件驱动按需触发。
+3. **关键 Bug 修复与回归保障**
+   - 修复 `_bindHostEvents()` 引用未定义 `wi_bound` 导致宿主事件注册中断的隐患；
+   - 修复 `_obsBus._syncObs` 重建观察器签名时 `takeRecords()` 漏记录、`_schedFlush` 销毁态守卫、`_syncChatObs` 替换 `#chat` 残留旧监听；
+   - 修复 `_seLab` 内 `$(e)` 误用与 `getStats`/`getStatus` 代理一致性、`ov_open` 跨包桥接、`Ca()` 版本失配防三次重试、CSS 模板插值压缩丢失后置空格；
+   - 修复 `main v3.8.4` 上传中出现的乱码字符并清除世界书 CSS 重引入的 `:has()`。
 
-## 版权声明
-Copyright © 2026 **KenTkymms**. All Rights Reserved. 详见 [LICENSE](./LICENSE)。
+Copyright © 2026 **KenTkymms**. All Rights Reserved.
