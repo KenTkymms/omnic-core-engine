@@ -1,16 +1,23 @@
 {
-  "version": "3.8.0",
+  "version": "3.8.1",
   "channel": "stable",
-  "latest": "3.8.0",
+  "latest": "3.8.1",
   "updatedAt": "2026-12-25",
   "experimental": [],
   "stable": [
+    {
+      "version": "3.8.1",
+      "date": "2026-12-25",
+      "note": "v3.8.1 正式版（世界书折叠热修）：修复开启世界书极简折叠后“一键展开再点一键折叠只折第一条”（折叠与展开数统计不再跳过 .dormant 条目，且精准定位外层条目开关避免嵌套抽屉干扰）；修复条目展开后 PC 顶部列标题（位置/顺序/触发%）缺失（改用纯 CSS :has() 与条目同帧同步，并补齐 jQuery inline-drawer-toggle 监听）；回退归档同步为 v3.8.1 → v3.8.0 → v3.6.1。",
+      "channel": "stable",
+      "file": "./engine/runtime.min.js"
+    },
     {
       "version": "3.8.0",
       "date": "2026-12-25",
       "note": "v3.8.0 正式版：按需懒加载控制台（panel.min.js）、四页签 67 项开关正式转正；新增世界书极简折叠（单键展开/折叠、纯 CSS 隐藏低频参数）、预设界面折叠与 API 界面极简折叠；全面适配 TauriTavern 有界 DOM 虚拟化（Sn() 统一守卫）、安卓返回键宿主优先消费与二次防误触退聊；合并三轮全量审计修复（riskFreezeDetails 崩溃、离屏视频/动效漏追、全局点击风暴、ch_run() 样式防丢、黑匣子清空防写回、并发版本切换锁、控制台样式与降级外壳对齐），并通过 4 环境零报错压力测试。",
       "channel": "stable",
-      "file": "./engine/runtime.min.js"
+      "file": "./versions/v3.8.0.min.js"
     },
     {
       "version": "3.6.1",
@@ -18,16 +25,17 @@
       "note": "v3.6.1 正式版（小热修）：为 omnic-core:v9:hostBackup 新增共享单次内存缓存 _hb，整个会话最多读取/解析一次 localStorage，消除 ttTailLock 与 mobileStreamCap 的重复同步读取及跨键覆写风险；回退归档同步为 v3.6.1 → v3.6.0 → v3.5.0。",
       "channel": "stable",
       "file": "./versions/v3.6.1.min.js"
-    },
-    {
-      "version": "3.6.0",
-      "date": "2026-12-24",
-      "note": "v3.6.0 正式版：四页签架构（仪表 / 引擎 / 体验 / 遥测）与 14 舱 60 项开关正式转正；新增弱网/断网感知、超大粘贴拦截、宿主设置崩溃防丢备份、genStallAlert 富楼层免误报、移动端按钮尺寸防御锁、QR 栏深层并入、遥测去焦虑分级，以及鸡尾酒+ / 柏宝箱 v1.2.0 协同避让。",
-      "channel": "stable",
-      "file": "./versions/v3.6.0.min.js"
     }
   ],
   "versions": [
+    {
+      "version": "3.8.1",
+      "date": "2026-12-25",
+      "channel": "stable",
+      "title": "正式版 v3.8.1",
+      "note": "v3.8.1 正式版（世界书折叠热修）：修复开启世界书极简折叠后“一键展开再点一键折叠只折第一条”（折叠与展开数统计不再跳过 .dormant 条目，且精准定位外层条目开关避免嵌套抽屉干扰）；修复条目展开后 PC 顶部列标题（位置/顺序/触发%）缺失（改用纯 CSS :has() 与条目同帧同步，并补齐 jQuery inline-drawer-toggle 监听）；回退归档同步为 v3.8.1 → v3.8.0 → v3.6.1。",
+      "file": "./engine/runtime.min.js"
+    },
     {
       "version": "3.8.0",
       "date": "2026-12-25",
@@ -38,7 +46,8 @@
         "界面整理三件套正式转正（默认关闭、按需开启）：世界书极简折叠（单键展开/折叠 + 纯 CSS 零延迟隐藏参数）、预设界面折叠、API 界面极简折叠，全自动避让第三方改造插件",
         "TauriTavern 深度适配：全量 13 处楼层操作与滚动逻辑统一收口 Sn() 有界虚拟化守卫；安卓返回键保留宿主优先一键关弹窗，同时精确拦截无弹窗时的合成退聊点击以恢复 2s 二次防误触",
         "三轮全量审计清零真 Bug：修复 riskFreezeDetails 变量遮蔽崩溃与切房残留、offscreenAnimPause/deepUnloadVideos 回滚漏追、世界书/预设/API 全局点击风暴、ch_run() 读错 power_user、im_clk 过期双击吞单击、黑匣子清空防写回、core.min.js 版本切换并发锁与 4 个未定义 CSS 变量/7 处类错误；全量 4 环境交互压测 0 报错"
-      ]
+      ],
+      "file": "./versions/v3.8.0.min.js"
     },
     {
       "version": "3.6.1",
