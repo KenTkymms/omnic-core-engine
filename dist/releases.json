@@ -1,13 +1,13 @@
 {
-  "version": "3.7.12",
+  "version": "3.7.13",
   "channel": "experimental",
-  "latest": "3.7.12",
+  "latest": "3.7.13",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.12",
+      "version": "3.7.13",
       "date": "2026-12-25",
-      "note": "v3.7.12 LAB：全量深度核验修复——修复 riskFreezeDetails 遮蔽 document 崩溃(P0)、readPosMemory 在 TT 有界虚拟化/纯文本聊天失效(P0)、补齐 7 项 DOM 修改模块 Sn() 有界守卫(P0)、__TAURITAVERN_HANDLE_BACK__ 改为宿主优先消费并加 ABI 校验(P0)；世界书折叠升级纯 CSS 兄弟选择器零延迟隐藏参数、修复双定时器自杀、监听 inline-drawer-toggle 与 TT 列表重挂载、准确统计休眠条目总数；黑匣子 En.B 改为渐进合法 JSON 裁剪并补 /Users/ 与 /home/ 脱敏；修复 eventSource 竞态延迟重试、6 项销毁清理移出 CHAT_CHANGED、sa() 清理 Xe 全局监听；_cfgSnap 收口 _ls、undo-cfg/reset-cfg/Ba/导入补全状态与卸载还原；_seLab.D 豁免核心样式表并保护交互状态属性，_hzTimer/consoleStormGuard 加原型身份校验与分通道限流；di_sync 避让柏宝箱头像懒加载、Ct/qn OLED 兼顾 body、_cbFb 适配弹窗焦点陷阱、_stallWatch 计入思考块且不跳过尾楼、core.min.js 兼容 HEAD 405/501 并修复恢复条吞错；全量 7B content-visibility 补 @supports、strip-shadow 不剥离头像/图标 filter、统一 15 项核心基座计数与桌面端禁用显示。",
+      "note": "v3.7.13 LAB：第三轮全量深挖修复——修复 TT 返回键宿主优先吞掉二次防误触退出聊天回归(P0)、补齐 oo()/_refreshChatCache() 对离屏视频卸载与离屏动效冻帧的追踪并移除 wa 跳过立即扫盘(P0)、收敛世界书/预设/API 折叠全局点击风暴并移除 ap_live_on 重复观察器(P0)、修复 ch_run() 读错 power_user 导致 CSS 防丢失效(P0)、修复 _seLab 切房后冰封详情节点残留导致后续聊天失效并追踪 qEl 重绑(P0)；修复 panel.min.js riskFreezeDetails 运算符优先级显示 [object Object]块、upd-apply 更新中按钮消失、4 个未定义 CSS 变量与 7 个未定义类及 _panelShell() 外壳错误；修复黑匣子 En 清空后关开关/刷新写回 localStorage 并重置峰值；修复 im_clk 过期双击态吞单击与外部沉浸硬阻断；修复 #qr--bar/预设列表观察器重建卡死与世界书晚绑定 eventSource；补齐剩余 6 处 Sn() 有界守卫；core.min.js 新增版本切换并发锁；修复 _deadImgErr 标记错写、_readPos 选择器清洗与 E() 跳转及日间/安全区样式、OLED 检测覆盖 body 与视频遥测计数。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,18 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.7.13",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "第三轮全量深挖修复（TT 返回键防误触回归 / 离屏视频与动效 / 全局点击风暴 / CSS 防丢 / 面板与黑匣子加固）",
+      "highlights": [
+        "P0 修复：TT 原生 handleBackNavigation() 同步执行期拦截合成 #option_close_chat 点击，保留宿主优先弹窗关闭并恢复 2s 二次防误触退聊；补齐 oo()/_refreshChatCache() 对 deepUnloadVideos 与 offscreenAnimPause 的追踪且关闭 wa 跳过",
+        "P0 修复：世界书/预设/API 折叠点击监听收敛至对应抽屉入口/内部，消除普通聊天区点击风暴并去掉 ap_live_on 重复观察器；ch_run() 改为读取 powerUserSettings.custom_css；_seLab 切房清理分离节点并追踪 qEl",
+        "P1 修复：修复 riskFreezeDetails ([object Object]块) 与更新中按钮消失、补齐 panel.min.js 与 _panelShell() 未定义 CSS 变量/类、修复黑匣子清空后写回与峰值未清零、修复 im_clk 过期双击吞单击与外部沉浸硬拦、修复 QR/预设观察器重绑与世界书晚绑定 eventSource、补齐剩余 6 处 Sn() 守卫",
+        "P2 修复：core.min.js 版本切换增加并发锁；修正 _deadImgErr 标记错写、_readPos 选择器清洗与 E() 跳转/安全区/日间样式、te_clk 走 E()、OLED 全链路检查 body、遥测视频数计入 _vidSet.size"
+      ]
+    },
     {
       "version": "3.7.12",
       "date": "2026-12-25",

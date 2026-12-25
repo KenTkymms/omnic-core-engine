@@ -1,9 +1,25 @@
-# 智械核芯 · 星仪重铸引擎 (实验室分支 `lab` · `v3.7.12 LAB`)
+# 智械核芯 · 星仪重铸引擎 (实验室分支 `lab` · `v3.7.13 LAB`)
 
-> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.7.12 LAB`，四页签架构、共 **67 项**按需可逆开关，全部新增界面整理与实验能力默认关闭、按需开启），面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端，严格坚持**零侵入、不搬家原生 DOM、零 `fetch` 劫持、绝不另存明文密钥**的底层原则。
+> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.7.13 LAB`，四页签架构、共 **67 项**按需可逆开关，全部新增界面整理与实验能力默认关闭、按需开启），面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端，严格坚持**零侵入、不搬家原生 DOM、零 `fetch` 劫持、绝不另存明文密钥**的底层原则。
 
-- **分支名**：`lab`（运行时通道 `n="experimental"`，面板哈希 `ffecb840`）
+- **分支名**：`lab`（运行时通道 `n="experimental"`，面板哈希 `e276b882`）
 - **回退快照**：`stable` 离线回退槽位 `3.5.0`（全部 `file` 指针经校验存在）
+
+## `v3.7.13 LAB` 更新重点
+
+- **P0 回归、性能风暴与核心失效清零**：
+  - **TT 返回键防误触退聊恢复**：保留 TT 宿主优先消费弹窗/抽屉，并在调用宿主 `handleBackNavigation()` 同步期精确拦截无弹窗时的合成 `#option_close_chat` 点击，首次弹 2s 确认提示并返回 `true`，二次滑动放行退聊；
+  - **离屏视频卸载与离屏动效冻帧修复**：`_refreshChatCache()` / `oo()` 补齐对 `deepUnloadVideos` / `offscreenAnimPause` / `_vidSet` / `_oaSet` 的追踪，防止回滚后动画永久冻死或视频永不卸载；移除 `wa` 中对应 3 项媒体卸载开关，开启即刻执行；
+  - **全局点击风暴收敛**：世界书/预设/API 折叠的捕获期点击监听仅在命中对应抽屉入口/内部时触发，普通聊天区点击零开销，并移除 `ap_live_on` 重复观察器；
+  - **`ch_run()` 与 `_seLab` 修复**：`ch_run()` 优先读取 `powerUserSettings.custom_css`；`_seLab` 新增 `pruneDetails()` 与 `qEl` 追踪，切房释放旧聊天冰封节点引用并在新聊天正常重绑。
+- **P1 面板、黑匣子与宿主协同加固**：
+  - 修复 `riskFreezeDetails` 标题运算符优先级显示 `([object Object]块)` 及 `upd-apply` 进入更新态后按钮消失的问题，并给 `?? 0 > 0` 表达式补齐显式括号；
+  - 修复 `panel.min.js` 内全部未定义 CSS 变量（`--om-line` / `--om-bg2` / `--om-fg` / `--om-danger`）与类（`.omnic-box-title` / `.omnic-trow-main` / `.omnic-trow-desc` / `.is-on`）及 `_panelShell()` 降级外壳类；
+  - 黑匣子 `En` 清空后不再于 `sync(false)` / `pagehide` / `uninstall` 写回 `localStorage`，并重置峰值指标；
+  - `im_clk` 修复过期双击态吞单击，并在外部沉浸模式激活时硬阻断切换开启；`Ea()` / `pm_apply()` 追踪 DOM 替换并重绑观察器，`wi_sync()` 补 `childList: true`，`_bindHostEvents()` 为世界书补晚绑定；补齐剩余 6 处 `Sn()` 有界守卫。
+- **P2 边界与细节修复**：
+  - `core.min.js` `switchVersion()` 增加并发锁防止连点竞态；
+  - 修正 `_deadImgErr` / `_deadImgSweep` 图片卸载标记错写、`_readPos.f()` 数字清洗与 `E()` 跳转及安全区/日间主题配色、`te_clk` 走 `E()`、OLED 全链路补检 `body`、更新 `_od` 文案并将 `_vidSet.size` 计入遥测视频计数。
 
 ## `v3.7.12 LAB` 更新重点
 
