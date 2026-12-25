@@ -1,13 +1,13 @@
 {
-  "version": "3.8.7",
+  "version": "3.8.10",
   "channel": "experimental",
-  "latest": "3.8.7",
+  "latest": "3.8.10",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.8.7",
+      "version": "3.8.10",
       "date": "2026-12-25",
-      "note": "v3.8.7 LAB（P0 检修维护版）：① 全局 sortable .drag-handle 拖拽保护（覆盖世界书、预设及 6 个 handle:false 采样/QR 列表，自动注入轻量把手、关闭原生 draggable=true 劫持并支持全量还原）；② 将 dedupeFloorStyles / consoleStormGuard / bgHiddenSlim / longSessionReload 移出 mobile 默认档并一次性迁移，手机端冷启动真正 0 加载 hazard.min.js；③ 历史旧楼精准脱壳改为按 .mes 实时标记尾 2 楼 data-oce-tail=\"1\"（免疫书架/欢迎面板错位），并给单楼唤醒加上与沉浸阅读/三击编辑的点击优先级避让；④ 流式 CSS 减负统一改用 html.st-oce-streaming（同步 data-generating 与生成生命周期事件），并将 data-tt-chat-end 守卫收敛至尾部 4 楼，避免长聊天旧楼残留阻断休眠。",
+      "note": "v3.8.10 LAB（TT Canary 2026.12.25 对齐版）：① 修复 hazard.min.js 中 _diAct 异步回调裸 ln 引发的 ReferenceError，并基于 TT 1a916348 源码解除对 right-nav-panel 头像卸载的误让权；② 适配 TT Embedded Runtime managed-iframe-slot.js 微任务删标与小贝 LWB .xiaobaix-iframe-wrapper（保护 [data-tt-runtime-slot-id] 内 iframe/canvas/details 并校验 embedded_runtime_profile !== \"off\"）；③ blockAutoFocus 放行 TT 应用内助手（#tt-assistant / .ttia-root）与设置窗，backGuard G() 纳入 #tt-assistant；④ 世界书折叠跳过 TT 原生 .world_entry.dormant（c4aeeccf）离屏备注加锁与锚点布局读取；⑤ 修正 README 开关计数为 64 项。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -23,11 +23,11 @@
   ],
   "versions": [
     {
-      "version": "3.8.7",
+      "version": "3.8.10",
       "date": "2026-12-25",
       "channel": "experimental",
-      "title": "P0 检修：全局 sortable 保护 / 手机 0-hazard 冷启动 / tail-2 精准脱壳 / 统一流式信号",
-      "note": "v3.8.7 LAB（P0 检修维护版）：① 全局 sortable .drag-handle 拖拽保护（覆盖世界书、预设及 6 个 handle:false 采样/QR 列表，自动注入轻量把手、关闭原生 draggable=true 劫持并支持全量还原）；② 将 dedupeFloorStyles / consoleStormGuard / bgHiddenSlim / longSessionReload 移出 mobile 默认档并一次性迁移，手机端冷启动真正 0 加载 hazard.min.js；③ 历史旧楼精准脱壳改为按 .mes 实时标记尾 2 楼 data-oce-tail=\"1\"（免疫书架/欢迎面板错位），并给单楼唤醒加上与沉浸阅读/三击编辑的点击优先级避让；④ 流式 CSS 减负统一改用 html.st-oce-streaming（同步 data-generating 与生成生命周期事件），并将 data-tt-chat-end 守卫收敛至尾部 4 楼，避免长聊天旧楼残留阻断休眠。",
+      "title": "TT Canary 2026.12.25 对齐：修 _diAct / ER & LWB 护盾 / 助手焦点与返回 / WI dormant",
+      "note": "v3.8.10 LAB（TT Canary 2026.12.25 对齐版）：① 修复 hazard.min.js 中 _diAct 异步回调裸 ln 引发的 ReferenceError，并基于 TT 1a916348 源码解除对 right-nav-panel 头像卸载的误让权；② 适配 TT Embedded Runtime managed-iframe-slot.js 微任务删标与小贝 LWB .xiaobaix-iframe-wrapper（保护 [data-tt-runtime-slot-id] 内 iframe/canvas/details 并校验 embedded_runtime_profile !== \"off\"）；③ blockAutoFocus 放行 TT 应用内助手（#tt-assistant / .ttia-root）与设置窗，backGuard G() 纳入 #tt-assistant；④ 世界书折叠跳过 TT 原生 .world_entry.dormant（c4aeeccf）离屏备注加锁与锚点布局读取；⑤ 修正 README 开关计数为 64 项。",
       "file": "./engine/runtime.min.js"
     },
     {

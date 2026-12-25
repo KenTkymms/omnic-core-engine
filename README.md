@@ -1,7 +1,7 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.8.7 LAB`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.8.10 LAB`
 
-> **实验室分支（`lab`）** · 同步 `main v3.8.4` + Phase 2 二级按需懒加载分包（**67 项**开关 · 桌面端默认冷启动 **0 额外模块请求**）
-> 模块哈希：`panel=386ca51f` · `diag=666a57c2` · `ui-fold=c96564f2` · `hazard=f4cd8333`
+> **实验室分支（`lab`）** · 同步 `main v3.8.4` + Phase 2 二级按需懒加载分包（**64 项**开关 · 桌面端与手机端默认冷启动 **0 额外模块请求**）
+> 模块哈希：`panel=49c1a171` · `diag=895e028a` · `ui-fold=2d8e9c09` · `hazard=e98203ee`
 
 ## 分层目录 (`dist/`)
 
@@ -10,19 +10,39 @@ dist/
 ├── core.min.js               # 轻量版本路由与防黑屏切换加载器
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (192.5 KB)
-│   ├── panel.min.js          # 控制台渲染 + 描述 + 弹窗事件 (按需) · `386ca51f`
-│   ├── diag.min.js           # 黑匣子 / 探针 / 存储与样式雷达 (按需) · `666a57c2`
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · `c96564f2`
-│   └── hazard.min.js         # 极危舱 / 静态模糊 / 管线可选加速 (按需) · `f4cd8333`
+│   ├── runtime.min.js        # 核心运行时 (193.3 KB)
+│   ├── panel.min.js          # 控制台渲染 + 描述 + 弹窗事件 (按需) · `49c1a171`
+│   ├── diag.min.js           # 黑匣子 / 探针 / 存储与样式雷达 (按需) · `895e028a`
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · `2d8e9c09`
+│   └── hazard.min.js         # 极危舱 / 静态模糊 / 管线可选加速 (按需) · `e98203ee`
 ├── theme/modal-css.min.js    # 双形态面板样式
 ├── settings/                 # 版本通道元数据
 └── versions/v3.8.4.min.js    # 零乱码自包含离线回退快照（零 404）
 ```
 
-## `v3.8.7 LAB` 更新内容
+## `v3.8.10 LAB` 更新内容
 
-0. **`v3.8.7 LAB` P0 检修维护项（本版新增）**
+0. **`v3.8.10 LAB` TT Canary `2026.12.25`（`dev@4f1bab5966e4`）对齐修补（本版新增）**
+   - **修复 `hazard.min.js` `_diAct` 异步崩溃与误让权**：修复点击抽屉图标 120ms 后裸 `ln` 引发的 `ReferenceError`，并依据 TT `1a916348`（`panel-runtime` 从不托管 `#right-nav-panel`、也不再托管 `#Backgrounds`）解除 `drawerImgUnload` 对 `panel_runtime_profile` 的误让权。
+   - **TT Embedded Runtime 与 LWB 护盾补齐**：针对 `managed-iframe-slot.js` 在微任务里移除 `data-tt-runtime-managed` 的特性，补充 `[data-tt-runtime-slot-id] iframe` 休眠可见性护盾、`v()` / `<canvas>` 对 `.xiaobaix-iframe-wrapper` 的识别、`riskFreezeDetails` 对 `[data-tt-runtime-slot-id]` 的跳过，以及 `hasTtEmbeddedRuntime` 对 `embedded_runtime_profile !== "off"` 的判定。
+   - **应用内助手与设置弹窗兼容**：`blockAutoFocus` 放行 `#tt-assistant` / `.ttia-root` / `#tt-settings-root` / `.tt-settings-modal` 程序化聚焦；`backGuard G()` 纳入 `#tt-assistant`。
+   - **世界书 `.dormant` 离屏减负**：对齐 TT `c4aeeccf`，`wf_sync_cv` 与 `wf_toggle_all` 跳过离屏 `.world_entry.dormant`，避免不必要的备注锁修改与 `offsetTop`/`offsetHeight` 强回流。
+   - **文档修正**：README 开关计数修正为 **64 项**。
+
+0.0. **`v3.8.9 LAB` 终极提纯检修项（沿用）**
+   - **防僵尸懒加载**：`_lazyLoad` 在 `import()` 入口与返回后双重校验 `__isDead()`，销毁期彻底杜绝在途模块复活与样式回插。
+   - **TT 隐藏硬锁（零删除，ST 完整保留）**：`macroAndSaveFastPath` / `hiddenPanelCoalesce` / `bgWakeLock` / `bgAudioKeepAlive` 在 TT 端隐藏并硬锁；`chatIdlePrune` / `ttTailLock` 在 TT 原生虚拟化启用时自动隐藏并硬锁；`Da()` 计数自动剔除隐藏项；标准 ST 网页端全部可用。
+   - **移出 3 项负面优化（67 → 64 项）**：移除 `hzClampIntervals`（不再劫持全局 `setInterval`）、`fastTextShaping`、`riskSystemFont` 及其 CSS/UI 入口，旧配置自动迁移清零。
+   - **全懒加载分包 0 裸 MO**：`ui-fold`（4 个）与 `hazard`（2 个）局部 `MutationObserver` 全部统一收口进 `_obsBus`（流式期统一降频）。
+
+0.1. **`v3.8.8 LAB` P1 加固检修项（沿用）**
+   - **原型链崩溃修复与零 `getItem` 缓存**：`_lsGuard`、`_hzTimer`、`blockAutoFocus` 改用闭包不可变原始引用（第三方叠加包装后卸载永不崩溃）；`_lsGuard` 改为纯内存 `Map` 去重缓存（上限 128 键），彻底消除同步 `getItem` 反开销；`blockAutoFocus` 自动放行弹窗/对话框输入框。
+   - **TT 冲突开关硬锁定**：在 `K.isTT` 下硬锁 `macroAndSaveFastPath`、`hiddenPanelCoalesce`、`bgWakeLock`、`bgAudioKeepAlive`（配置加载层、逻辑层、面板 UI 与点击拦截四重防护）。
+   - **收紧 `st-mate` TT 让权判据**：不再仅凭裸 `stm-shell-active` / `stm-turbo-active` 或纯设置字段让权，要求存在真实顶栏/休眠节点/锚点 DOM，根治双空转。
+   - **OOM 门限与流式细节打磨**：`B()` 堆占比阈值由 `0.25` 抬至 `0.35`（移动 640/896、桌面 768/1400）；流式尾楼动画暂停放行 `.fa-spin` / `.fa-pulse`。
+   - **观察器与解绑加固**：`Pe` / `Oe` 收口进 `_obsBus`（`runtime.min.js` 裸 MO 降至 2 个），`ui-fold` 保存 `eventSource` 引用确保销毁期稳定解绑。
+
+0.2. **`v3.8.7 LAB` P0 检修维护项（沿用）**
    - **全局 sortable `.drag-handle` 保护**：将世界书专属保护升级为全局 `sg_*` 管理器，覆盖世界书、预设列表及 6 个 `handle: false` 列表（`kobold_order`、`koboldcpp_order`、`llamacpp_samplers_sortable`、`sampler_priority_container`、`sampler_priority_container_aphrodite`、`qr--global-setList` 等）；对无原生把手列表自动注入轻量 `☰` 把手并临时关闭 `draggable="true"`，禁用/卸载时 100% 还原原选项、移除注入节点并恢复 `draggable`。
    - **手机端冷启动 0 加载 `hazard.min.js`**：从 `mobile` 默认档移出 `dedupeFloorStyles`、`consoleStormGuard`、`bgHiddenSlim`、`longSessionReload`（附带 `_v387MobileColdBootMigrated` 一次性迁移，保留用户此后手动开启权利）。
    - **`panic-hist` 精确尾 2 楼与点击优先级**：改为仅按直接 `.mes` 节点实时维护 `data-oce-tail="1"`（彻底免疫书架/欢迎面板等非 `.mes` 节点错位）；捕获期唤醒旧楼时标记 `__oceFloorWoken` / `_pcWakeTs`，让 `immersiveReadMode` 与 `tripleTapEdit` 自动让出首击。
@@ -42,7 +62,7 @@ dist/
    - 条目备注框 `textarea[name="comment"]` 默认只读防误触，双击/双触解锁编辑，失焦自动复锁，禁用时全量解锁；
    - 仅允许按住三条杠（`.drag-handle`）拖拽排序，滑屏不误拖，且禁用时自动恢复原有 jQuery sortable 选项。
 2. **二级按需懒加载分包（Phase 2）**
-   - 将 `diag` / `ui-fold` / `hazard` 拆为按需懒加载 ES 模块，面板描述与弹窗事件收口进 `panel.min.js`，冷启动核心 `runtime.min.js` 从 `468.8 KB` 降至 **`192.5 KB`**；
+   - 将 `diag` / `ui-fold` / `hazard` 拆为按需懒加载 ES 模块，面板描述与弹窗事件收口进 `panel.min.js`，冷启动核心 `runtime.min.js` 从 `468.9 KB` 降至 **`193.3 KB`**；
    - 全部按需分包统一带 SHA-8 缓存戳、版本握手与单次失配重试防死循环；桌面端默认冷启动 **0 额外模块请求**，`charSearchImeDebounce` / `customCssHeal` / `bgWakeLock` / `bgAudioKeepAlive` / `bgHiddenSlim` / `longSessionReload` 均为事件驱动按需触发。
 3. **关键 Bug 修复与回归保障**
    - 修复 `_bindHostEvents()` 引用未定义 `wi_bound` 导致宿主事件注册中断的隐患；
