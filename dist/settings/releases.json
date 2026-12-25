@@ -1,285 +1,47 @@
 {
-  "version": "3.7.13",
+  "version": "3.8.2",
   "channel": "experimental",
-  "latest": "3.7.13",
+  "latest": "3.8.2",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.13",
+      "version": "3.8.2",
       "date": "2026-12-25",
-      "note": "v3.7.13 LAB：第三轮全量深挖修复——修复 TT 返回键宿主优先吞掉二次防误触退出聊天回归(P0)、补齐 oo()/_refreshChatCache() 对离屏视频卸载与离屏动效冻帧的追踪并移除 wa 跳过立即扫盘(P0)、收敛世界书/预设/API 折叠全局点击风暴并移除 ap_live_on 重复观察器(P0)、修复 ch_run() 读错 power_user 导致 CSS 防丢失效(P0)、修复 _seLab 切房后冰封详情节点残留导致后续聊天失效并追踪 qEl 重绑(P0)；修复 panel.min.js riskFreezeDetails 运算符优先级显示 [object Object]块、upd-apply 更新中按钮消失、4 个未定义 CSS 变量与 7 个未定义类及 _panelShell() 外壳错误；修复黑匣子 En 清空后关开关/刷新写回 localStorage 并重置峰值；修复 im_clk 过期双击态吞单击与外部沉浸硬阻断；修复 #qr--bar/预设列表观察器重建卡死与世界书晚绑定 eventSource；补齐剩余 6 处 Sn() 有界守卫；core.min.js 新增版本切换并发锁；修复 _deadImgErr 标记错写、_readPos 选择器清洗与 E() 跳转及日间/安全区样式、OLED 检测覆盖 body 与视频遥测计数。",
+      "note": "v3.8.2 LAB：重构 v3.8.1 世界书折叠热修（移除 :has() 样式规则改用 O(1) 同帧同步、精准定位外层条目开关防嵌套误触、帧预算分批 + 临时关闭 jQuery 动画 + 滚动位置钳位防乱跳、修复 .dormant 漏折与冗余计数文案）；落地统一 DOM 观测总线 _obsBus（合并 html/body/#left-nav-panel/#WorldInfo 重复观察器，TT 有界虚拟化下 #chat 0 观察器）；升级 _life 支持自动出队 timeout/interval 与子作用域；修复 5 项审计真 Bug（流式 Vn() O(N) 同步回流、freeze-flagged 与 _onSwipeTrim/新楼层 Sn() 守卫缺口、restore-latest 吞错、动态 Sn() 状态读值）；将 v3.8.1 离线回退快照改为自包含单文件消除 404。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
     {
-      "version": "3.5.0",
-      "date": "2026-12-24",
-      "note": "v3.5.0 正式版",
+      "version": "3.8.1",
+      "date": "2026-12-25",
+      "note": "v3.8.1 正式版（世界书折叠热修）：修复开启世界书极简折叠后“一键展开再点一键折叠只折第一条”及 PC 顶部列标题同步问题。（LAB 回退包已内联 panel.min.js，支持 100% 离线无损切换）",
       "channel": "stable",
-      "file": "./versions/v3.5.0.min.js"
+      "file": "./versions/v3.8.1.min.js"
     }
   ],
   "versions": [
     {
-      "version": "3.7.13",
+      "version": "3.8.2",
       "date": "2026-12-25",
-      "channel": "lab",
-      "title": "第三轮全量深挖修复（TT 返回键防误触回归 / 离屏视频与动效 / 全局点击风暴 / CSS 防丢 / 面板与黑匣子加固）",
+      "channel": "experimental",
+      "title": "Phase 1 底盘升级：观测总线 / 热修重构 / 5 Bug 清零 / 自包含回退",
       "highlights": [
-        "P0 修复：TT 原生 handleBackNavigation() 同步执行期拦截合成 #option_close_chat 点击，保留宿主优先弹窗关闭并恢复 2s 二次防误触退聊；补齐 oo()/_refreshChatCache() 对 deepUnloadVideos 与 offscreenAnimPause 的追踪且关闭 wa 跳过",
-        "P0 修复：世界书/预设/API 折叠点击监听收敛至对应抽屉入口/内部，消除普通聊天区点击风暴并去掉 ap_live_on 重复观察器；ch_run() 改为读取 powerUserSettings.custom_css；_seLab 切房清理分离节点并追踪 qEl",
-        "P1 修复：修复 riskFreezeDetails ([object Object]块) 与更新中按钮消失、补齐 panel.min.js 与 _panelShell() 未定义 CSS 变量/类、修复黑匣子清空后写回与峰值未清零、修复 im_clk 过期双击吞单击与外部沉浸硬拦、修复 QR/预设观察器重绑与世界书晚绑定 eventSource、补齐剩余 6 处 Sn() 守卫",
-        "P2 修复：core.min.js 版本切换增加并发锁；修正 _deadImgErr 标记错写、_readPos 选择器清洗与 E() 跳转/安全区/日间样式、te_clk 走 E()、OLED 全链路检查 body、遥测视频数计入 _vidSet.size"
-      ]
+        "世界书折叠热修严谨重构：零 :has() 同帧同步 PC 列标题、精准外层抽屉判定、帧预算分批 + 临时禁用 jQuery 动画 + 滚动钳位防乱跳",
+        "统一 DOM 观测总线 _obsBus：按容器合并 html/body/#left-nav-panel/#WorldInfo 重复观察器，流式期挂起非必要订阅，TT 有界模式下 #chat 0 观察器",
+        "_life 生命周期升级：timeout/interval 执行完自动出队零闭包堆积，新增 scope() 子注册表",
+        "清零 5 项审计真 Bug + v3.8.1 离线回退快照自包含打包消除 404"
+      ],
+      "file": "./engine/runtime.min.js"
     },
     {
-      "version": "3.7.12",
+      "version": "3.8.1",
       "date": "2026-12-25",
-      "channel": "lab",
-      "title": "全量深度核验修复（P0 崩溃/失效清零 + TT 有界守卫 + 世界书/黑匣子/生命周期加固）",
-      "highlights": [
-        "P0 修复：riskFreezeDetails 去除变量遮蔽崩溃并加 Sn() 守卫；readPosMemory 纳入 scroll 绑定且在 TT 有界虚拟化下不误删断点。",
-        "TT 契约加固：补齐 _reclaimMesCanvas / ft / _tfold / chd_run / _hzStyles / _seLab.P / _seLab.W 全部 7 项 Sn() 守卫；返回键改为宿主优先消费并校验 ABI；core.min.js 兼容 HEAD 405/501。",
-        "世界书折叠升级：改用纯 CSS .inline-drawer-icon:not(.up) ~ .flex-container .WIEnteryHeaderControls，修复双定时器自杀、绑定 inline-drawer-toggle、追踪列表重挂载并准确统计 dormant 总数。",
-        "安全与生命周期：En.B 渐进合法 JSON 裁剪并补 /Users/、/home/ 脱敏；6 项清理移出 CHAT_CHANGED 并加 eventSource 延迟重试；sa() 补清 Xe；_seLab.D 豁免核心样式表且 hard 模式保留交互属性；_hzTimer/consoleStormGuard 加原型身份校验与分通道限流。",
-        "体验与一致性：_cfgSnap 收口 _ls、undo-cfg/reset-cfg/Ba/导入补全状态与卸载还原；di_sync 避让柏宝箱头像懒加载；_cbFb 适配焦点陷阱；_stallWatch 计入思考块；全量 content-visibility 补 @supports；strip-shadow 不误伤头像/按钮 filter；统一 15 项基座计数与桌面端禁用显示。"
-      ]
-    },
-    {
-      "version": "3.7.10",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "工程底座加固（自动化发版管线 + 面板契约握手 + 统一存储层 + 中央生命周期注册表）",
-      "highlights": [
-        "构建管线单源自动化：同一脚本统一注入版本号、通道常量（experimental/stable）、manifest 与构建期 panel.min.js SHA-256 短哈希，校验所有 releases.json 离线回退指针存在性，并自动同步 README 的页签数、开关数与回退槽位。",
-        "panel / runtime 契约握手：panel.min.js 导出 PANEL_VERSION，加载期与渲染期双端校验运行时版本，一旦因缓存失配自动带时间戳 &r= 强制重载一次，消除白屏/半旧面板隐患。",
-        "存储层收口与 _hb 刷新：新增统一守卫封装 _ls（配额探测、JSON schema 校验、写满/写失败 30 秒节流轻提示），收口核心配置保存与宿主备份；_hb 新增 30 秒 TTL 与跨标签页 storage 事件自动失效。",
-        "中央生命周期注册表 _life：统一托管事件监听、观察器与定时器，destroy() 末尾调用 _life.disposeAll() 兜底清零，防止未来新模块遗漏解绑；配套自动化冒烟回归测试每版必跑。"
-      ]
-    },
-    {
-      "version": "3.7.7",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "API 与世界书极简零侵入重构（去臃肿、去预览提示、还原原生美观）",
-      "highlights": [
-        "API 界面极简折叠（apiUiEnhance）：移除顶部带模型名的伴生栏与模型过滤框；零侵入纯 CSS 只保留「自定义端点（隐藏红圈预览与 /v1 提示）、自定义 API 密钥、输入模型名、可用模型、连接/附加参数/发送测试消息」，其余所有多余区块收进一条极简虚线折叠按钮，不搬家任何原生 DOM。",
-        "世界书极简折叠（worldInfoFold）：彻底砍掉条内高级参数按钮、排序态按钮与厚重工具条，回归无底色、无框线的极简一行顶部设置折叠与全折/全展，完全不碰世界书条目内部排版，彻底零抖动。",
-        "继续保持原生 DOM 实证避让：独立浮窗/覆盖层插件不误让权，仅原生抽屉 DOM 被改写时退让。"
-      ]
-    },
-    {
-      "version": "3.7.6",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "原生 DOM 实证避让 + 世界书彻底止抖 + 宿主主题自然融肤",
-      "highlights": [
-        "三套界面整理（预设 / 世界书 / API 连接）统一收口为「作用于原生界面才避让」：第三方插件如为独立浮窗/覆盖层（未改写原生抽屉内部 DOM），绝不误让权；仅当原生抽屉内部被注入接管节点或原生核心控件被隐藏时才干净退让。",
-        "世界书彻底止抖：移除 wf_dr_mo 变动连打 4 次 wf_kick() 的重绘源，改为仅在抽屉打开或节点重建时单次调度，并移除条目列表属性监听，消除展开/滚动时的反复跳动。",
-        "宿主主题自然融肤：世界书与 API 伴生条及条内折叠按钮全部去除硬编码蓝底，改为透明底 + 继承 var(--SmartThemeBorderColor) / var(--SmartThemeBodyColor) 宿主变量，自然贴合 TT 原生与任意美化主题。"
-      ]
-    },
-    {
-      "version": "3.7.5",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "工程底座加固（自动化发版管线 + 面板契约握手 + 统一存储层 + 中央生命周期注册表）",
-      "highlights": [
-        "构建管线单源自动化：同一脚本统一注入版本号、通道常量（experimental/stable）、manifest 与构建期 panel.min.js SHA-256 短哈希，校验所有 releases.json 离线回退指针存在性，并自动同步 README 的页签数、开关数与回退槽位。",
-        "panel / runtime 契约握手：panel.min.js 导出 PANEL_VERSION，加载期与渲染期双端校验运行时版本，一旦因缓存失配自动带时间戳 &r= 强制重载一次，消除白屏/半旧面板隐患。",
-        "存储层收口与 _hb 刷新：新增统一守卫封装 _ls（配额探测、JSON schema 校验、写满/写失败 30 秒节流轻提示），收口核心配置保存与宿主备份；_hb 新增 30 秒 TTL 与跨标签页 storage 事件自动失效。",
-        "中央生命周期注册表 _life：统一托管事件监听、观察器与定时器，destroy() 末尾调用 _life.disposeAll() 兜底清零，防止未来新模块遗漏解绑；配套自动化冒烟回归测试每版必跑。"
-      ]
-    },
-    {
-      "version": "3.7.4",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "零侵入 API 连接界面整理 + 坏缓存绕过加固 + README 同步",
-      "highlights": [
-        "新增「API 连接界面整理」（✦ 体验 → ✨ 编辑与检索，默认关闭）：#rm_api_block 顶栏只读显示当前源/模型/在线状态并铺出原生 connectionManager 配置档一键切换与快捷连接按钮；绝不另存明文 API Key。",
-        "API 抽屉低频高级区（代理/自定义请求头/后处理等）采用核心白名单保护 + 零回流纯 CSS 折叠；长模型列表提供 100% 零侵入只读候选快筛（绝不增删改原生 <select> 的 <option>，TT Android WebView 完全生效）。",
-        "内置四层精准避让（api-manager / ST-ApiLink / st-mate API 接管 / 外部框架）并写入黑匣子 host.yields.apiUiEnhance；修复 _panelTry 达上限 5 次后改拼时间戳绕过坏缓存；同步对齐 lab README.md。"
-      ]
-    },
-    {
-      "version": "3.7.3",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "世界书整理升级（参考鸡尾酒：参数收纳 + 排序态减负 + 细粒度让权与 TT 自愈）",
-      "highlights": [
-        "新增「条目高级参数收纳」：展开世界书条目时默认保留标题/关键词/正文/位置深度顺序等核心区，低频参数（概率/粘滞/冷却/递归/分组/角色过滤等）通过纯 CSS 收进条内轻巧的「⚙ 高级参数」按钮，支持单条独立展开与工具条全局「⚙ 精简参数」切换，绝不搬家原生 DOM。",
-        "新增显式「⇅ 排序态」轻量拖拽：开启后整页条目统一压成等高单行紧凑条并同步刷新 jQuery UI sortable 几何位置，避免拖拽瞬间高度突变导致的落点漂移与 TT 手机端断拖；切书或一键全折/全展自动退出排序态。",
-        "TT 兼容与精细让权升级：工具条全面改用 div[role=button] 免疫全局 button 主题污染；TT panel=aggressive 懒重建 #WorldInfo 时自动重挂观察器与单点委托事件；鸡尾酒参数隐藏与拖拽优化按子能力独立让权，柏宝箱或外部框架接管全量退让并写入黑匣子 host.yields。"
-      ]
-    },
-    {
-      "version": "3.7.2",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "TT 四块式预设折叠全适配 + 两轮深度审计健壮性加固",
-      "highlights": [
-        "「预设界面折叠」升级三段树区间算法，原生兼容 TauriTavern 四块式拆分结构（#ai_response_configuration 跨块折叠采样/开关/Logit 区，完整保留顶部预设分组与上下文/回复长度及底部 AUY 预设助手与提示词），解除 .openDrawer 硬门槛与祖先选择器耦合，新增捕获期点击踢醒兼容 st-mate 弹窗与 TT 激进抽屉回收。",
-        "严格化第三方扩展让权检测（oce_flag_on / oce_ext_loaded），修复鸡尾酒插件关闭或残留配置导致的误让权，黑匣子诊断新增 worldInfoFold / presetUiFold 让权原因上报。",
-        "完成两轮全量代码审计与独立复核（20 项实锤修复）：core 探测锁 finally 回收、AbortController 同引用校验防竞态、WakeLock 并发锁、destroy/qn 逐步异常隔离、_cfgSnap.undo 正确恢复默认配置键、持久化崩溃看门狗、死图占位保留原 src 并支持联网/卸载自动还原、panel 懒加载自动附带 SHA-256 短哈希防升级缓存失配。"
-      ]
-    },
-    {
-      "version": "3.7.1",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "预设界面折叠 + 世界书折叠与减压（TT 深度兼容终审版）",
-      "highlights": [
-        "新增「预设界面折叠」（✦ 体验 → ✨ 编辑与检索）：折叠对话补全预设「最大回复长度」与「提示词」之间的采样/开关/Logit偏置区；改用 div[role=button] 免疫全局 button 主题样式污染，切其他 API 自动退场清理，隔着分隔线也能保住第三方辅助工具条。",
-        "新增「世界书折叠与减压」（✦ 体验 → ✨ 编辑与检索）：无搬家折叠顶部全局/高级设置区（Select2 展开满宽）+ 可见条目分批一键全折/全展，ST 端启用离屏裁剪、TT 端自动避开防跳动。",
-        "内置三层通用让权：正则通配柏宝箱预设折叠键与改名停用目录、独立校验鸡尾酒及任意第三方折叠/Vue/React/Svelte 接管，全部监听与定时器纳入 destroy() 彻底回收。"
-      ]
-    },
-    {
-      "version": "3.7.0",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "极危操作抽屉 + 50轮软刷新提醒 + 面板同步修复",
-      "highlights": [
-        "修复 panel.min.js 参数 c 遮蔽导致的 c._sync 报错、补齐 destroy() 全量卸载、_panelLoad 重试追加 &r= 破除失败缓存",
-        "修复导入配置后撤回快照被覆盖 Bug、bgDoneAlert 静默生成/手动停止误报 Bug，全重载入口（长按悬浮球/更新刷新/久聊提醒）统一瞬时保草稿，ra() 补清 _vidSet 断连视频引用",
-        "引擎区新增「☢️ 极危操作」独立抽屉（默认全关、4秒二次确认 + 启动防崩 20s 看门狗）：历史楼层独立 <style> 失活、第三方高频 setInterval 限速、同源码匿名监听截断",
-        "体验区「网络与续航」新增「久聊高负载软刷新提醒」（50轮/OOM高水位空闲轻浮条，点×延后2小时+25轮），事件通道静默去重时间窗放宽至 20 分钟，streamingFocus 补齐流式淡入动画压制"
-      ]
-    },
-    {
-      "version": "3.6.5",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "事件通道静默自动去重 + 面板加载细节补强",
-      "highlights": [
-        "新增零常驻定时器静默自动去重：切聊天（≥30 秒冷却，2 秒空闲防抖）或同一聊天每满 10 轮 / 10 分钟（生成结束后 1.5 秒空闲防抖）自动调用 G(u) 清理同函数引用重复监听，全程无弹窗提示",
-        "_panelLoad 并发加载期间保留最新渲染参数 _panelArg，destroy() 同步释放 _panelMod/_panelLoading 引用",
-        "同步 dist/theme/modal-css.min.js 头部版本注释至 v3.6.5 LAB"
-      ]
-    },
-    {
-      "version": "3.6.4",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "面板懒加载防缓存错配与判空兜底",
-      "highlights": [
-        "_panelLoad() 动态导入 panel.min.js 时附带 ?v= 版本参数，防止升级后浏览器或 CDN 命中旧版面板缓存",
-        "_panelShell() 顶部增加 if(!Dt)return 判空保护，避免极端初始化时序下触发 TypeError"
-      ]
-    },
-    {
-      "version": "3.6.3",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "长按强制刷新缩短至 3.9 秒",
-      "highlights": [
-        "悬浮球长按强制刷新/重启触发时间由 8 秒（8000ms）改为 3.9 秒（3900ms）",
-        "同步将倒计时提示调整至 2.4 秒触发（“再按 1.5 秒强制刷新页面”）"
-      ]
-    },
-    {
-      "version": "3.6.2",
-      "date": "2026-12-25",
-      "channel": "lab",
-      "title": "面板按需懒加载 + 电脑端三连击编辑",
-      "highlights": [
-        "控制台面板 UI（Fa 渲染器）拆出为按需懒加载的 dist/engine/panel.min.js，首屏 runtime.min.js 瘦身约 66 KB，打开面板时再动态载入并缓存（附失败重试壳）",
-        "三连击正文编辑放开电脑端支持（仅响应鼠标左键，避免右键菜单与中键误触），移动端逻辑保持不变",
-        "af_mark 的 touchstart 监听补齐 { capture: true, passive: true }"
-      ]
-    },
-    {
-      "version": "3.6.1",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "hostBackup 升级为共享单次内存缓存",
-      "highlights": [
-        "新增共享 _hb 缓存：ttTailLock 与 mobileStreamCap 共用同一份内存快照，整个会话最多读取/解析一次 localStorage",
-        "仅在真正改写、还原或清理原值时触发写入，避免重复同步读取及双模块并发覆写风险"
-      ]
-    },
-    {
-      "version": "3.6.0",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "宿主设置崩溃防丢备份 + 断流提醒免误报 + 社区插件避让升级",
-      "highlights": [
-        "新增 omnic-core:v9:hostBackup 持久化原值备份：ttTailLock（chat_truncation）与 mobileStreamCap（streaming_fps）在崩溃/强杀重开后可自动恢复原值，且尊重用户手动修改",
-        "修复 genStallAlert（45s 断流提醒）在 TH-render、iframe、图片/视频为主的富楼层上因纯文本不变导致的误报",
-        "保留并延续 v3.5.9 鸡尾酒+（cocktail-plus）探测与柏宝箱 v1.2.0 禁用校验/头像懒加载自动让权"
-      ]
-    },
-    {
-      "version": "3.5.8",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "修复 QR 入口脱离输入栏单独突出一行的 Bug",
-      "highlights": [
-        "改为在 #qr--bar 内深层查找可见 .qr--buttons 容器（自动避开脚本/Vue 容器），正常并入现有 QR 按钮行内",
-        "移除横向滚动 QR 栏右边界溢出的误判踢出逻辑，不再因为按钮自然右溢出就把 ✦ 智械核芯 抽出来单独占一行",
-        "移除对 body.qra-enabled 的一刀切跳过；无 QR 栏且已开启悬浮球/魔棒入口时不再凭空创建独立兜底栏 #omnic-qr-fallback-bar"
-      ]
-    },
-    {
-      "version": "3.5.7",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "遥测文案去焦虑优化：区分硬风险与正常参考",
-      "highlights": [
-        "「扩展配置体积雷达」告警阈值从 1 MB / 512 KB 放宽至 8 MB，并常驻说明「此处为各扩展核心脚本与配置体积，不是垃圾缓存，平时不卡顿无需删除」",
-        "「智能体检建议」拆分为两档：仅 localStorage ≥4 MB 配额逼近与手机端 streaming_fps ≥30 标橙「需关注」；扩展配置体积、custom_css 与 TT 面板惰性卸载均归为中性「参考」，无硬风险时芯片显示「健康 · X 条参考」"
-      ]
-    },
-    {
-      "version": "3.5.6",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "修复移动端胶囊开关被宿主样式撑成正圆 + 锁死面板按钮尺寸",
-      "highlights": [
-        "修复 TauriTavern/移动端主题全局 button min-height/min-width 将 .omnic-toggle（42×24）撑成正圆、滑块偏在右上角的 Bug，强制锁死 width/height/min/max/padding/box-sizing",
-        "同步锁死 .omnic-close（29×29）、.omnic-theme-btn（高 29px）及 .omnic-tab / .omnic-btn 的 min-width/min-height，免疫宿主全局按钮样式污染",
-        "完整收口前期未升版本号的小修：性能优化项全归入 ⟐ 引擎（7 舱 34 项），✦ 体验保持纯交互与宿主兼容（7 舱 24 项），遥测页保持原样不变"
-      ]
-    },
-    {
-      "version": "3.5.4",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "四页签架构减负 + 14 舱清爽细分 + 链路感知与存储保险箱",
-      "highlights": [
-        "四页签重排：拆出独立「✦ 体验」页签，引擎 7 舱（核心基座/画面与排版/帧率与动效/显存与离屏卸载/长楼层折叠/底层管线/极限减压）与体验 7 舱（阅读与视觉/输入与键盘/编辑与检索/防误触/网络与续航/存储保险箱/插件兼容）职责单一、每舱 ≤6 项",
-        "新增「弱网 / 断网瞬时感知（netStatusGuard）」：0 轮询纯事件，1.2s 防抖滤除 Wi-Fi/5G 闪断，断网首点发送轻拦 4s 内再点放行（兼容本地模型，优先级严格早于防连点重发避免死锁），支持 2G 弱网提醒与切前台自校",
-        "新增「存储保险箱」：聊天主输入框超大粘贴（≥60K 文本 / ≥4MB 原图）首粘轻拦 5s 再粘放行（不误伤世界书/预设）、星核配置上一步快照双向撤回/重做，以及遥测页全站存储配额（navigator.storage.estimate）按需体检"
-      ]
-    },
-    {
-      "version": "3.5.3",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "全分区深度体验升级（显存真释放 / 防杀后台 / 草稿防丢 / 断点续读 / 防连点断流）",
-      "highlights": [
-        "渲染增强：长文 HarfBuzz 极速字形整形新增正文排版标签 text-wrap: wrap，消除现代主题 pretty/balance 断行回溯重排开销",
-        "计算与内存新增 3 项：离屏视频硬件解码器真释放（支持多 source、联动星轨滑块与 TT 虚拟化让权）、切后台防杀进程瘦身（8s 节流与 TT 双托管自动让权）、历史超长 Markdown 表格收容（零回流且避让 TT 哨兵与前端卡片）",
-        "输入法护盾新增 2 项：输入框草稿防丢暂存（按聊天 ID LRU 5 房、双事件发后即清）、手机端滑屏看文自动收起软键盘（全 passive:true 零掉帧）",
-        "阅读体验新增：长聊天断点续读胶囊（二分查找、顶部悬浮避让 TT 抽屉栏、点击自动终止进房滚屏并唤醒离屏节点）",
-        "防误触与续航新增 2 项：防误触连点重发（仅拦 1.5s 内未清空的真实连点）、流式断流 45s 超时提醒（5s 极轻采样，免疫推理首字与非流式误报）"
-      ]
-    },
-    {
-      "version": "3.5.2",
-      "date": "2026-12-24",
-      "channel": "lab",
-      "title": "插件协同与兼容舱扩容（四重防护 + 一键脱困）",
-      "highlights": [
-        "新增「输入法组字热键护盾」：中文拼音组字期及 30ms 滞后窗内，document 捕获级拦截回车/Esc/Tab/方向键冒泡，防第三方插件误触且零损耗原生上屏",
-        "新增「WebView / 局域网剪贴板兜底」：非 HTTPS 或安卓 WebView 剪贴板失效时自动回退兼容复制，免检 blockAutoFocus 且不误弹软键盘、不引起页面滚跳",
-        "新增「前端卡片防横溢护盾」：默认关闭按需开启，精准压制超宽卡片 iframe/video/canvas 防撑破横屏，不误裁宽表格",
-        "新增「功能型 iframe 免疫保护」：离屏卸载时统一豁免显式微尺寸通信桥、显式标记及同源活跃播放中音视频 iframe（免疫折叠态 0x0 误判）",
-        "新增「僵死遮罩 / 滚动锁一键脱困」按钮：严格不删 DOM，精准解除第三方弹窗报错遗留的孤立滚动锁与无交互全屏透明遮罩"
-      ]
+      "channel": "stable",
+      "title": "正式版 v3.8.1（世界书折叠热修 · 自包含回退）",
+      "note": "v3.8.1 正式版（世界书折叠热修）：修复开启世界书极简折叠后“一键展开再点一键折叠只折第一条”及 PC 顶部列标题同步问题。（LAB 回退包已内联 panel.min.js，支持 100% 离线无损切换）",
+      "file": "./versions/v3.8.1.min.js"
     }
   ]
 }
