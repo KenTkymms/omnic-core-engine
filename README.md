@@ -1,29 +1,30 @@
-# 智械核芯 · 星仪重铸引擎 (实验室分支 `lab` · `v3.7.11 LAB`)
+# 智械核芯 · 星仪重铸引擎 (实验室分支 `lab` · `v3.7.12 LAB`)
 
-> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.7.11 LAB`，四页签架构、共 **67 项**按需可逆开关，全部新增界面整理与实验能力默认关闭、按需开启），面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端，严格坚持**零侵入、不搬家原生 DOM、零 `fetch` 劫持、绝不另存明文密钥**的底层原则。
+> 本分支为 **`lab` 实验室前沿测试分支**（当前 `v3.7.12 LAB`，四页签架构、共 **67 项**按需可逆开关，全部新增界面整理与实验能力默认关闭、按需开启），面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端，严格坚持**零侵入、不搬家原生 DOM、零 `fetch` 劫持、绝不另存明文密钥**的底层原则。
 
-- **分支名**：`lab`（运行时通道 `n="experimental"`，面板哈希 `4b64f6c6`）
+- **分支名**：`lab`（运行时通道 `n="experimental"`，面板哈希 `ffecb840`）
 - **回退快照**：`stable` 离线回退槽位 `3.5.0`（全部 `file` 指针经校验存在）
 
-## `v3.7.11 LAB` 更新重点
+## `v3.7.12 LAB` 更新重点
 
-- **握手失配死循环与面板降级保护（N1）**：`runtime.min.js` 仅在 `PANEL_VERSION === e` 时复位重试标志，连续失配最多自动重试 1 次后展示可读错误壳；`panel.min.js` 为全部单例调用补齐可选链 `?.` 并新增 `catch` 降级壳与手动重试按钮。
-- **工程底座与存储层收口（N2–N5）**：
-  - `pf_detect_ext` 补齐第 4 层「原生预设控件被隐藏」实证避让（检 `#openai_max_tokens` / `#completion_prompt_manager`）；
-  - `_cfgSnap.capture` 移至 `_ls.set` 成功后执行，`undo-cfg` / `_draftGuard` / `_readPos` 统一收口 `_ls`，移除死代码 `_ls.probeQuota`；
-  - `_life` 新增 `dead` 守卫拒绝销毁后注册并移至 `destroy()` 最末尾兜底；
-  - `_ddTurns` 过滤 `quiet` 生成；`ap_mark` 改为两阶段只读收集 → 批量写入；`ce()` 补转义单引号；`mt.applyLimit` 缺配置对象时干净退出。
-- **性能与样式红线清障**：
-  - 移除 `ENGINE_CSS` 中 `.mes_text *` 与 `:not(summary)` 全文档通配规则，`panic-cool` 改为激活时按需挂载独立 `<style id="omnic-panic-cool-style">`、退出即卸载；
-  - 桌面端 `.st-oce-chat-scrolling` 穿透护盾改为仅当聊天区真实存在 `<iframe>` 时按需绑定，释放防抖调至 `220ms`（纯文本桌面聊天 0 滚动监听）；
-  - `heightPrewarmer` 在支持原生 `overflow-anchor: auto` 的环境中跳过全部同步布局读取（0ms JS FSL）。
-- **TauriTavern Canary `2026.12.25` 专项适配**：
-  - 豁免 `#Backgrounds` / `#bg_menu_content` 图片源卸载，杜绝 `/bg` 与背景缩略图空白；
-  - 检测到宿主新宏引擎（`experimental_macro_engine` 或 `MacroEngine.canSkipEvaluation`）时自动让权宏快通拦截；
-  - 为 `content-visibility: auto/hidden` 规则补齐 `@supports` 守卫，防止老版本 iOS WebKit 条目塌缩。
-- **世界书折叠体验重构（`worldInfoFold`）**：
-  - 将「全折 / 全展」合并为单枚智能按钮 **「一键展开 ▾ / 一键折叠 ▴」**（分批处理中支持再次点击取消，并与原生 `#OpenAllWIEntries` / `#CloseAllWIEntries` 状态联动）；
-  - 折叠态纯 CSS 极简隐藏条目头部低频参数（位置/深度/顺序/概率及全部折叠时的对应 PC 表头），展开态完整显示所有参数；`wf_is_open` 去除 `offsetHeight` 读取，`wf_sync_cv` 升级为两阶段读写分离。
+- **P0 崩溃与功能失效清零**：
+  - 修复 `riskFreezeDetails`（`_seLab.W`）内 `let e=0` 遮蔽 `document` 导致 100% 抛 `TypeError` 的致命崩溃，并补 `try/catch` 与 `Sn()` 有界虚拟化守卫；
+  - 修复 `readPosMemory` 在 TT 原生有界虚拟化与纯文本聊天中未挂载 `scroll` 监听（0% 触发）及部分窗口误删断点的 Bug，纯读断点模式下跳过无意义的 1180ms 休眠计时器。
+- **TauriTavern 有界虚拟化与宿主契约加固**：
+  - 为 `_reclaimMesCanvas` / `foldLongCode` / `foldLongTables` / `collapseHistoryDetails` / `_hzStyles` / `dedupeFloorStyles` / `riskFreezeDetails` 全部 7 项楼层 DOM 修改模块补齐 `Sn()` 守卫，且在 `Re` 中补 `_tfold.schedule` 覆盖加载更多历史楼；
+  - `__TAURITAVERN_HANDLE_BACK__` 改为**宿主优先消费**（先调宿主原处理器，返回 `true` 即放行，避免误拦 TT 新浮层）并新增 ABI 版本合法性校验；
+  - `core.min.js` 兼容 `HEAD` 返回 `405/501`，仅在 `404/410` 标记缺失，并修复恢复条切版本吞错；`ENGINE_CSS` 全量 `content-visibility: auto` 补齐 `@supports` 守卫护航老版本 iOS WebKit。
+- **世界书折叠（`worldInfoFold`）深度加固**：
+  - 改用纯 CSS 兄弟选择器 `.inline-drawer-icon:not(.up):not(.fa-circle-chevron-up):not(.fa-chevron-up) ~ .flex-container .WIEnteryHeaderControls` 隐藏低频参数，彻底消除解冻/异步展开偶发死藏；
+  - 修复 `wf_clk_cb` 双定时器自杀、绑定 `inline-drawer-toggle`、追踪 `wf_obs_list_el` 重挂载，并将 TT `.dormant` 计入总数（显示 `开/可见·共总数`）。
+- **生命周期、黑匣子与边界安全**：
+  - 6 项全局清理移出 `if (CHAT_CHANGED)` 保障无条件卸载，`eventSource` 补齐延迟重试（最多 10 次 × 500ms），`sa()` 补清理全局 `Xe`；
+  - 黑匣子 `En.B` 去除暴力 `.slice(0, 52000)`，改为渐进式合法 JSON 裁剪，并补全 macOS `/Users/` 与 Linux `/home/` 路径脱敏；
+  - `_seLab.D` 豁免核心与常用插件样式表，`hard` 模式保护配色/变量/光标等交互属性；`_hzTimer` 与 `consoleStormGuard` 增加原型链身份校验与分通道独立限流；
+  - `_cfgSnap` 收口 `_ls`，`undo-cfg` / `reset-cfg` / `Ba()` / 导入补全主题、悬浮球坐标、休眠与卸载还原；`di_sync` 避让柏宝箱头像懒加载，`_cbFb` 适配弹窗焦点陷阱，`_stallWatch` 计入 `.mes_reasoning` 并修正尾楼判定。
+- **一致性与视觉细节**：
+  - `st-oce-tt-strip-shadow` 不再剥离 `.avatar img` / `.mes_button` 的 `filter`（保留主题反色图标）；
+  - 统一核心基座文案与计数（15/15），准确显示「部分让权」；桌面端禁用项（含 `typingGuard` / `scrollDismissKeyboard`）显示关闭态且不挂多余监听。
 
 ## 当前界面整理能力
 

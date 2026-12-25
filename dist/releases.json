@@ -1,13 +1,13 @@
 {
-  "version": "3.7.11",
+  "version": "3.7.12",
   "channel": "experimental",
-  "latest": "3.7.11",
+  "latest": "3.7.12",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.11",
+      "version": "3.7.12",
       "date": "2026-12-25",
-      "note": "v3.7.11 LAB：二轮复查全量修复与世界书体验重构——修复面板握手失配死循环(N1)并为 panel.min.js 增加全部单例可选链与异常降级壳；补齐预设折叠第 4 层隐藏控件实证避让(N2)、_cfgSnap 与 undo-cfg 走 _ls 统一落盘(N3)、_life 销毁守卫置尾兜底(N4)、草稿/阅读位置收口 _ls 与 quiet 过滤(N5)；清除 ENGINE_CSS 全文档通配 * 与 :not(summary) 并改为动态降温样式；桌面滚屏穿透护盾改为仅含 iframe 生效(220ms)，heightPrewarmer 支持原生 overflow-anchor 零同步回流；对齐 TT Canary 2026.12.25（豁免 #Backgrounds 图片卸载、新宏引擎自动让权、@supports 护航 iOS < 18）；世界书折叠升级为单键「一键展开/折叠」+ 折叠态纯 CSS 极简隐藏参数/展开态完整显示。",
+      "note": "v3.7.12 LAB：全量深度核验修复——修复 riskFreezeDetails 遮蔽 document 崩溃(P0)、readPosMemory 在 TT 有界虚拟化/纯文本聊天失效(P0)、补齐 7 项 DOM 修改模块 Sn() 有界守卫(P0)、__TAURITAVERN_HANDLE_BACK__ 改为宿主优先消费并加 ABI 校验(P0)；世界书折叠升级纯 CSS 兄弟选择器零延迟隐藏参数、修复双定时器自杀、监听 inline-drawer-toggle 与 TT 列表重挂载、准确统计休眠条目总数；黑匣子 En.B 改为渐进合法 JSON 裁剪并补 /Users/ 与 /home/ 脱敏；修复 eventSource 竞态延迟重试、6 项销毁清理移出 CHAT_CHANGED、sa() 清理 Xe 全局监听；_cfgSnap 收口 _ls、undo-cfg/reset-cfg/Ba/导入补全状态与卸载还原；_seLab.D 豁免核心样式表并保护交互状态属性，_hzTimer/consoleStormGuard 加原型身份校验与分通道限流；di_sync 避让柏宝箱头像懒加载、Ct/qn OLED 兼顾 body、_cbFb 适配弹窗焦点陷阱、_stallWatch 计入思考块且不跳过尾楼、core.min.js 兼容 HEAD 405/501 并修复恢复条吞错；全量 7B content-visibility 补 @supports、strip-shadow 不剥离头像/图标 filter、统一 15 项核心基座计数与桌面端禁用显示。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -22,6 +22,19 @@
     }
   ],
   "versions": [
+    {
+      "version": "3.7.12",
+      "date": "2026-12-25",
+      "channel": "lab",
+      "title": "全量深度核验修复（P0 崩溃/失效清零 + TT 有界守卫 + 世界书/黑匣子/生命周期加固）",
+      "highlights": [
+        "P0 修复：riskFreezeDetails 去除变量遮蔽崩溃并加 Sn() 守卫；readPosMemory 纳入 scroll 绑定且在 TT 有界虚拟化下不误删断点。",
+        "TT 契约加固：补齐 _reclaimMesCanvas / ft / _tfold / chd_run / _hzStyles / _seLab.P / _seLab.W 全部 7 项 Sn() 守卫；返回键改为宿主优先消费并校验 ABI；core.min.js 兼容 HEAD 405/501。",
+        "世界书折叠升级：改用纯 CSS .inline-drawer-icon:not(.up) ~ .flex-container .WIEnteryHeaderControls，修复双定时器自杀、绑定 inline-drawer-toggle、追踪列表重挂载并准确统计 dormant 总数。",
+        "安全与生命周期：En.B 渐进合法 JSON 裁剪并补 /Users/、/home/ 脱敏；6 项清理移出 CHAT_CHANGED 并加 eventSource 延迟重试；sa() 补清 Xe；_seLab.D 豁免核心样式表且 hard 模式保留交互属性；_hzTimer/consoleStormGuard 加原型身份校验与分通道限流。",
+        "体验与一致性：_cfgSnap 收口 _ls、undo-cfg/reset-cfg/Ba/导入补全状态与卸载还原；di_sync 避让柏宝箱头像懒加载；_cbFb 适配焦点陷阱；_stallWatch 计入思考块；全量 content-visibility 补 @supports；strip-shadow 不误伤头像/按钮 filter；统一 15 项基座计数与桌面端禁用显示。"
+      ]
+    },
     {
       "version": "3.7.10",
       "date": "2026-12-25",
