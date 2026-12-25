@@ -1,13 +1,13 @@
 {
-  "version": "3.7.10",
+  "version": "3.7.11",
   "channel": "experimental",
-  "latest": "3.7.10",
+  "latest": "3.7.11",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.10",
+      "version": "3.7.11",
       "date": "2026-12-25",
-      "note": "v3.7.10 LAB：工程底座全面加固——新增单源自动化发版管线（自动计算 panel SHA-256 哈希与版本/通道/README/回退链同步校验）、panel/runtime 版本契约握手与失配自动强制刷新、统一配额守卫存储层 _ls 与 _hb 30s TTL + storage 跨页签失效、中央生命周期注册表 _life 兜底回收，以及最小冒烟回归测试。",
+      "note": "v3.7.11 LAB：二轮复查全量修复与世界书体验重构——修复面板握手失配死循环(N1)并为 panel.min.js 增加全部单例可选链与异常降级壳；补齐预设折叠第 4 层隐藏控件实证避让(N2)、_cfgSnap 与 undo-cfg 走 _ls 统一落盘(N3)、_life 销毁守卫置尾兜底(N4)、草稿/阅读位置收口 _ls 与 quiet 过滤(N5)；清除 ENGINE_CSS 全文档通配 * 与 :not(summary) 并改为动态降温样式；桌面滚屏穿透护盾改为仅含 iframe 生效(220ms)，heightPrewarmer 支持原生 overflow-anchor 零同步回流；对齐 TT Canary 2026.12.25（豁免 #Backgrounds 图片卸载、新宏引擎自动让权、@supports 护航 iOS < 18）；世界书折叠升级为单键「一键展开/折叠」+ 折叠态纯 CSS 极简隐藏参数/展开态完整显示。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
