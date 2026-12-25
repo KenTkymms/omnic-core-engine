@@ -1,6 +1,8 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v3.8.4`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v4.0.0`
 
-面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端的**零侵入高性能流畅引擎**——采用「引擎 / 懒加载控制台 / 美化 / 基本设置」模块化分层架构，以「纯事件驱动、平时零监控负担、零强制同步回流（FSL）、全生态智能让权」为核心准则，内置双形态星仪控制台、**67 项**按需可逆开关、五维按需性能遥测与 3 槽位离线版本回退。
+面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端的**零侵入高性能流畅引擎**——采用五包按需懒加载架构（核心 `runtime.min.js` 仅 **`193.4 KB`**，桌面端与手机端默认冷启动 **0 额外模块请求**），内置双形态星仪控制台、**64 项**可逆开关、零 `setInterval` 劫持、全生态智能让权与自包含离线回退。
+
+> 模块哈希：`panel=4214fec8` · `ui-fold=460b42d7` · `hazard=2f290001` · `diag=54d6aa11`
 
 ## 一键安装（原生扩展）
 
@@ -11,76 +13,48 @@
 https://github.com/KenTkymms/omnic-core-engine
 ```
 
-3. 安装完成后刷新或重启一次即可自动启用；支持在扩展管理器内一键更新，禁用或卸载时自动清理全部 DOM、样式与类名，零残留。
+3. 安装完成后刷新或重启一次即可自动启用；支持一键更新与零残留卸载。
 
-- **正式版分支（`main` · 当前 `v3.8.4`）**：经全量三轮审计与 4 环境交互压力测试通过，默认关闭后台黑匣子监控，日常聊天零监控开销；面板哈希 `8be8998c`。
-- **实验室分支（`lab`）**：用于前沿性能实验的测试分支；在扩展管理列表中点 **切换分支（Branch）** 即可自由切换。
+- **正式版分支（`main` · 当前 `v4.0.0`）**：默认关闭后台诊断黑匣子，日常聊天零监控开销；仓库已瘦身（清理 8 个冗余/损坏历史快照，仅保留干净自包含 `v3.8.4` 回退快照）。
 
-## 模块化分层结构 (`dist/`)
+## 分层目录 (`dist/`)
 
 ```text
 dist/
-├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器（带并发锁）
-├── releases.json             # 当前通道、版本号与离线快照清单
+├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器
+├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 引擎核心运行时
-│   └── panel.min.js          # 四页签控制台（首次打开按需懒加载）
-├── theme/
-│   └── modal-css.min.js      # 双形态面板样式（首开按需加载后常驻，根节点全屏居中兼容 ST / TT）
-├── settings/
-│   ├── releases.json         # 版本通道清单（JSON）
-│   └── releases.min.js       # 版本元数据模块
-└── versions/                 # 历史正式版离线快照（支持一键热切换回滚）
-    ├── v3.6.1.min.js
-    └── v3.6.0.min.js
+│   ├── runtime.min.js        # 核心运行时 (193.4 KB)
+│   ├── panel.min.js          # 四页签控制台 + 描述 + 弹窗事件 (按需) · `4214fec8`
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 全局拖拽保护 / 扩展 UX 护盾 (按需) · `460b42d7`
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · `2f290001`
+│   └── diag.min.js           # 按需遥测 / 探针 / 存储与样式雷达 (按需) · `54d6aa11`
+├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻）
+├── settings/                 # 版本通道元数据
+└── versions/v3.8.4.min.js    # 零乱码自包含离线回退快照（零 404）
 ```
 
-## 核心特性
+## `v4.0.0` 正式版里程碑
 
-### 1. 原创星仪时计美学 & ST / TT 双端零回流交互
-- **双形态外观一键切换**：内置「暗金黑曜 · OBSIDIAN」与「象牙钛瓷 · ALABASTER」两套仪表外观，四页签（仪表 / 引擎 / 体验 / 遥测）严格等高；控制台代码按需懒加载，挂载于文档根节点（`<html>`）并自适应 `100dvh` 动态视口。
-- **五档算力拨盘 & 星轨游标刻度仪**：内置 **Ω 满血 / α 稳帧 / β 温控 / γ 休眠 / δ 熔断** 五档硬件自适应配置，以及「星轨驻留视界」「首屏挂载视界」游标刻度仪。
-- **三通道防丢入口**：自由开关 **悬浮球 / QR 入口 / 魔棒入口**（至少保留其一，可三开），自带零入口自动保底、扩展设置页常驻入口与 `/omnic` 指令；全部点击路径零同步布局读取（FSL）。
+1. **五包按需懒加载 + 全分包 0 裸 `MutationObserver`**：
+   - 将 `panel` / `ui-fold` / `hazard` / `diag` 全部拆为带 SHA-8 缓存戳与版本握手的按需 ES 模块，核心 `runtime.min.js` 从 `468.9 KB` 降至 **`193.4 KB`**（缩减 **58.8%**）。
+   - 全量局部观察器统一收口至共享 `_obsBus`（四大懒加载分包 **0 裸 MO**，流式期统一降频）。
+2. **深度流畅度与交互升级**：
+   - **流式帧预算减负**：统一收敛至 `html.st-oce-streaming`，压制尾楼多余阴影/滤镜与非必要子动画（保留 `.fa-spin` / `.fa-pulse`），且绝不向 `.mes` 施加 `contain: layout`。
+   - **输入优先切片**：`_isInputPending()` + `_yieldSlice()`（`scheduler.yield()` → `MessageChannel` → `setTimeout(0)`），滑动与点击即刻让路。
+   - **巨型图片/Base64 降载**：非尾楼内容图自动标记 `fetchPriority="low"`，超过 64 KB 的 `data:image/` Base64 纳入离屏无损释放与切卡清理。
+   - **按楼层精准脱壳（`panic-hist`）**：仅按直接 `.mes` 维护 `data-oce-tail="1"`（保留尾 2 楼完整交互，免疫非 `.mes` 节点错位），点击历史旧楼可单楼临时唤醒。
+   - **全局 sortable 仅三条杠拖拽保护**：覆盖世界书、预设列表与全部 `handle: false` 列表，禁用/卸载时 100% 还原原选项与 `draggable` 状态。
+3. **TauriTavern Canary `2026.12.25` 深度对齐**：
+   - 保护 `[data-tt-runtime-slot-id]` 内 JS-Slash-Runner 与 LittleWhiteBox（`.xiaobaix-iframe-wrapper`）托管 iframe / canvas / details，校验 `embedded_runtime_profile !== "off"`。
+   - `blockAutoFocus` 放行应用内助手（`#tt-assistant` / `.ttia-root`）与 TT 设置窗；`backGuard G()` 纳入 `#tt-assistant`。
+   - 世界书折叠跳过 TT 原生离屏 `.world_entry.dormant` 条目的备注锁修改与锚点布局读取；解除 `drawerImgUnload` 对 `panel_runtime_profile` 的误让权。
+   - TT 端自动隐藏并硬锁冲突/重叠开关（`macroAndSaveFastPath` / `hiddenPanelCoalesce` / `bgWakeLock` / `bgAudioKeepAlive` 及有界虚拟化下 `chatIdlePrune` / `ttTailLock`），标准 ST 网页端完整保留。
+4. **崩溃清零与负面优化移出（67 → 64 项）**：
+   - 修复切回前台必现 `TypeError: _netGuard.onVisible is not a function`；补齐 `En` 等全部懒代理兜底方法（`sync` / `clearAllLogs` / `exportToFile` / `buildExportReport` / `auditCss`）。
+   - 修复 `hazard.min.js` `_diAct` 异步回调裸 `ln` 崩溃、`_lazyLoad` 销毁后僵尸模块复活隐患，以及原型链叠加包装后的卸载崩溃。
+   - 移除 3 项负面优化（`hzClampIntervals` / `fastTextShaping` / `riskSystemFont`），彻底取消 `window.setInterval` 劫持。
+   - 全面清零 `U+FFFD` 乱码与 CSS `:has()`。
+5. **仓库瘦身**：清理 `main/dist/versions/` 中 8 个冗余/损坏历史快照，仓库体积从 `3.52 MB` 降至约 `1.00 MB`（缩减 **71%+**）。
 
-### 2. 渲染、滚屏与界面整理
-- **零侵入楼层休眠 & 闭合抽屉隔离**：在标准流环境下自动执行离屏楼层休眠、高度单帧批量预热与长列表高度中位数校准；所有楼层操作统一走 `Sn()` 守卫，严格避让 TauriTavern 原生有界 DOM 虚拟化。
-- **GPU 合成器分层接力平滑定位**：进房、生成完毕回尾楼顶与遥测跳楼优先调用宿主原生滚动接口，配合 120Hz WAAPI 合成器滑行，无 `passive: false` 滚屏阻塞。
-- **毛玻璃剥离 & 可选轻量预模糊壁纸**：默认剥离高耗电实时毛玻璃；按需开启「静态预模糊壁纸」时自动避让 `html`/`body` OLED 纯黑模式、顶栏包含块与外部视觉壳层。
-- **界面整理三件套（默认关闭、按需开启）**：世界书极简折叠（单键展开/折叠 + 纯 CSS 零延迟隐藏参数）、预设界面折叠（兼容 TT 四块式结构）、API 界面极简折叠，遇第三方改造插件自动让权。
-
-### 3. 计算、内存、存储保护与生态避让
-- **自适应堆上限 OOM 熔断**：按设备内存上限自适应调整安全阈值，配合远端离屏裸 `iframe` / 大图 / 视频解码器 / 音频无损释放与离屏动效精准冻帧，回滚即刻自动恢复。
-- **TT 与社区插件全链路自动避让**：三重检测 TauriTavern 原生有界 DOM 虚拟化、面板惰性卸载、Embedded Runtime 沙盒托管，以及 ST-Mate、Better Tavern UI、鸡尾酒+、柏宝箱、`worldbook-organizer` 与第三方沉浸阅读模式，遇到同类模块静默让权不打架。
-- **双锚点防误触返回键**：在 TT 上保留宿主优先一键关闭弹窗/抽屉，同时精确拦截无弹窗时的合成退聊点击，恢复 2 秒二次滑动确认防误退。
-
-### 4. 五维按需遥测与自诊断（平时零后台开销）
-- **按需黑匣子诊断日志**：正式版默认关闭（`diagLogEnabled: false`），日常零慢帧监听、零心跳、零落盘；需要排查卡顿或闪退时可在「遥测」页手动开启并导出已脱敏 JSON 报告（清空后不写回）。
-- **`localStorage` 存储体检与精准清理**：按需扫描总占用与 Top 12 大户，达 4 MB 自动预警，支持白名单保护的一键「清缓存」与单条二次确认删除。
-- **样式表与 `:has()` 雷达**：点击按需扫描全页 `<style>` 规则数、`:has()` 数量与毛玻璃大户 Top 5。
-- **扩展配置体积雷达 & 智能体检建议**：毫秒级估算超大扩展配置并结合宿主参数给出调优建议。
-
-## 快捷键与安全逃生
-- **唤出 / 恢复**：聊天输入 `/omnic` 打开面板，`/omnic orb` 恢复悬浮球，`/omnic latest` 恢复最新版。
-- **关闭面板**：点击遮罩空白处、按键盘 `ESC` 或移动端返回手势。
-- **安全模式跳过**：在页面网址末尾追加 `#astro-off` 临时跳过启动。
-
-## 版权与使用声明
-Copyright © 2026 **KenTkymms**. All Rights Reserved.  
-本项目仅供个人非商业使用，未经许可禁止去名二改、换壳搬运或用于任何商业售卖，详见 [LICENSE](./LICENSE)。
-
-## 版本记录
-
-### `v3.8.0`（2026-12-25 · 正式版）
-- **架构与界面整理正式转正**：控制台拆分为按需懒加载 `dist/engine/panel.min.js`（SHA-8 校验戳）；四页签共 **67 项**开关与「世界书极简折叠 / 预设界面折叠 / API 界面极简折叠」正式合入 `main` 正式版（默认关闭、按需开启）。
-- **TauriTavern 深度适配**：全量 13 处楼层修改与滚动逻辑收口 `Sn()` 有界虚拟化守卫；安卓返回键改为宿主优先一键关弹窗 + 精确拦截合成退聊点击以恢复 2s 二次防误触；全链路兼容 `html`/`body` OLED 纯黑模式、TT `inline-drawer-toggle` 与 `powerUserSettings.custom_css`。
-- **三轮全量审计修复**：清零 `riskFreezeDetails` 崩溃与切房引用残留、`offscreenAnimPause` / `deepUnloadVideos` 回滚漏追、世界书/预设/API 折叠全局点击风暴、`im_clk` 过期双击吞单击、黑匣子清空防写回、`core.min.js` 版本切换并发锁、面板 4 个未定义 CSS 变量 / 7 处类错误与 `_panelShell()` 外壳错误；通过 4 种宿主环境交互压力测试（0 报错、0 泄漏）。
-- **回退归档同步滚动**：控制台回退槽位更新为 **`3.8.0` → `3.6.1` → `3.6.0`**，内置 `dist/versions/v3.6.1.min.js` 与 `dist/versions/v3.6.0.min.js` 离线自包含快照。
-
-### `v3.6.1`（2026-12-24 · 正式版）
-- 为 `omnic-core:v9:hostBackup` 新增共享单次内存缓存 `_hb`，消除 `ttTailLock` 与 `mobileStreamCap` 的重复同步读取及跨键覆写风险。
-
-### `v3.6.0`（2026-12-24 · 正式版）
-- 四页签架构（仪表 / 引擎 / 体验 / 遥测）与 14 舱 60 项开关正式转正；新增弱网/断网感知、超大粘贴拦截、宿主设置崩溃防丢备份与鸡尾酒+ / 柏宝箱协同避让。
-
-### `v3.5.0`（2026-12-24 · 正式版）
-- 三击编辑升级「就地精准落光标」；风险减压舱扩充至 5 项纯 CSS 零开销开关。
+Copyright © 2026 **KenTkymms**. All Rights Reserved.
