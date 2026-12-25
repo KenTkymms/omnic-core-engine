@@ -2,7 +2,7 @@
 
 面向 **SillyTavern（ST）** 与 **TauriTavern（TT）** 桌面端及移动端的**零侵入高性能流畅引擎**——采用五包按需懒加载架构（核心 `runtime.min.js` 仅 **`193.4 KB`**，桌面端与手机端默认冷启动 **0 额外模块请求**），内置双形态星仪控制台、**64 项**可逆开关、零 `setInterval` 劫持、全生态智能让权与自包含离线回退。
 
-> 模块哈希：`panel=4214fec8` · `ui-fold=460b42d7` · `hazard=2f290001` · `diag=54d6aa11`
+> 模块哈希：`panel=4214fec8` · `ui-fold=982fad4a` · `hazard=2f290001` · `diag=54d6aa11`
 
 ## 一键安装（原生扩展）
 
@@ -26,7 +26,7 @@ dist/
 ├── engine/
 │   ├── runtime.min.js        # 核心运行时 (193.4 KB)
 │   ├── panel.min.js          # 四页签控制台 + 描述 + 弹窗事件 (按需) · `4214fec8`
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 全局拖拽保护 / 扩展 UX 护盾 (按需) · `460b42d7`
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · `982fad4a`
 │   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · `2f290001`
 │   └── diag.min.js           # 按需遥测 / 探针 / 存储与样式雷达 (按需) · `54d6aa11`
 ├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻）
@@ -44,7 +44,6 @@ dist/
    - **输入优先切片**：`_isInputPending()` + `_yieldSlice()`（`scheduler.yield()` → `MessageChannel` → `setTimeout(0)`），滑动与点击即刻让路。
    - **巨型图片/Base64 降载**：非尾楼内容图自动标记 `fetchPriority="low"`，超过 64 KB 的 `data:image/` Base64 纳入离屏无损释放与切卡清理。
    - **按楼层精准脱壳（`panic-hist`）**：仅按直接 `.mes` 维护 `data-oce-tail="1"`（保留尾 2 楼完整交互，免疫非 `.mes` 节点错位），点击历史旧楼可单楼临时唤醒。
-   - **全局 sortable 仅三条杠拖拽保护**：覆盖世界书、预设列表与全部 `handle: false` 列表，禁用/卸载时 100% 还原原选项与 `draggable` 状态。
 3. **TauriTavern Canary `2026.12.25` 深度对齐**：
    - 保护 `[data-tt-runtime-slot-id]` 内 JS-Slash-Runner 与 LittleWhiteBox（`.xiaobaix-iframe-wrapper`）托管 iframe / canvas / details，校验 `embedded_runtime_profile !== "off"`。
    - `blockAutoFocus` 放行应用内助手（`#tt-assistant` / `.ttia-root`）与 TT 设置窗；`backGuard G()` 纳入 `#tt-assistant`。
