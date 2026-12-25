@@ -1,13 +1,13 @@
 {
-  "version": "3.7.9",
+  "version": "3.7.10",
   "channel": "experimental",
-  "latest": "3.7.9",
+  "latest": "3.7.10",
   "updatedAt": "2026-12-25",
   "experimental": [
     {
-      "version": "3.7.9",
+      "version": "3.7.10",
       "date": "2026-12-25",
-      "note": "v3.7.9 LAB：工程底座全面加固——新增单源自动化发版管线（自动计算 panel SHA-256 哈希与版本/通道/README/回退链同步校验）、panel/runtime 版本契约握手与失配自动强制刷新、统一配额守卫存储层 _ls 与 _hb 30s TTL + storage 跨页签失效、中央生命周期注册表 _life 兜底回收，以及最小冒烟回归测试。",
+      "note": "v3.7.10 LAB：工程底座全面加固——新增单源自动化发版管线（自动计算 panel SHA-256 哈希与版本/通道/README/回退链同步校验）、panel/runtime 版本契约握手与失配自动强制刷新、统一配额守卫存储层 _ls 与 _hb 30s TTL + storage 跨页签失效、中央生命周期注册表 _life 兜底回收，以及最小冒烟回归测试。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -23,7 +23,7 @@
   ],
   "versions": [
     {
-      "version": "3.7.9",
+      "version": "3.7.10",
       "date": "2026-12-25",
       "channel": "lab",
       "title": "工程底座加固（自动化发版管线 + 面板契约握手 + 统一存储层 + 中央生命周期注册表）",
