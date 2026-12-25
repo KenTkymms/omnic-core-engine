@@ -1,7 +1,7 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v4.0.9 LAB`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v4.1.1 LAB`
 
 > **实验室分支（`lab`）** · 基于 `main v4.0.0` 热修版演进（五包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · **64 项**开关 · 0 `U+FFFD` · 0 `:has()` · 0 `setInterval` 劫持）
-> 模块哈希：`panel=76b265f0` · `ui-fold=9a7a087e` · `hazard=798ccaf5` · `diag=346ad3a9`
+> 模块哈希：`panel=e3d5a9e0` · `ui-fold=1b9ad7e8` · `hazard=5457f83d` · `diag=f21d5a32`
 
 ## 分层目录 (`dist/`)
 
@@ -10,17 +10,17 @@ dist/
 ├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (199.2 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 体积透视/抓捕器 UI (按需) · `76b265f0`
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · `9a7a087e`
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · `798ccaf5`
-│   └── diag.min.js           # 黑匣子 / X 光无损瘦身导出 / 切房慢扩展抓捕器 (按需) · `346ad3a9`
+│   ├── runtime.min.js        # 核心运行时 (199.4 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 体积透视/抓捕器 UI (按需) · `e3d5a9e0`
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · `1b9ad7e8`
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · `5457f83d`
+│   └── diag.min.js           # 黑匣子 / X 光无损瘦身导出 / 切房慢扩展抓捕器 (按需) · `f21d5a32`
 ├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻）
 ├── settings/                 # 版本通道元数据
 └── versions/v3.8.4.min.js    # 零乱码自包含离线回退快照（零 404）
 ```
 
-## `v4.0.9 LAB` 重点升级
+## `v4.1.1 LAB` 重点升级
 
 1. **全生态真让权 = 真解绑（0 空转监听）**：
    - `oo()` / `_syncChatObs()` / `Un()` / `Vn()` 与动态楼层事件全面接入 `hasExternalFloorOpt` 真解绑，外部楼层优化或 TT 有界虚拟化开启时彻底撤除 `#chat` 的 `scroll` / `IntersectionObserver` / `MutationObserver` 与楼层事件。
