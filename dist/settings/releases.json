@@ -1,16 +1,23 @@
 {
-  "version": "4.2.3",
+  "version": "4.2.4",
   "channel": "stable",
-  "latest": "4.2.3",
+  "latest": "4.2.4",
   "updatedAt": "2026-12-26",
   "experimental": [],
   "stable": [
     {
-      "version": "4.2.3",
+      "version": "4.2.4",
       "date": "2026-12-26",
-      "note": "v4.2.3 正式版：完整合入模块化 src/ 架构、TT 兼容防息屏/离线混音保活（全平台默认关，修复 F1–F6 全部竞态与恢复问题，bgDoneAlert 未开保活亦生效）、进房 400ms 静默窗与通用 <head> <style> 短路盾、按需插件抓凶雷达与聊天体积 X 光直接清理/撤回，并深度适配 TauriTavern v2.5.1（Shadow DOM CodeMirror、generation_notifications_enabled 动态同步、bounded #chat 零触碰、iOS 5M / Chromium 10M 存储阈值校准）。",
+      "note": "v4.2.4 正式版：拆分「核心基座（聊天）」（14项）与「核心基座（插件）」（6项）独立栏位、全部默认开启且每项附清晰说明与实时状态、支持独立两连击暂停排错；升级通用 ≥45% 可见浮层探测器与顶层非原生进房/滑屏去过渡（告别硬编码插件名单，通杀未知插件）；补齐 React 18 框架特征识别并豁免 TT v2.5.1 Shadow DOM CodeMirror；修复抽屉零延迟直出 TT 让权提示；内置 v4.2.3 + v3.8.4 双版本自包含离线回退快照。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
+    },
+    {
+      "version": "4.2.3",
+      "date": "2026-12-26",
+      "note": "v4.2.3 正式版（TT v2.5.1 深度适配 · 审计 F1–F6 闭环 · 自包含离线回退快照）",
+      "channel": "stable",
+      "file": "./versions/v4.2.3.min.js"
     },
     {
       "version": "3.8.4",
@@ -22,12 +29,20 @@
   ],
   "versions": [
     {
+      "version": "4.2.4",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "title": "正式版 v4.2.4（核心基座双栏透明化 · 通用插件特征引擎 · 双版本离线回退）",
+      "note": "v4.2.4 正式版：拆分「核心基座（聊天）」（14项）与「核心基座（插件）」（6项）独立栏位、全部默认开启且每项附清晰说明与实时状态、支持独立两连击暂停排错；升级通用 ≥45% 可见浮层探测器与顶层非原生进房/滑屏去过渡（告别硬编码插件名单，通杀未知插件）；补齐 React 18 框架特征识别并豁免 TT v2.5.1 Shadow DOM CodeMirror；修复抽屉零延迟直出 TT 让权提示；内置 v4.2.3 + v3.8.4 双版本自包含离线回退快照。",
+      "file": "./engine/runtime.min.js"
+    },
+    {
       "version": "4.2.3",
       "date": "2026-12-26",
       "channel": "stable",
-      "title": "正式版 v4.2.3（TT v2.5.1 深度适配 · 审计闭环修复 · 防息屏/混音保活与插件顺滑雷达）",
-      "note": "v4.2.3 正式版：完整合入模块化 src/ 架构、TT 兼容防息屏/离线混音保活（全平台默认关，修复 F1–F6 全部竞态与恢复问题，bgDoneAlert 未开保活亦生效）、进房 400ms 静默窗与通用 <head> <style> 短路盾、按需插件抓凶雷达与聊天体积 X 光直接清理/撤回，并深度适配 TauriTavern v2.5.1（Shadow DOM CodeMirror、generation_notifications_enabled 动态同步、bounded #chat 零触碰、iOS 5M / Chromium 10M 存储阈值校准）。",
-      "file": "./engine/runtime.min.js"
+      "title": "正式版 v4.2.3（自包含离线回退）",
+      "note": "v4.2.3 正式版（TT v2.5.1 深度适配 · 审计 F1–F6 闭环 · 自包含离线回退快照）",
+      "file": "./versions/v4.2.3.min.js"
     },
     {
       "version": "3.8.4",
