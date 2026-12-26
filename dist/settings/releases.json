@@ -1,14 +1,14 @@
 {
-  "version": "4.1.2",
+  "version": "4.2.3",
   "channel": "stable",
-  "latest": "4.1.2",
+  "latest": "4.2.3",
   "updatedAt": "2026-12-26",
   "experimental": [],
   "stable": [
     {
-      "version": "4.1.2",
+      "version": "4.2.3",
       "date": "2026-12-26",
-      "note": "v4.1.2 正式版（五包按需懒加载 · 聊天体积 X 光 & 直接清理撤回 · TT/ST 全生态深度适配版）：① 聊天体积透视与无损瘦身（按需懒加载）：透视 10 桶体积占比与受保护核心大头明细，补齐 swipe_info[sid] 附加键扫描与清理，永久锁定核心结构、世界书、storySummary.json、extra.memory/is_ejs_processed/baibai_book/bbs_hidden 与全部 TavernDB_ACU_* 数据库键；提供「稳妥无损 / 超级瘦身 / 极限重建」三档预设、三段式清爽折叠排版、「直接清理（不导出）」与「备份后清理」双轨操作及本会话一键撤回；② 真机崩溃与数据安全全闭环：修复 TauriTavern 下 ctx.saveChat({force:true}) 误传 commitReason 导致 finish_chat_commit 报错（全链 0 参数调用），修复长报错 Toast 999px 圆球畸变；经典 ST 增加作用域 fetch 失败观测（含 integrity 冲突确认覆盖重试放行、暂停保存检测与 chatLoadFailed 防永挂超时解锁）；TT cold_swipes 备份优先通过官方 api.chat 分页读取完整磁盘刷卡记录，不完整时自动硬中止防误丢；O(n) _iterTags 扫描彻底消除正则 ReDoS，保留缩进与 Markdown 双空格换行；全聊 64 位双哈希确认签名防篡改，异步分片 scanAsync/exportSlimAsync；③ 全生态真让权 & iOS/WebKit 补盲：外部楼层优化或 TT 有界虚拟化开启时真解绑监听（0 空转），覆盖 MFI / 鸡尾酒+ 子插件 / Pretext / TavernSprint / BetterTavernUI；世界书标题防误触锁定态增加双击编辑提示并解锁还原；panel bindModal/unbindModal 成对解绑，ui-fold/hazard 全量跨标签与异常守卫收敛；④ 离线回退：保留零乱码自包含 v3.8.4 一键回退快照（TT 存盘失败走宿主原生 IPC 抛错捕获，经典 ST 走作用域 fetch 观测）。",
+      "note": "v4.2.3 正式版：完整合入模块化 src/ 架构、TT 兼容防息屏/离线混音保活（全平台默认关，修复 F1–F6 全部竞态与恢复问题，bgDoneAlert 未开保活亦生效）、进房 400ms 静默窗与通用 <head> <style> 短路盾、按需插件抓凶雷达与聊天体积 X 光直接清理/撤回，并深度适配 TauriTavern v2.5.1（Shadow DOM CodeMirror、generation_notifications_enabled 动态同步、bounded #chat 零触碰、iOS 5M / Chromium 10M 存储阈值校准）。",
       "channel": "stable",
       "file": "./engine/runtime.min.js"
     },
@@ -22,11 +22,11 @@
   ],
   "versions": [
     {
-      "version": "4.1.2",
+      "version": "4.2.3",
       "date": "2026-12-26",
       "channel": "stable",
-      "title": "正式版 v4.1.2（聊天 X 光 + 直接清理撤回 / TT finish_chat_commit 修复 / 全链安全审计闭环）",
-      "note": "v4.1.2 正式版（五包按需懒加载 · 聊天体积 X 光 & 直接清理撤回 · TT/ST 全生态深度适配版）：① 聊天体积透视与无损瘦身（按需懒加载）：透视 10 桶体积占比与受保护核心大头明细，补齐 swipe_info[sid] 附加键扫描与清理，永久锁定核心结构、世界书、storySummary.json、extra.memory/is_ejs_processed/baibai_book/bbs_hidden 与全部 TavernDB_ACU_* 数据库键；提供「稳妥无损 / 超级瘦身 / 极限重建」三档预设、三段式清爽折叠排版、「直接清理（不导出）」与「备份后清理」双轨操作及本会话一键撤回；② 真机崩溃与数据安全全闭环：修复 TauriTavern 下 ctx.saveChat({force:true}) 误传 commitReason 导致 finish_chat_commit 报错（全链 0 参数调用），修复长报错 Toast 999px 圆球畸变；经典 ST 增加作用域 fetch 失败观测（含 integrity 冲突确认覆盖重试放行、暂停保存检测与 chatLoadFailed 防永挂超时解锁）；TT cold_swipes 备份优先通过官方 api.chat 分页读取完整磁盘刷卡记录，不完整时自动硬中止防误丢；O(n) _iterTags 扫描彻底消除正则 ReDoS，保留缩进与 Markdown 双空格换行；全聊 64 位双哈希确认签名防篡改，异步分片 scanAsync/exportSlimAsync；③ 全生态真让权 & iOS/WebKit 补盲：外部楼层优化或 TT 有界虚拟化开启时真解绑监听（0 空转），覆盖 MFI / 鸡尾酒+ 子插件 / Pretext / TavernSprint / BetterTavernUI；世界书标题防误触锁定态增加双击编辑提示并解锁还原；panel bindModal/unbindModal 成对解绑，ui-fold/hazard 全量跨标签与异常守卫收敛；④ 离线回退：保留零乱码自包含 v3.8.4 一键回退快照（TT 存盘失败走宿主原生 IPC 抛错捕获，经典 ST 走作用域 fetch 观测）。",
+      "title": "正式版 v4.2.3（TT v2.5.1 深度适配 · 审计闭环修复 · 防息屏/混音保活与插件顺滑雷达）",
+      "note": "v4.2.3 正式版：完整合入模块化 src/ 架构、TT 兼容防息屏/离线混音保活（全平台默认关，修复 F1–F6 全部竞态与恢复问题，bgDoneAlert 未开保活亦生效）、进房 400ms 静默窗与通用 <head> <style> 短路盾、按需插件抓凶雷达与聊天体积 X 光直接清理/撤回，并深度适配 TauriTavern v2.5.1（Shadow DOM CodeMirror、generation_notifications_enabled 动态同步、bounded #chat 零触碰、iOS 5M / Chromium 10M 存储阈值校准）。",
       "file": "./engine/runtime.min.js"
     },
     {
@@ -34,6 +34,7 @@
       "date": "2026-12-25",
       "channel": "stable",
       "title": "正式版 v3.8.4（自包含离线回退）",
+      "note": "v3.8.4 正式版（零乱码 · 零 :has() · 自包含离线回退快照）",
       "file": "./versions/v3.8.4.min.js"
     }
   ]
