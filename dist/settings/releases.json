@@ -1,18 +1,25 @@
 {
-  "version": "4.2.0",
+  "version": "4.3.0",
   "channel": "experimental",
-  "latest": "4.2.0",
-  "updatedAt": "2026-12-25",
+  "latest": "4.3.0",
+  "updatedAt": "2026-12-26",
   "experimental": [
     {
-      "version": "4.2.0",
-      "date": "2026-12-25",
-      "note": "v4.2.0 LAB（模块化架构重构测试版）：100% 由本地模块化 src/ 经 esbuild 编译打包生成（零正则硬切、零源码外露），完整继承 v4.1.2 全部修复与功能（五包按需懒加载、聊天体积 X 光与直接清理/撤回、TT finish_chat_commit 0 参数修复、经典 ST 作用域 fetch 观测与 chatLoadFailed 防永挂、全生态真解绑、iOS 代理压测、TavernDB_ACU_* 永久锁定）。新增集中式 __R 与懒代理契约、编译期 SHA-8 与版本号注入、动态通道更新检测（lab/main 分流）、静态契约审计与 TDZ 双扫。",
+      "version": "4.3.0",
+      "date": "2026-12-26",
+      "note": "v4.3.0 LAB：同步合入最新热更（统一 4ms 帧预算微切片调度器 _bq + 移除滚屏根节点 st-oce-chat-scrolling 零滑屏重排）；新增独立默认开启开关「⚠ 后台刷屏插件自动隔离（慎开）」（独立于 6 项插件基座、可随时单独关闭秒还原），内置脉冲哨兵 + 自动策略判官（假隐藏渲染隔离、纯展示实例等值短路与 5 次零命中自撤退、Vue/React/交互按钮/TT 托管自动禁动防白屏）；遥测页新增 5s 后台突变风暴雷达；runtime 同步瘦身保持 ≤202KB 与冷启动 0 额外请求。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
   ],
   "stable": [
+    {
+      "version": "4.2.3",
+      "date": "2026-12-26",
+      "note": "v4.2.3 正式版（TT v2.5.1 深度适配 · 审计 F1–F6 闭环 · 自包含离线回退快照）",
+      "channel": "stable",
+      "file": "./versions/v4.2.3.min.js"
+    },
     {
       "version": "3.8.4",
       "date": "2026-12-25",
@@ -23,12 +30,20 @@
   ],
   "versions": [
     {
-      "version": "4.2.0",
-      "date": "2026-12-25",
+      "version": "4.3.0",
+      "date": "2026-12-26",
       "channel": "experimental",
-      "title": "v4.2.0 LAB（src/ 模块化源码架构重构 · esbuild 一键双通道构建 · 27 门全量回归）",
-      "note": "v4.2.0 LAB（模块化架构重构测试版）：100% 由本地模块化 src/ 经 esbuild 编译打包生成（零正则硬切、零源码外露），完整继承 v4.1.2 全部修复与功能（五包按需懒加载、聊天体积 X 光与直接清理/撤回、TT finish_chat_commit 0 参数修复、经典 ST 作用域 fetch 观测与 chatLoadFailed 防永挂、全生态真解绑、iOS 代理压测、TavernDB_ACU_* 永久锁定）。新增集中式 __R 与懒代理契约、编译期 SHA-8 与版本号注入、动态通道更新检测（lab/main 分流）、静态契约审计与 TDZ 双扫。",
+      "title": "v4.3.0 LAB（合入 4ms 帧预算队列 + 自动后台刷屏隔离盾 + 5s 突变风暴雷达）",
+      "note": "v4.3.0 LAB：同步合入最新热更（统一 4ms 帧预算微切片调度器 _bq + 移除滚屏根节点 st-oce-chat-scrolling 零滑屏重排）；新增独立默认开启开关「⚠ 后台刷屏插件自动隔离（慎开）」（独立于 6 项插件基座、可随时单独关闭秒还原），内置脉冲哨兵 + 自动策略判官（假隐藏渲染隔离、纯展示实例等值短路与 5 次零命中自撤退、Vue/React/交互按钮/TT 托管自动禁动防白屏）；遥测页新增 5s 后台突变风暴雷达；runtime 同步瘦身保持 ≤202KB 与冷启动 0 额外请求。",
       "file": "./engine/runtime.min.js"
+    },
+    {
+      "version": "4.2.3",
+      "date": "2026-12-26",
+      "channel": "stable",
+      "title": "正式版 v4.2.3（自包含离线回退）",
+      "note": "v4.2.3 正式版（TT v2.5.1 深度适配 · 审计 F1–F6 闭环 · 自包含离线回退快照）",
+      "file": "./versions/v4.2.3.min.js"
     },
     {
       "version": "3.8.4",

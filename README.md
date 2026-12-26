@@ -1,7 +1,7 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v4.2.0 LAB`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v4.3.0 LAB`
 
 > **实验室分支（`lab`）** · 模块化 `src/` + `esbuild` 可复现构建（公开仓库仅含编译产物 `dist/`，零源码外露） · 五包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · **64 项**开关 · 0 `U+FFFD` · 0 `:has()` · 0 `setInterval` 劫持
-> 模块哈希：`panel=6e893b07` · `ui-fold=5220aaa4` · `hazard=13cb8b7a` · `diag=cf79791c`
+> 模块哈希：`panel=a2b204a7` · `ui-fold=d2bf44b2` · `hazard=622c14c2` · `diag=e80316b8`
 
 ## 分层目录 (`dist/`)
 
@@ -10,20 +10,21 @@ dist/
 ├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (7.3 KB)
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (198.8 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 6e893b07 (160.7 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · 5220aaa4 (80.2 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 13cb8b7a (45.6 KB)
-│   └── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · cf79791c (116.5 KB)
-├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (32.5 KB)
+│   ├── runtime.min.js        # 核心运行时 (201.5 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · a2b204a7 (175.8 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · d2bf44b2 (82.3 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 622c14c2 (65.5 KB)
+│   └── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · e80316b8 (133.3 KB)
+├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (32.6 KB)
 ├── settings/                 # 版本通道元数据
-└── versions/v3.8.4.min.js    # 零乱码自包含离线回退快照（零 404）
+├── versions/                 # 零乱码自包含离线回退快照（v4.2.3 + v3.8.4，零 404）
 ```
 
-## `v4.2.0 LAB` 重点变化
+## `v4.3.0 LAB` 重点变化
 
-1. **`src/` 模块化源码仓库重构**：全面告别单行压缩文件正则硬切，45 个可读 ES 模块按 `shared/`、`theme/`、`core/`、`runtime/`、`panel/`、`ui-fold/`、`hazard/`、`diag/` 分层维护，由 `esbuild` 一键编译生成 `dist/`。
-2. **集中式契约与防错护栏**：`lazy-contract.js` 统一管理全部懒加载代理与兜底方法；编译期注入版本号、通道与 4 组 SHA-8 缓存戳；内置静态契约审计与 TDZ 双扫；修复 `ui-fold` `readPos` 跳楼未解构 `wo` 的隐藏问题。
-3. **完整继承 `v4.1.2` 全量特性与安全闭环**：聊天体积 X 光与直接清理（不导出）/ 撤回、`TavernDB_ACU_*` 永久锁定、TT `ctx.saveChat()` 0 参数合约、经典 ST 作用域 `fetch` 观测与 `chatLoadFailed` 防永挂、全生态真解绑、iOS 代理压测与 27 门全量回归测试。
+1. **双核心基座透明拆分（全部默认全开 · 独立排错）**：在「引擎」页拆分为 **`🛡️ 核心基座（聊天）`（14 项）** 与 **`🧩 核心基座（插件）`（6 项）**，每项均附简洁说明与实时状态/拦截计数，并支持各自两连击独立暂停与一键 100% 还原（修复 `抽屉零延迟直出` 在 TT 下的让权提示显示）。
+2. **通用特征驱动插件引擎（不再背插件名单）**：升级通用大面积浮层探测（覆盖视口 ≥45% 的任意可见 `fixed/absolute` 浮层自动休眠底层动画与模糊，放行点击穿透根与小悬浮球）、顶层非原生容器 400ms 进房静默窗与滑屏/打字极速过渡（`0.001ms` 保留事件回调）；补齐 React 18+ 框架特征识别并豁免 TT `v2.5.1` Shadow DOM CodeMirror。
+3. **双版本自包含离线回退（`v4.2.3` + `v3.8.4`）**：新增静态内联编译脚本 `build-snapshot.mjs`，为 `v4.2.3` 生成零外部依赖、零动态 `import()` 的自包含离线回退快照，彻底解决「只能回退一个旧版本」的问题。
+4. **继承 `v4.2.3` 全量特性与闭环质检**：56 个可读 ES 模块、`esbuild` + `terser` 可复现构建、静态契约审计、AST TDZ 双扫与 **33 门全量回归测试**；TT `v2.5.1` 有界虚拟化零触碰、`generation_notifications_enabled` 动态同步、iOS `5M` / Chromium `10M` 存储阈值校准、可选防息屏/离线混音保活与聊天体积 X 光直接清理/撤回。
 
 Copyright © 2026 **KenTkymms**. All Rights Reserved.
