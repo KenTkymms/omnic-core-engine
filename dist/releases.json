@@ -1,13 +1,13 @@
 {
-  "version": "4.3.0",
+  "version": "4.4.8",
   "channel": "experimental",
-  "latest": "4.3.0",
+  "latest": "4.4.8",
   "updatedAt": "2026-12-27",
   "experimental": [
     {
-      "version": "4.3.0",
+      "version": "4.4.8",
       "date": "2026-12-27",
-      "note": "v4.3.0 LAB：合入 4ms 帧预算微切片调度器 _bq 与滚屏零重排；后台刷屏插件隔离盾（bgStormGuard）、切房世界书预热让路（wiPreloadDefer）及聊天事件门控形态 A/B（event-gate）均为手动实验开关（默认关闭，开启可随时秒还原）；TT 原生虚拟化下楼层操作自动整组让行；遥测页内置切房慢扩展抓捕器与 5s 后台突变风暴雷达。",
+      "note": "v4.4.8 LAB：合入 4ms 帧预算微切片调度器 _bq 与滚屏零重排；后台刷屏插件隔离盾（bgStormGuard）、切房世界书预热让路（wiPreloadDefer）及聊天事件门控形态 A/B（event-gate）均为手动实验开关（默认关闭，开启可随时秒还原）；TT 原生虚拟化下楼层操作自动整组让行；遥测页内置切房慢扩展抓捕器与 5s 后台突变风暴雷达。",
       "channel": "experimental",
       "file": "./engine/runtime.min.js"
     }
@@ -30,11 +30,11 @@
   ],
   "versions": [
     {
-      "version": "4.3.0",
+      "version": "4.4.8",
       "date": "2026-12-27",
       "channel": "experimental",
-      "title": "v4.3.0 LAB（形态 A/B 聊天事件门控 + 手动后台刷屏隔离盾 + 切房世界书让路）",
-      "note": "v4.3.0 LAB：合入 4ms 帧预算微切片调度器 _bq 与滚屏零重排；后台刷屏插件隔离盾（bgStormGuard）、切房世界书预热让路（wiPreloadDefer）及聊天事件门控形态 A/B（event-gate）均为手动实验开关（默认关闭，开启可随时秒还原）；TT 原生虚拟化下楼层操作自动整组让行；遥测页内置切房慢扩展抓捕器与 5s 后台突变风暴雷达。",
+      "title": "v4.4.8 LAB（形态 A/B 聊天事件门控 + 手动后台刷屏隔离盾 + 切房世界书让路）",
+      "note": "v4.4.8 LAB：合入 4ms 帧预算微切片调度器 _bq 与滚屏零重排；后台刷屏插件隔离盾（bgStormGuard）、切房世界书预热让路（wiPreloadDefer）及聊天事件门控形态 A/B（event-gate）均为手动实验开关（默认关闭，开启可随时秒还原）；TT 原生虚拟化下楼层操作自动整组让行；遥测页内置切房慢扩展抓捕器与 5s 后台突变风暴雷达。",
       "file": "./engine/runtime.min.js"
     },
     {
