@@ -1,7 +1,7 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.6-test`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.7-test`
 
 > **测试版（experimental 通道）** · 六包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=6b5bf62c` · `ui-fold=b9ebd784` · `hazard=2c7be7d9` · `diag=db4ee970` · `event-gate=c1e8588e`
+> 模块哈希：`panel=519221b1` · `ui-fold=b74ab375` · `hazard=9c85a391` · `diag=33055c1d` · `event-gate=d9f70dcd`
 
 ## 分层目录 (`dist/`)
 
@@ -11,11 +11,11 @@ dist/
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
 │   ├── runtime.min.js        # 核心运行时 (460.5 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 6b5bf62c (338.6 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · b9ebd784 (194.6 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 2c7be7d9 (228.9 KB)
-│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · db4ee970 (396.0 KB)
-│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · c1e8588e (95.4 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 519221b1 (338.6 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · b74ab375 (194.6 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 9c85a391 (228.9 KB)
+│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 33055c1d (396.0 KB)
+│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · d9f70dcd (95.4 KB)
 │   ├── registry.min.js        # 功能注册表内核 (31.0 KB)
 │   ├── delete-undo.min.js        # 误删回复撤销 (26.8 KB)
 │   ├── preset-groups.min.js        # 预设条目手动分组 (按需) (51.4 KB)
@@ -27,7 +27,7 @@ dist/
 └── versions/                 # 自包含离线回退快照（v4.2.5 + v3.8.4，零外部依赖）
 ```
 
-## `v5.0.6-test` 重点变化（测试版）
+## `v5.0.7-test` 重点变化（测试版）
 
 1. **删楼撤销修复**：生成后 token 试算 dryRun 不再清掉撤销 toast，9 秒窗口恢复；虚拟列表中间楼撤销不再抛错，落盘/计数/shadow 收尾保证执行。
 2. **提示音修复**：dryRun 交错不再吞完成事件（后台去重当轮计、下一轮不漏播）；群聊切聊天不迟响、停止防误触拦截后自然完成仍响、后台迟到补响放弃。
