@@ -1,9 +1,23 @@
 {
-  "version": "5.0.8-test",
+  "version": "5.0.10-test",
   "channel": "experimental",
-  "latest": "5.0.8-test",
+  "latest": "5.0.10-test",
   "updatedAt": "2026-12-29",
   "experimental": [
+    {
+      "version": "5.0.10-test",
+      "date": "2026-12-29",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js",
+      "note": "修复预设分组整理勾选点不了与底栏点击跳抽屉：弹层/底栏改挂抽屉容器内，window捕获盾拦自有表面down/up，勾选click自行翻转、点条目行勾选，原生开关不误伤。面板77条不变。"
+    },
+    {
+      "version": "5.0.9-test",
+      "date": "2026-12-29",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js",
+      "note": "修复预设分组手动点保存跳屏：弹层与整理底栏指针/点击事件停冒泡宿主抽屉，保存/取消/菜单按钮 click 拦截；键盘 Enter 保存保持。面板 77 条不变。"
+    },
     {
       "version": "5.0.8-test",
       "date": "2026-12-29",
@@ -64,7 +78,7 @@
     }
   ],
   "versions": [
-    "5.0.8-test",
+    "5.0.10-test",
     "5.0.6-test",
     "5.0.5-test",
     "5.0.4-test",

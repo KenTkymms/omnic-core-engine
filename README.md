@@ -1,7 +1,7 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.8-test`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.10-test`
 
 > **测试版（experimental 通道）** · 六包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=fb6662bc` · `ui-fold=e9069312` · `hazard=cd961080` · `diag=ba82b00b` · `event-gate=7b0f2a7c`
+> 模块哈希：`panel=5b694bff` · `ui-fold=d69866c8` · `hazard=2b0fdb90` · `diag=9552572c` · `event-gate=8700998d`
 
 ## 分层目录 (`dist/`)
 
@@ -11,11 +11,11 @@ dist/
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
 │   ├── runtime.min.js        # 核心运行时 (460.5 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · fb6662bc (338.6 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · e9069312 (194.6 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · cd961080 (228.9 KB)
-│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · ba82b00b (396.0 KB)
-│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 7b0f2a7c (95.4 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 5b694bff (338.6 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · d69866c8 (194.6 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 2b0fdb90 (228.9 KB)
+│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 9552572c (396.0 KB)
+│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 8700998d (95.4 KB)
 │   ├── registry.min.js        # 功能注册表内核 (31.0 KB)
 │   ├── delete-undo.min.js        # 误删回复撤销 (26.8 KB)
 │   ├── preset-groups.min.js        # 预设条目手动分组 (按需) (51.4 KB)
@@ -26,7 +26,7 @@ dist/
 └── versions/                 # 自包含离线回退快照（v4.2.5 + v3.8.4，零外部依赖）
 ```
 
-## `v5.0.8-test` 重点变化（测试版）
+## `v5.0.10-test` 重点变化（测试版）
 
 1. **预设分组 Enter 修复**：新建/改名分组弹层拦截 Enter/Esc，手机键盘“完成”等同保存并停留预设页，空名报错留弹层，Esc 只关弹层；保存/取消并排、弹层盖过悬浮球、顶栏窄屏紧凑。
 2. **编辑滚动去重**：用户真机验证「编辑楼层禁用自动滚动」关着编辑也不滚动、与三连击自带防跳重复，已移除该开关，其更稳的不滚动逻辑完善后并入核心无条件生效（原生编辑预记录锚点、键盘 resize 续窗、用户滚动取消、编辑中不回顶、超频/柏宝箱守卫让权），与三连击防跳同一锚点不双写。
