@@ -1,15 +1,22 @@
 {
-  "version": "4.7.9",
+  "version": "4.8.0",
   "channel": "experimental",
-  "latest": "4.7.9",
+  "latest": "4.8.0",
   "updatedAt": "2026-12-28",
   "experimental": [
+    {
+      "version": "4.8.0",
+      "date": "2026-12-28",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js",
+      "note": "v4.8.0 LAB 修补包（真机反馈修复）。两进楼开关及子块跳过/图片尺寸记忆两开关保持默认关、二次确认，未宣称加速（以真机计数与 A/B 为准）；覆盖更新请保留原 dist/theme/ 与 dist/versions/ 目录。"
+    },
     {
       "version": "4.7.9",
       "date": "2026-12-28",
       "channel": "experimental",
-      "file": "./engine/runtime.min.js",
-      "note": "v4.7.9 LAB 修补包（真机反馈修复）。两进楼开关及子块跳过/图片尺寸记忆两开关保持默认关、二次确认，未宣称加速（以真机计数与 A/B 为准）；覆盖更新请保留原 dist/theme/ 与 dist/versions/ 目录。"
+      "file": "",
+      "note": "（历史记录；旧实验快照不随覆盖包分发，面板已隐藏缺失行，请使用当前最新版或 stable 离线快照）v4.7.9 LAB 修补包（真机反馈修复）。两进楼开关及子块跳过/图片尺寸记忆两开关保持默认关、二次确认，未宣称加速（以真机计数与 A/B 为准）；覆盖更新请保留原 dist/theme/ 与 dist/versions/ 目录。"
     },
     {
       "version": "4.7.8",
@@ -17,13 +24,6 @@
       "channel": "experimental",
       "file": "",
       "note": "（历史记录；旧实验快照不随覆盖包分发，面板已隐藏缺失行，请使用当前最新版或 stable 离线快照）v4.7.8 LAB 修补包（真机反馈修复）：逐条销账见修改说明。两进楼开关及 子块跳过/图片尺寸记忆两开关保持默认关、二次确认，未宣称加速（以真机计数与 A/B 为准）；覆盖更新仓库请保留原 dist/theme/ 与 dist/versions/ 目录。"
-    },
-    {
-      "version": "4.7.7",
-      "date": "2026-12-28",
-      "channel": "experimental",
-      "file": "",
-      "note": "（历史记录；旧实验快照不随覆盖包分发，面板已隐藏缺失行，请使用当前最新版或 stable 离线快照）v4.7.7 LAB 修补包（真机反馈修复）：逐条销账见修改说明。两进楼开关及 子块跳过/图片尺寸记忆两开关保持默认关、二次确认，未宣称加速（以真机计数与 A/B 为准）；覆盖更新仓库请保留原 dist/theme/ 与 dist/versions/ 目录。"
     }
   ],
   "stable": [
@@ -43,9 +43,9 @@
     }
   ],
   "versions": [
+    "4.8.0",
     "4.7.9",
     "4.7.8",
-    "4.7.7",
     "4.2.3",
     "3.8.4"
   ],
