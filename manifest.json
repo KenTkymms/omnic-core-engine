@@ -5,11 +5,13 @@
   "optional": [],
   "js": "dist/core.min.js",
   "author": "KenTkymms",
-  "version": "4.2.5",
+  "version": "4.8.0",
   "homePage": "https://github.com/KenTkymms/omnic-core-engine",
   "auto_update": true,
   "hooks": {
     "disable": "onDisable",
-    "delete": "onDisable"
+    "delete": "onDisable",
+    "enable": "onEnable",
+    "clean": "onClean"
   }
 }
