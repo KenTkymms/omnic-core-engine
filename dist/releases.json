@@ -1,9 +1,16 @@
 {
-  "version": "5.0.7-test",
+  "version": "5.0.8-test",
   "channel": "experimental",
-  "latest": "5.0.7-test",
+  "latest": "5.0.8-test",
   "updatedAt": "2026-12-29",
   "experimental": [
+    {
+      "version": "5.0.8-test",
+      "date": "2026-12-29",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js",
+      "note": "v5.0.8-test 测试版（experimental）：合并预设分组 Enter 修复（新建/改名分组按手机键盘完成保存停留预设页、空名报错、Esc 只关弹层、弹层与顶栏窄屏紧凑）与编辑滚动去重（移除与三连击重复的编辑楼层禁用自动滚动开关，其更稳的不滚动逻辑完善后并入核心无条件生效（原生编辑/键盘弹起同守、编辑中不回顶、超频/柏宝箱让权））；保留 5.0.7 四扩展共装与 tavern-sprint 让权修复。金标准 77 条目（移除重复开关后 78→77）；保留 v4.2.5 离线回退快照，v3.8.4 条目同此前现状（包内无此文件，覆盖仓库安装保留原有文件）。"
+    },
     {
       "version": "5.0.7-test",
       "date": "2026-12-29",
@@ -57,7 +64,7 @@
     }
   ],
   "versions": [
-    "5.0.7-test",
+    "5.0.8-test",
     "5.0.6-test",
     "5.0.5-test",
     "5.0.4-test",
