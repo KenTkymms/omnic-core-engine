@@ -1,45 +1,39 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.1.0`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.2.0`
 
 > **正式版分支（`main`）** · 按需懒加载 · 桌面端与手机端默认冷启动低开销 · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=fabdc602` · `ui-fold=f3dac71a` · `hazard=d2e249cd` · `diag=a6eb2f76` · `event-gate=5871213a`
+> 模块哈希：`panel=430eb7f1` · `ui-fold=a6cd2407` · `hazard=0235e806` · `diag=888e5b01` · `event-gate=238c0ee7`
 
 ## 分层目录 (`dist/`)
 
 ```text
 dist/
-├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (54.7 KB)
-├── releases.json             # 通道与回退快照清单
+├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (54.5 KB)
+├── releases.json             # 通道与回退快照清单（3 槽：5.2.0 / 5.1.0 / 5.0.3）
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (471.3 KB)
-│   ├── registry.min.js       # 功能注册表内核（131 键单一事实源 + 错误隔离 + 迁移） (33.0 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · fabdc602 (341.8 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · f3dac71a (199.1 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · d2e249cd (234.5 KB)
-│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · a6eb2f76 (404.1 KB)
-│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 5871213a (97.3 KB)
-│   ├── delete-undo.min.js    # 误删回复撤销（默认开，昼夜主题自适应） (28.7 KB)
-│   ├── preset-groups.min.js  # 预设条目手动分组（按需，新旧 TT / 经典 ST 双适配） (68.7 KB)
-│   ├── gen-sound.min.js      # 生成完成提示音（按需） (16.5 KB)
-│   ├── edit-scroll.min.js    # 编辑楼层防跳守卫（按需激活、零闲置监听、自动让权） (22.3 KB)
-│   └── char-debounce.min.js  # 角色搜索防抖（按需，仅 ST 端显示生效） (15.6 KB)
-├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (35.8 KB)
+│   ├── runtime.min.js        # 核心运行时 (480.5 KB)
+│   ├── registry.min.js       # 功能注册表内核（137 键单一事实源 + 错误隔离 + 迁移） (38.1 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 430eb7f1 (349.0 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · a6cd2407 (199.7 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 0235e806 (234.4 KB)
+│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 888e5b01 (405.5 KB)
+│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 238c0ee7 (98.4 KB)
+│   ├── delete-undo.min.js    # 误删回复撤销（默认开，支持落盘失败重试与昼夜主题） (34.5 KB)
+│   ├── preset-groups.min.js  # 预设条目手动分组（按需，新旧 TT / 经典 ST 双适配） (72.4 KB)
+│   ├── gen-sound.min.js      # 生成完成提示音（按需，报错无变更不响） (17.4 KB)
+│   ├── char-debounce.min.js  # 角色搜索防抖（按需，仅 ST 端显示生效） (15.5 KB)
+│   ├── edit-scroll.min.js    # 编辑楼层防跳守卫（按需激活、零闲置监听） (23.0 KB)
+│   ├── string-intern.min.js  # 长聊内存去重（按需，默认关） (25.9 KB)
+│   └── companion.min.js      # 指定插件协同四开关（按需，检到对应插件才显示） (21.0 KB)
+├── theme/modal-css.min.js    # 双形态零负担面板样式（0 :has() / 0 backdrop-filter） (38.9 KB)
 ├── settings/                 # 版本通道元数据
-└── versions/                 # 自包含离线回退快照（v5.0.3 + v4.2.5，零外部依赖）
+└── versions/                 # 自包含离线回退快照（v5.1.0 + v5.0.3，零外部依赖）
 ```
 
-## `v5.1.0` 重点变化
+## `v5.2.0` 更新说明
 
-1. **架构内核升级（`registry.min.js`）**：131 个设置键单一事实源，面板分组计数、白名单、danger 表与配置迁移均由注册表派生，并补齐子模块 `sync` 错误隔离。
-2. **预设条目分组（默认关，新旧 TT Canary & 经典酒馆双适配）**：
-   - 修复 TT Canary `#renderListRows()` 清理分隔线后节点导致的误降级跳顶，组行统一锚定在 `.completion_prompt_manager_list_separator` 之前，保留原生 4 列 Grid 与视觉聚拢折叠。
-   - 修复 `.omnic-pg-nodrag` 误伤条目行 `pointer-events` 导致的无法勾选与发灰；移除冗余全局捕获盾与每行 12 监听，勾选改为原地更新不重建 DOM。
-   - 底部整理栏与弹层完整跟随星仪暗金黑曜 / 象牙钛瓷（`html.st-oce-day`）昼夜主题并隔离宿主文字覆盖。
-   - 同步外部搜索清空事件并固定顶栏顺序，观察器收窄到预设容器且 `localStorage` 缓存；精简面板介绍，不出现外部插件名。
-3. **体验与稳定性增强**：
-   - **误删回复撤销**（默认开）：删楼 / 删 swipe 后 9 秒内可数据层撤销恢复，修补昼夜主题提示条配色并免疫 `dryRun` 试算误清。
-   - **生成完成提示音**（默认关）：与后台完工提醒/系统通知去重不双响，修补 `dryRun` 交错漏播。
-   - **编辑楼层防跳守卫**（仅编辑聊天楼层时按需激活）：移除非编辑态常驻全子树观察器与滚动/视口监听，闲置期零开销；与三连击正文编辑协同不冲突（防止双重拉扯），并接入通用外部键盘/滚动护盾自动让权。
-   - **角色搜索防抖分端治理**：仅在 SillyTavern 网页端显示与生效（并优化观察器 O(1) 短路与节流）；TauriTavern 端自动隐藏、禁用且绝不加载模块，常驻中文拼音组字护盾双端保留。
-4. **双版本离线回退（`v5.0.3` + `v4.2.5`）**：将 `v5.0.3` 合并打包为自包含离线回退快照，与 `v4.2.5` 共同作为稳定版离线回退目标（替换更早的 `v3.8.4` 与冗余 `v4.2.3`）。
+- **功能转正**：合入 iOS/WebKit 全量 `content-visibility: auto` 旁路与 `iosScrollShield`（默认关，非 WebKit 隐藏强关）、`core.min.js ?v=` 防缓存、长聊内存去重（`strInternPair`，默认关）、指定插件协同四开关（默认关，启动检测显隐）以及零负担双形态控制台美化（修复 `\n`/`n` 漏渲染、内联 `<style>` 未闭合括号、外框 `padding` 与白日标签对比度）。
+- **存量修复（M1–M3 / L1–L21 / S1–S3 全 27 条）**：集中修复 `delete-undo` swipe/楼层落盘失败保留重试与 toast 置顶、`preset-groups` 元素身份校验/fallback 去重/存储失败显式提示与跨标签页同步/控制判定与长按保护、全组残留误报 DOM+全局+禁用三态校验、`edit-scroll` dryRun 过滤、Studio 晚挂载重探与负结果 2s 退避、`guardSwipeRegen` chat 数据末位判定、`diagLogEnabled` 总开关门控、懒加载竞态与句柄清理、`companion` 500 上限还原与手动停止不报账、`string-intern` 冷楼分离、`event-gate` 200 上限淘汰与关门不补跑旧房、`gen-sound` 报错无变更不响与 1s 轮询、`char-debounce` 去 `stopImmediatePropagation`、剪贴板重挂兜底与一键脱困记录清理。
+- **离线回退**：保留 `v5.1.0`（完整自包含 11 模块快照）与 `v5.0.3` 自包含离线回退快照，3 槽顺延为 `5.2.0 / 5.1.0 / 5.0.3`。
+- **已知残留 / 未验说明**：详见随包交付报告（Android/iOS 本体、ST 网页本体、bounded 虚拟列表与六扩展逐一共装等真机面请以实机复核为准）。
 
 Copyright © 2026 **KenTkymms**. All Rights Reserved.

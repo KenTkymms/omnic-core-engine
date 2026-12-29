@@ -1,16 +1,23 @@
 {
-  "version": "5.1.0",
+  "version": "5.2.0",
   "channel": "stable",
-  "latest": "5.1.0",
-  "updatedAt": "2026-12-29",
+  "latest": "5.2.0",
+  "updatedAt": "2026-12-30",
   "experimental": [],
   "stable": [
+    {
+      "version": "5.2.0",
+      "date": "2026-12-30",
+      "channel": "stable",
+      "file": "./engine/runtime.min.js",
+      "note": "v5.2.0 正式版：基于 v5.2.0-test 转正，完整包含 iOS/WebKit 全量旁路、iosScrollShield、长聊内存去重（strInternPair）、指定插件协同四开关（Auto Rewrite 原版/Pipeline/Studio 与智绘姬）、控制台零负担双形态美化，并集中修复 M1–M3、L1–L21、S1–S3 共 27 条存量问题（delete-undo swipe 落盘失败保留与重试、toast 置顶与过期清理、preset-groups 换节点重挂/fallback 去重/存储失败显式提示与跨标签页同步/长按与控制判定收紧、残留误报全组 DOM+全局+禁用三态校验、edit-scroll dryRun 过滤、Studio 晚挂载重探与负结果 2s 退避、guardSwipeRegen 以 chat 数据为准、diag 总开关门控、懒加载竞态与句柄清理、companion 500 上限还原与手动停止不报账、string-intern 冷楼分离、event-gate 200 上限淘汰与关门不补跑旧房、gen-sound 报错无变更不响与 1s 轮询、char-debounce 去 stopImmediatePropagation、剪贴板重挂兜底与一键脱困状态修正）。保留 v5.1.0 + v5.0.3 离线回退快照（3 槽：5.2.0 / 5.1.0 / 5.0.3）。"
+    },
     {
       "version": "5.1.0",
       "date": "2026-12-29",
       "channel": "stable",
-      "file": "./engine/runtime.min.js",
-      "note": "v5.1.0 正式版：引入功能注册表内核（131 键单一事实源 + 错误隔离 + 配置迁移）与误删回复撤销（默认开，9 秒恢复并适配昼夜主题）；新增预设条目分组（适配新旧 TT Canary 与经典酒馆、跟随昼夜主题、修复勾选点击与外部搜索同步，精简面板文案）、生成完成提示音、编辑楼层防跳守卫（仅编辑聊天楼层时按需激活，零闲置监听，与三连击编辑协同不冲突并自动让权外部键盘/滚动护盾）；角色搜索防抖仅在 ST 网页端显示生效，TT 酒馆端自动隐藏并禁用（常驻中文拼音护盾双端保留）；修复四扩展共装让权与冷启动编辑守卫同步问题，并优化多处观察器与缓存开销。保留 v5.0.3 + v4.2.5 离线回退快照。"
+      "file": "./versions/v5.1.0.min.js",
+      "note": "v5.1.0 正式版（功能注册表内核 + 误删撤销 + 预设分组 + 零闲置监听编辑防跳 · 自包含离线回退快照）"
     },
     {
       "version": "5.0.3",
@@ -18,19 +25,12 @@
       "channel": "stable",
       "file": "./versions/v5.0.3.min.js",
       "note": "v5.0.3 正式版（预设界面折叠兜底修复与状态回显修正 · 自包含离线回退快照）"
-    },
-    {
-      "version": "4.2.5",
-      "date": "2026-12-26",
-      "note": "v4.2.5 正式版（紧急修复引擎栏缺失 + 全量审计加固 · 自包含离线回退快照）",
-      "channel": "stable",
-      "file": "./versions/v4.2.5.min.js"
     }
   ],
   "versions": [
+    "5.2.0",
     "5.1.0",
-    "5.0.3",
-    "4.2.5"
+    "5.0.3"
   ],
   "fileBase": "dist/"
 }
