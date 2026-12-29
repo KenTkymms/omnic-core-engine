@@ -1,9 +1,16 @@
 {
-  "version": "5.0.11-test",
+  "version": "5.0.12-test",
   "channel": "experimental",
-  "latest": "5.0.11-test",
+  "latest": "5.0.12-test",
   "updatedAt": "2026-12-29",
   "experimental": [
+    {
+      "version": "5.0.12-test",
+      "date": "2026-12-29",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js",
+      "note": "v5.0.12-test 测试版（experimental）：新增仅 iOS/WebKit 显示的纯 CSS 可选开关「iOS 滚屏防黑块护盾」（画面与排版，默认关，Android/桌面隐藏且 0 改动）——解除非虚拟化聊天楼层上的外部 content-visibility:auto 与 contain，并减负历史楼层毛玻璃/阴影/滤镜/will-change 瓦片光栅化（不改 .mes transform，保护前端卡 fixed）；同时在 WebKit 下清理 gpuScrollBoost 的 #bg1 translateZ(0) 与非尾楼 contain:style，并为 core.min.js 启动加载 runtime.min.js 补 ?v= 防 iOS Safari 吃旧缓存。面板 78 条（非 WebKit 隐藏本项，保持 77/76 不变）。"
+    },
     {
       "version": "5.0.11-test",
       "date": "2026-12-29",
@@ -85,6 +92,7 @@
     }
   ],
   "versions": [
+    "5.0.12-test",
     "5.0.11-test",
     "5.0.10-test",
     "5.0.6-test",

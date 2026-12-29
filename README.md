@@ -1,7 +1,7 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.11-test`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.12-test`
 
 > **测试版（experimental 通道）** · 六包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=3ab2710c` · `ui-fold=d00273cd` · `hazard=21e99f7e` · `diag=07dc3897` · `event-gate=ab699c2c`
+> 模块哈希：`panel=a607fe70` · `ui-fold=a7dbae3b` · `hazard=1b8756f2` · `diag=0c77b6bb` · `event-gate=5d7b0aa1`
 
 ## 分层目录 (`dist/`)
 
@@ -10,13 +10,13 @@ dist/
 ├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (54.7 KB)
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (472.0 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 3ab2710c (342.0 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · d00273cd (199.2 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 21e99f7e (234.5 KB)
-│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 07dc3897 (404.1 KB)
-│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · ab699c2c (97.3 KB)
-│   ├── registry.min.js       # 功能注册表内核 (33.0 KB)
+│   ├── runtime.min.js        # 核心运行时 (473.3 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · a607fe70 (342.9 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · a7dbae3b (199.2 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 1b8756f2 (234.5 KB)
+│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 0c77b6bb (404.1 KB)
+│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 5d7b0aa1 (97.3 KB)
+│   ├── registry.min.js       # 功能注册表内核 (33.3 KB)
 │   ├── delete-undo.min.js    # 误删回复撤销 (28.7 KB)
 │   ├── preset-groups.min.js  # 预设条目手动分组 (按需) (68.7 KB)
 │   ├── gen-sound.min.js      # 生成完成提示音 (按需) (16.5 KB)
@@ -27,6 +27,15 @@ dist/
 └── versions/                 # 自包含离线回退快照（v4.2.5 + v3.8.4，零外部依赖）
 ```
 
+## `v5.0.12-test` 重点变化（测试版）
+
+1. **新增「iOS 滚屏防黑块护盾」（默认关，仅 iOS/WebKit 显示，纯 CSS 零侵入）**：
+   - 位置：流畅/性能 → 画面与排版 → `iOS 滚屏防黑块护盾`（`iosScrollShield`）；Android/桌面端自动隐藏并强制禁用，零变化。
+   - 作用：在非虚拟化 `#chat` 上覆写历史楼层 `content-visibility: visible !important; contain: none !important`，解除外部 `content-visibility: auto`，并减负非尾楼 `backdrop-filter / box-shadow / text-shadow / filter / will-change`（不碰 `.mes` 的 `transform`，保护前端卡 `position: fixed`）；开启原生虚拟化或外部楼层优化时自动让权。
+2. **WebKit 基础显存减负与防旧缓存**：
+   - 在 `st-oce-webkit` 下跳过 `gpuScrollBoost` 给 `#bg1` 加的全屏 `translateZ(0)` 与非尾楼 `contain: style`；归一化 `host.platform` 大小写。
+   - `core.min.js` 正常启动加载 `runtime.min.js` 补上 `?v=版本号`，彻底避免 iOS Safari 更新测试版后命中旧缓存。
+3. 注册表 132 键，面板开关共 78 条（非 WebKit 隐藏本项，保持 77/76 不变）。
 ## `v5.0.11-test` 重点变化（测试版）
 
 1. **iOS / WebKit 快速惯性滚屏空白块适配**：
