@@ -1,31 +1,43 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.10-test`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.11-test`
 
 > **测试版（experimental 通道）** · 六包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=5b694bff` · `ui-fold=d69866c8` · `hazard=2b0fdb90` · `diag=9552572c` · `event-gate=8700998d`
+> 模块哈希：`panel=3ab2710c` · `ui-fold=d00273cd` · `hazard=21e99f7e` · `diag=07dc3897` · `event-gate=ab699c2c`
 
 ## 分层目录 (`dist/`)
 
 ```text
 dist/
-├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (53.2 KB)
+├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (54.7 KB)
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (460.5 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 5b694bff (338.6 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · d69866c8 (194.6 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 2b0fdb90 (228.9 KB)
-│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 9552572c (396.0 KB)
-│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 8700998d (95.4 KB)
-│   ├── registry.min.js        # 功能注册表内核 (31.0 KB)
-│   ├── delete-undo.min.js        # 误删回复撤销 (26.8 KB)
-│   ├── preset-groups.min.js        # 预设条目手动分组 (按需) (51.4 KB)
-│   ├── gen-sound.min.js        # 生成完成提示音 (按需) (16.1 KB)
-│   ├── char-debounce.min.js        # 角色搜索防抖 (按需，仅 ST 端显示生效) (15.0 KB)
-├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (35.0 KB)
+│   ├── runtime.min.js        # 核心运行时 (472.0 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 3ab2710c (342.0 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · d00273cd (199.2 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 21e99f7e (234.5 KB)
+│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 07dc3897 (404.1 KB)
+│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · ab699c2c (97.3 KB)
+│   ├── registry.min.js       # 功能注册表内核 (33.0 KB)
+│   ├── delete-undo.min.js    # 误删回复撤销 (28.7 KB)
+│   ├── preset-groups.min.js  # 预设条目手动分组 (按需) (68.7 KB)
+│   ├── gen-sound.min.js      # 生成完成提示音 (按需) (16.5 KB)
+│   ├── char-debounce.min.js  # 角色搜索防抖 (按需，仅 ST 端显示生效) (15.6 KB)
+│   ├── edit-scroll.min.js    # 编辑楼层防跳守卫 (按需激活、零闲置监听) (22.3 KB)
+├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (35.8 KB)
 ├── settings/                 # 版本通道元数据
 └── versions/                 # 自包含离线回退快照（v4.2.5 + v3.8.4，零外部依赖）
 ```
 
+## `v5.0.11-test` 重点变化（测试版）
+
+1. **iOS / WebKit 快速惯性滚屏空白块适配**：
+   - 新增精确 `isWebKit` 引擎探测并在 `<html>` 挂载 `st-oce-webkit`。
+   - 在 WebKit 引擎（iPhone/iPad/macOS Safari 与 iOS TT）自动旁路全部 `content-visibility: auto` 规则（离屏历史楼层 `.st-oce-tt-dormant`、长列表隔离、超长楼分段、世界书折叠）及高度预热内联写入，并将 `IntersectionObserver` `rootMargin` 扩至 `1400px`（离屏 iframe/媒体/动画降载照常保留）。
+   - **Android（Chromium WebView）与桌面 Chrome/Edge 行为 100% 保持不变**。
+   - 面板中「超长楼屏外段落不渲染」「楼层高度零重排预热」在 WebKit 下自动标记避让。
+2. **合入编辑楼层防跳守卫重构与三项稳定性修复**：
+   - `edit-scroll.min.js` 移除非编辑态常驻 `#chat` `MutationObserver` 与滚动监听，与三连击编辑协同不冲突并接入外部键盘护盾让权。
+   - `delete-undo.min.js` 提示条修复昼夜主题配色；`char-debounce.min.js` 增加 O(1) 观察器短路与 100ms 节流（TT 端隐藏禁用不变）。
+3. 现有功能零丢失（金标准 77 条目；`charSearchDebounce` 仅 ST 端显示生效，TT 端隐藏禁用）。
 ## `v5.0.10-test` 重点变化（测试版）
 
 1. **预设分组 Enter 修复**：新建/改名分组弹层拦截 Enter/Esc，手机键盘“完成”等同保存并停留预设页，空名报错留弹层，Esc 只关弹层；保存/取消并排、弹层盖过悬浮球、顶栏窄屏紧凑。

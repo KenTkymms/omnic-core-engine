@@ -1,9 +1,16 @@
 {
-  "version": "5.0.10-test",
+  "version": "5.0.11-test",
   "channel": "experimental",
-  "latest": "5.0.10-test",
+  "latest": "5.0.11-test",
   "updatedAt": "2026-12-29",
   "experimental": [
+    {
+      "version": "5.0.11-test",
+      "date": "2026-12-29",
+      "channel": "experimental",
+      "file": "./engine/runtime.min.js",
+      "note": "v5.0.11-test 测试版（experimental）：新增 iOS/WebKit 适配——仅在 WebKit 引擎（iPhone/iPad/macOS Safari 与 iOS TT 等）挂 st-oce-webkit 并自动旁路全部 content-visibility:auto 规则（离屏历史楼层、长列表隔离、超长楼分段、世界书折叠）与高度预热内联写入，并将 IntersectionObserver rootMargin 扩大至 1400px（仍保留离屏 iframe/媒体/动画降载），彻底解决 iOS 惯性快滑空白占位问题；Android WebView（Chromium）与桌面 Chrome/Edge 行为 100% 保持不变。同时合入编辑楼层防跳守卫零闲置监听重构、误删回复撤销昼夜主题修复与角色搜索防抖 O(1) 观察器短路。面板 77 条不变。"
+    },
     {
       "version": "5.0.10-test",
       "date": "2026-12-29",
@@ -78,6 +85,7 @@
     }
   ],
   "versions": [
+    "5.0.11-test",
     "5.0.10-test",
     "5.0.6-test",
     "5.0.5-test",
