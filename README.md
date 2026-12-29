@@ -1,31 +1,53 @@
-# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.0.12-test`
+# 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.2.0-test`
 
 > **测试版（experimental 通道）** · 六包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=a607fe70` · `ui-fold=a7dbae3b` · `hazard=1b8756f2` · `diag=0c77b6bb` · `event-gate=5d7b0aa1`
+> 模块哈希：`panel=03cf5ca9` · `ui-fold=b4a5da82` · `hazard=f7086aa7` · `diag=17e5b8a1` · `event-gate=f15688d1`
 
 ## 分层目录 (`dist/`)
 
 ```text
 dist/
-├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (54.7 KB)
+├── core.min.js               # 轻量版本路由与防黑屏离线切换加载器 (54.5 KB)
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
-│   ├── runtime.min.js        # 核心运行时 (473.3 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · a607fe70 (342.9 KB)
-│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · a7dbae3b (199.2 KB)
-│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · 1b8756f2 (234.5 KB)
-│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 0c77b6bb (404.1 KB)
-│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · 5d7b0aa1 (97.3 KB)
-│   ├── registry.min.js       # 功能注册表内核 (33.3 KB)
-│   ├── delete-undo.min.js    # 误删回复撤销 (28.7 KB)
-│   ├── preset-groups.min.js  # 预设条目手动分组 (按需) (68.7 KB)
+│   ├── runtime.min.js        # 核心运行时 (478.0 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 03cf5ca9 (350.8 KB)
+│   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · b4a5da82 (199.5 KB)
+│   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · f7086aa7 (234.4 KB)
+│   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 17e5b8a1 (405.5 KB)
+│   ├── event-gate.min.js     # 插件事件门禁与进房事件分帧安全区 (按需) · f15688d1 (97.7 KB)
+│   ├── registry.min.js       # 功能注册表内核 (37.5 KB)
+│   ├── delete-undo.min.js    # 误删回复撤销 (28.8 KB)
+│   ├── preset-groups.min.js  # 预设条目手动分组 (按需) (68.9 KB)
 │   ├── gen-sound.min.js      # 生成完成提示音 (按需) (16.5 KB)
 │   ├── char-debounce.min.js  # 角色搜索防抖 (按需，仅 ST 端显示生效) (15.6 KB)
 │   ├── edit-scroll.min.js    # 编辑楼层防跳守卫 (按需激活、零闲置监听) (22.3 KB)
+│   ├── string-intern.min.js  # 长聊内存去重 (按需) (25.1 KB)
+│   ├── companion.min.js      # 插件协同四开关 (按需，检到对应插件才显示) (19.3 KB)
 ├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (35.8 KB)
 ├── settings/                 # 版本通道元数据
-└── versions/                 # 自包含离线回退快照（v4.2.5 + v3.8.4，零外部依赖）
+└── versions/                 # 自包含离线回退快照（v5.0.3 + v4.2.5，零外部依赖）
 ```
+
+## `v5.2.0-test` 重点变化（测试版）
+
+1. **新增「指定插件协同」四开关（默认关，启动检测显隐）**：
+   - 位置：流畅/性能 → 插件协同 → ③ 指定插件协同。进酒馆启动星核时一次性检测 Auto Rewrite 原版/Pipeline/Studio 与智绘姬（st-chatu8）：装了且启用才显示对应开关，没装/已禁用整段不显示，计数分母随显隐；无轮询、无常驻观察器，中途启停插件需刷新酒馆。
+   - 重写三变体：每轮结算提示酒馆生成次数账目（Studio 审稿 aux 另标注、生态 defer 未开提示一次；Pipeline 附预演草稿字数），浮层去毛玻璃/停动画、流式楼样式隔离。节流尾随/相位检测在其内部，外挂不改、不假装。
+   - 智绘姬：生图容器屏外跳过渲染（WebKit 旁路）、图片懒解码与宽高比占位防撑楼、发送按钮隐藏致心跳停摆时诊断提示（不强显按钮）。其 4 秒心跳与生成守卫在内部，外挂只减负渲染面。
+   - 0 侵入：不改对方插件代码/设置/数据；关开关摘样式、还原图片属性、零监听残留。注册表 137 键，面板开关共 83 条（协同行按检测显隐，实际可见数随检测结果与既有隐藏规则浮动）。
+2. **5.0.13 真机两条低危修复**：长聊内存去重 peers 检测与 `disabledExtensions` 做与运算（读 `extensionSettings.disabledExtensions`，含 `third-party/` 前缀名），已禁用的柏宝箱/鸡尾酒不再误报 present；iOS 滚屏防黑块护盾文案改 WebKit 显示口径（如实写桌面 Safari/WebKit 也显示），门控逻辑不变。
+3. **对齐 `v5.1.0` 正式版基线与插件协同修复**：
+   - 基于 `main`（`v5.1.0`）递进至 `v5.2.0-test`，同步 `stable` 回退槽与离线快照为 `v5.0.3` + `v4.2.5`（移除旧 `v3.8.4`/`v4.2.3`）。
+   - 修复插件协同冷启动误清空已保存开关、`APP_READY` 前过早冻结检测缓存、`uninstall` 未重置缓存与 `Wt(e)` 指纹缺漏。
+   - 修复智绘姬切聊/重扫未回收离屏 `<img>` 引用、Markdown `###` 误触发停摆提示，并排除 `.fa-spin/.fa-pulse` 保留加载转圈动画。
+
+## `v5.0.13-test` 重点变化（测试版）
+
+1. **新增实验开关「长聊内存去重（实验）」（默认关，流畅页内存区）**：
+   - 位置：流畅/性能 → 内存 → `长聊内存去重（实验）`（`strInternPair`）。
+   - 作用：200 楼以上长聊空闲时把楼内等值长文本（≥256 字符）合并为同一引用；真实生成期暂停（忽略 `dryRun`/`quiet`/`impersonate`）、切聊/删楼自动重置、异常 `fail-closed`；省内存为推算上界未经真机实测，不改聊天内容与存档。
+2. 面板开关共 79 条（非 WebKit 78 条）。
 
 ## `v5.0.12-test` 重点变化（测试版）
 
