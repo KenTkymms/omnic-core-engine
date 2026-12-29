@@ -1,7 +1,7 @@
 # 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine) `v5.2.0-test`
 
 > **测试版（experimental 通道）** · 六包按需懒加载 · 桌面端与手机端默认冷启动 **0 额外模块请求** · 零 `fetch`/`XHR` 劫持 · 零 `eval()` · 零 `setInterval` 劫持
-> 模块哈希：`panel=03cf5ca9` · `ui-fold=b4a5da82` · `hazard=f7086aa7` · `diag=17e5b8a1` · `event-gate=f15688d1`
+> 模块哈希：`panel=b9ae2f60` · `ui-fold=b4a5da82` · `hazard=f7086aa7` · `diag=17e5b8a1` · `event-gate=f15688d1`
 
 ## 分层目录 (`dist/`)
 
@@ -11,7 +11,7 @@ dist/
 ├── releases.json             # 通道与回退快照清单
 ├── engine/
 │   ├── runtime.min.js        # 核心运行时 (478.0 KB)
-│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · 03cf5ca9 (350.8 KB)
+│   ├── panel.min.js          # 控制台 + 体检条 + 三段式 X 光 UI (按需) · b9ae2f60 (348.6 KB)
 │   ├── ui-fold.min.js        # 折叠三件套 / 搜索 / 扩展 UX 护盾 (按需) · b4a5da82 (199.5 KB)
 │   ├── hazard.min.js         # 极危舱 / 静态模糊 / 精准脱壳 / 管线可选加速 (按需) · f7086aa7 (234.4 KB)
 │   ├── diag.min.js           # 黑匣子 / X 光瘦身与直接清理 / 切房抓捕器 (按需) · 17e5b8a1 (405.5 KB)
@@ -24,7 +24,7 @@ dist/
 │   ├── edit-scroll.min.js    # 编辑楼层防跳守卫 (按需激活、零闲置监听) (22.3 KB)
 │   ├── string-intern.min.js  # 长聊内存去重 (按需) (25.1 KB)
 │   ├── companion.min.js      # 插件协同四开关 (按需，检到对应插件才显示) (19.3 KB)
-├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (35.8 KB)
+├── theme/modal-css.min.js    # 双形态面板样式（首开注入后常驻，0 :has()） (38.9 KB)
 ├── settings/                 # 版本通道元数据
 └── versions/                 # 自包含离线回退快照（v5.0.3 + v4.2.5，零外部依赖）
 ```
@@ -41,6 +41,9 @@ dist/
    - 基于 `main`（`v5.1.0`）递进至 `v5.2.0-test`，同步 `stable` 回退槽与离线快照为 `v5.0.3` + `v4.2.5`（移除旧 `v3.8.4`/`v4.2.3`）。
    - 修复插件协同冷启动误清空已保存开关、`APP_READY` 前过早冻结检测缓存、`uninstall` 未重置缓存与 `Wt(e)` 指纹缺漏。
    - 修复智绘姬切聊/重扫未回收离屏 `<img>` 引用、Markdown `###` 误触发停摆提示，并排除 `.fa-spin/.fa-pulse` 保留加载转圈动画。
+4. **控制台排版与双形态美化修复**：
+   - 修复内存区「长聊内存去重」前后字面量 `\n` 与 `n` 漏渲染，修复移动端 `<style>` 未闭合括号及 `padding` 冲破 1.5px 金属外框的 bug。
+   - 统一 `strInternPair` 为「实验」胶囊徽章，精简多条超长描述至 2 行内，修复白日模式 X 光蓝/紫/青标签对比度，并升级顶栏副标题、开关锁定态、卡片层次及「离屏卸载距离」星轨刻度按钮（0 `:has()` / 0 `backdrop-filter`）。
 
 ## `v5.0.13-test` 重点变化（测试版）
 
