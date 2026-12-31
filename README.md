@@ -1,6 +1,6 @@
 # 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine)
 
-> 当前版本：**`v6.6.2-test`**（`experimental` 实验版 · `lab` 分支 · **标准语法压缩构建版（零混淆）** · 45 文件 / 34 引擎模块 / 2 回退快照）
+> 当前版本：**`v6.6.6`**（`experimental` 实验版 · `lab` 分支 · **标准语法压缩构建版（零混淆）** · 45 文件 / 34 引擎模块 / 2 回退快照）
 > 兼容环境：SillyTavern（经典 ST / 云酒馆）、TauriTavern（老版 TT 与 TT 2.5+）
 
 ## 目录结构（`dist/engine/` 共 34 模块）
@@ -54,13 +54,13 @@ omnic-core-engine/
 
 | 模块 | 文件 | Hash |
 |---|---|---|
-| `diag` | `dist/engine/diag.min.js` | `57fa0da5` |
-| `uifold` | `dist/engine/ui-fold.min.js` | `d2799052` |
-| `hazard` | `dist/engine/hazard.min.js` | `185452a1` |
-| `eg` | `dist/engine/event-gate.min.js` | `f3fe7d38` |
-| `panel` | `dist/engine/panel.min.js` | `619ec519` |
+| `diag` | `dist/engine/diag.min.js` | `f04e6ff2` |
+| `uifold` | `dist/engine/ui-fold.min.js` | `ac151192` |
+| `hazard` | `dist/engine/hazard.min.js` | `64cffac2` |
+| `eg` | `dist/engine/event-gate.min.js` | `0e4a6286` |
+| `panel` | `dist/engine/panel.min.js` | `c63e4a59` |
 
-## 本版重点（v6.6.2-test 实验版）
+## 本版重点（v6.6.6 实验版）
 
 - **标准语法压缩构建版（零混淆）**：使用 `esbuild` AST 级压缩与去注释。
 - **离屏前端卡预算保活（`iframe-budget.min.js`）**：预算内原地保活（手机 7 / 桌面 16 槽），超预算按优先级脱水并留等高占位（满槽显示「点击恢复前端卡」），`blob:` 异步预缓存源码，单槽冷恢复不派发 `MESSAGE_UPDATED`；遇 TT 原生虚拟化 / ER / 超频 / 轻舟 / 砚台(`st-mate`) 休眠 100% 退让，并排除 `.stm-*` 小游戏浮窗 iframe。
@@ -74,4 +74,4 @@ omnic-core-engine/
 
 ## 更新日志
 
-- **`v6.6.2-test`** (2026-12-31)：v6.6.2-test 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 参考 TT Canary 2b17c96/cd11b4c/6bdbcf2 演进 + 7 家生态复检）：①新增懒加载离屏前端卡预算托管模块（iframe-budget.min.js）：预算内原地保活绝不移动 DOM（手机 7 / 桌面 16 槽），超预算按「可见 > 近期交互 > 最近入视口」脱水并留等高占位（滚回且满槽显示昼夜适配「点击恢复前端卡」按钮），首次发现 blob: 异步预缓存源码（4s 超时/2MB 上限/非 ready 绝不脱水），单槽冷恢复不派发 MESSAGE_UPDATED，兼容酒馆助手（.TH-render）与小白 X（.xiaobaix-iframe-wrapper）；遇 TT 原生虚拟化、TT ER（embedded_runtime_profile!=='off' 或 data-tt-runtime-slot-id）、超频、轻舟、砚台(st-mate) 休眠时 100% 退让，并排除 .stm-* 小游戏浮窗 iframe（适配 st-mate v1.1.48）；②Canary 12.26 贴底窗口护盾：CHAT_CHANGED / MESSAGE_DELETED 后 1.2s 内跳过历史图片 DOM 改写与深卸载；③实测高度按 mesid 缓存回填占位（400 上限，宽度变化 >20px 自动失效），替代纯公式估算；④滚动方向非对称预热（80px 滞回 + 总像素不变的 IO rootMargin 1.5s 冷却切换）；⑤吸收 TT 已移除 Panel Runtime 的有益靶点（保留 DOM 零破坏）：在 runtime/panel/hazard 三端同步对新版 TT 解锁 hiddenPanelCoalesce（仅老版 TT 开启 Panel Runtime 时让权），并为未选中隐藏 API 表单新增纯 CSS content-visibility:hidden 渲染隔离（排除 WebKit）；⑥lab 专属悬浮球口令解锁（更新后首次启动显示可拖拽 🔒 悬浮球，点击弹窗输入社区口令 SHA-256 校验，通过后立刻拉起引擎且本版不再提示）。保留 v5.2.0 + v5.1.0 正式版离线回退快照。
+- **`v6.6.6`** (2026-12-31)：v6.6.6 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 参考 TT Canary 2b17c96/cd11b4c/6bdbcf2 演进 + 7 家生态复检）：①新增懒加载离屏前端卡预算托管模块（iframe-budget.min.js）：预算内原地保活绝不移动 DOM（手机 7 / 桌面 16 槽），超预算按「可见 > 近期交互 > 最近入视口」脱水并留等高占位（滚回且满槽显示昼夜适配「点击恢复前端卡」按钮），首次发现 blob: 异步预缓存源码（4s 超时/2MB 上限/非 ready 绝不脱水），单槽冷恢复不派发 MESSAGE_UPDATED，兼容酒馆助手（.TH-render）与小白 X（.xiaobaix-iframe-wrapper）；遇 TT 原生虚拟化、TT ER（embedded_runtime_profile!=='off' 或 data-tt-runtime-slot-id）、超频、轻舟、砚台(st-mate) 休眠时 100% 退让，并排除 .stm-* 小游戏浮窗 iframe（适配 st-mate v1.1.48）；②Canary 12.26 贴底窗口护盾：CHAT_CHANGED / MESSAGE_DELETED 后 1.2s 内跳过历史图片 DOM 改写与深卸载；③实测高度按 mesid 缓存回填占位（400 上限，宽度变化 >20px 自动失效），替代纯公式估算；④滚动方向非对称预热（80px 滞回 + 总像素不变的 IO rootMargin 1.5s 冷却切换）；⑤吸收 TT 已移除 Panel Runtime 的有益靶点（保留 DOM 零破坏）：在 runtime/panel/hazard 三端同步对新版 TT 解锁 hiddenPanelCoalesce（仅老版 TT 开启 Panel Runtime 时让权），并为未选中隐藏 API 表单新增纯 CSS content-visibility:hidden 渲染隔离（排除 WebKit）；⑥lab 专属悬浮球口令解锁（更新后首次启动显示可拖拽 🔒 悬浮球，点击弹窗输入社区口令 SHA-256 校验，通过后立刻拉起引擎且本版不再提示）；⑦借鉴 Luker v2.11 纯前端优化（0 全局子树观察器）：切预设隐藏正则面板延迟刷新 + 正则编辑器 markdownOnly/promptOnly 同开预警、世界书关闭抽屉纯 CSS 隔离（避让 WorldbookEnhance/鸡尾酒）、灯箱关闭异步释放位图（仅 body childList）、genDoneReplyTop 补齐切 swipe 回顶、超宽代码块单块自动换行切换按钮。保留 v5.2.0 + v5.1.0 正式版离线回退快照。
