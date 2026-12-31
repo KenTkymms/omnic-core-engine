@@ -55,10 +55,10 @@ omnic-core-engine/
 | 模块 | 文件 | Hash |
 |---|---|---|
 | `diag` | `dist/engine/diag.min.js` | `f04e6ff2` |
-| `uifold` | `dist/engine/ui-fold.min.js` | `ac151192` |
+| `uifold` | `dist/engine/ui-fold.min.js` | `16a82c61` |
 | `hazard` | `dist/engine/hazard.min.js` | `64cffac2` |
 | `eg` | `dist/engine/event-gate.min.js` | `0e4a6286` |
-| `panel` | `dist/engine/panel.min.js` | `c63e4a59` |
+| `panel` | `dist/engine/panel.min.js` | `38f37e32` |
 
 ## 本版重点（v6.6.6 实验版）
 
@@ -74,4 +74,4 @@ omnic-core-engine/
 
 ## 更新日志
 
-- **`v6.6.6`** (2026-12-31)：v6.6.6 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 参考 TT Canary 2b17c96/cd11b4c/6bdbcf2 演进 + 7 家生态复检）：①新增懒加载离屏前端卡预算托管模块（iframe-budget.min.js）：预算内原地保活绝不移动 DOM（手机 7 / 桌面 16 槽），超预算按「可见 > 近期交互 > 最近入视口」脱水并留等高占位（滚回且满槽显示昼夜适配「点击恢复前端卡」按钮），首次发现 blob: 异步预缓存源码（4s 超时/2MB 上限/非 ready 绝不脱水），单槽冷恢复不派发 MESSAGE_UPDATED，兼容酒馆助手（.TH-render）与小白 X（.xiaobaix-iframe-wrapper）；遇 TT 原生虚拟化、TT ER（embedded_runtime_profile!=='off' 或 data-tt-runtime-slot-id）、超频、轻舟、砚台(st-mate) 休眠时 100% 退让，并排除 .stm-* 小游戏浮窗 iframe（适配 st-mate v1.1.48）；②Canary 12.26 贴底窗口护盾：CHAT_CHANGED / MESSAGE_DELETED 后 1.2s 内跳过历史图片 DOM 改写与深卸载；③实测高度按 mesid 缓存回填占位（400 上限，宽度变化 >20px 自动失效），替代纯公式估算；④滚动方向非对称预热（80px 滞回 + 总像素不变的 IO rootMargin 1.5s 冷却切换）；⑤吸收 TT 已移除 Panel Runtime 的有益靶点（保留 DOM 零破坏）：在 runtime/panel/hazard 三端同步对新版 TT 解锁 hiddenPanelCoalesce（仅老版 TT 开启 Panel Runtime 时让权），并为未选中隐藏 API 表单新增纯 CSS content-visibility:hidden 渲染隔离（排除 WebKit）；⑥lab 专属悬浮球口令解锁（更新后首次启动显示可拖拽 🔒 悬浮球，点击弹窗输入社区口令 SHA-256 校验，通过后立刻拉起引擎且本版不再提示）；⑦借鉴 Luker v2.11 纯前端优化（0 全局子树观察器）：切预设隐藏正则面板延迟刷新 + 正则编辑器 markdownOnly/promptOnly 同开预警、世界书关闭抽屉纯 CSS 隔离（避让 WorldbookEnhance/鸡尾酒）、灯箱关闭异步释放位图（仅 body childList）、genDoneReplyTop 补齐切 swipe 回顶、超宽代码块单块自动换行切换按钮。保留 v5.2.0 + v5.1.0 正式版离线回退快照。
+- **`v6.6.6`** (2027-01-01)：v6.6.6 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 0入侵底座升级与审计收口）：①核心基座升级（0入侵，TT 虚拟化/外部优化自动让权）：施密特双层迟滞（休眠唤醒与入睡保留 2 楼迟滞带，滚动方向变更同步刷新签名，消除临界区反复抖动）、后台标签页 250ms 降频与尾回调排期、固定 4ms 稳定切片预算（无任务零空转 rAF）、实测高度按 mesid 缓存回填占位（关闭预热或楼层失效时一并清理）；②清理潜在侵入与多余开销：移除灯箱 blob: URL 吊销与第三方插件选择器监听、移除隐藏 API 表单无效 CSS、移除与浏览器原生 overflow-anchor 叠加的反向滚动补偿；③体验区打磨与补全：inputDraftGuard 新增流式断线半截回复防丢抢救（流式仅驻留内存，4s 节流/切后台/断流写单键，过滤 quiet 后台静默生成，昼夜主题适配与安全区避让，检测 VeridisTavern 实时运行态精准退让并在面板标注状态）；presetEntryGroups 分组菜单新增整组开关并记忆组内原有启用态（按帧分片点选防卡顿）；超宽代码块自动换行按钮读写分离并补齐卸载清理；genDoneReplyTop 仅在刚结束生成 4s 内响应切 swipe，不打断手动翻卡；④lab 专属 🔒 悬浮球口令解锁（SHA-256 校验，16px 防 iOS 放大、去毛玻璃并适配昼夜主题、放行 ?omnic_ver= 紧急回滚、按 6.6 系列记忆解锁、卸载清理定时器与未决 Promise），保留 v5.2.0 + v5.1.0 正式版离线回退快照。
