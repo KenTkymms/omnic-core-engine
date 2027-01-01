@@ -1,16 +1,16 @@
 {
-  "version": "6.7.0",
+  "version": "6.7.1",
   "channel": "stable",
-  "latest": "6.7.0",
+  "latest": "6.7.1",
   "updatedAt": "2027-01-01",
   "experimental": [],
   "stable": [
     {
-      "version": "6.7.0",
+      "version": "6.7.1",
       "date": "2027-01-01",
       "channel": "stable",
       "file": "./engine/runtime.min.js",
-      "note": "v6.7.0 正式版（main 分支 · 标准语法压缩构建版（零混淆） · 无口令）：①【修复】清理确认签名自相矛盾 bug——diag.min.js 的 Ot() 移除非破坏性备份选项 backupReasoning 与 exportMvuSidecar，勾选「备份思维链」后再点「直接清理（不导出）」不再误报签名失效；②【优化】重做 ANIMATED_ORB_VRAM 媒体探测（wn() 与 _scanQuickFindings() 共享 _scanMediaAudit()）——排除 1×1 透明 data:image/gif 占位图、≤2×2 小图、getClientRects() 为空或隐藏的节点及无源/隐藏视频挂件，并细分输出文案（动图悬浮球 / GIF 头像 / 视频挂件 / 页面外围 GIF）；③【合并 v6.6.10 体验与审计升级】全站按钮统一为日/夜双套高光全胶囊风格（border-radius:999px，零 backdrop-filter）并按「主操作 → 辅助/复制/导出 → 清空/危险」重排操作栏；补齐 e21（save-gzip）运行期 ckPlusFetch/rbChatGuard 旁路、diag.min.js RedBird 保护（Hs 与孤儿配置正则）、主页「最近聊天」直达 _wdInFlight 12s 超时解锁与核心基座第 18 项实时状态展示。保留 v6.5.1 + v5.2.0 正式版离线回退快照。"
+      "note": "v6.7.1 正式版（main 分支 · 标准语法 AST 压缩构建版（零混淆、零代码注释） · 无口令）：①【修复】applyInPlace 剥离刷卡防回涨死代码 bug——diag.min.js 移除 reload 判定 ft 中多余的 \"swipes\" in S || \"swipe_id\" in S，改为仅在改动 variables/variables_initialized 或正文 mes（mesChangedFloors > 0 / _mesPatched）时调用 reloadCurrentChat()，纯刷卡/旧思维链清理直接原地走「不重载防回涨」分支，消除背景整页刷新、显著缩短 iOS 清理耗时并避免重载把刚剥离的刷卡槽位补回内存；②【补充修复】同步修复不重载分支的 .swipes-counter 原地更新条件——由 qe > 0 && !(\"swipes\" in t[qe]) 扩至 qe >= 0 && (!(\"swipes\" in t[qe]) || length <= 1)，确保保留 1 个激活槽位的近楼也同步显示 1/1；③【文案对齐】未重载告警文案收窄为「已改动 variables 但未重载聊天」，undoLastClean() 仍保留重载以恢复刷卡控件；④ 完整继承 v6.7.0 全部修复与全胶囊按钮体系（Ot() 确认签名去 backupReasoning/exportMvuSidecar、_scanMediaAudit() 精准动图探测、e21 晚加载旁路、RedBird 保护、主页直达 12s 超时锁与核心基座 18 项）。保留 v6.5.1 + v5.2.0 正式版离线回退快照。"
     },
     {
       "version": "6.5.1",
@@ -29,7 +29,7 @@
   ],
   "ecosystem": [],
   "versions": [
-    "6.7.0",
+    "6.7.1",
     "6.5.1",
     "5.2.0"
   ],
