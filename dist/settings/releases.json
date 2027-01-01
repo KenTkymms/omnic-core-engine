@@ -1,38 +1,38 @@
 {
-  "version": "6.6.8",
+  "version": "6.6.10",
   "channel": "experimental",
-  "latest": "6.6.8",
+  "latest": "6.6.10",
   "updatedAt": "2027-01-01",
   "experimental": [
     {
-      "version": "6.6.8",
+      "version": "6.6.10",
       "date": "2027-01-01",
       "channel": "experimental",
       "file": "./engine/runtime.min.js",
-      "note": "v6.6.8 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 紧急修复 v6.6.7 全量审计 6 项问题）：①【P0 致命】修复 iPhone/iPad 打开「引擎」页白屏崩溃（panel.min.js renderPanel 内误把环境字符串 fe 当 _fmtStatus 调用），并区分 TT 虚拟化/沙盒接管文案；②【P0 热路径卡顿】修复 ui-fold.min.js _isEditing(doc) 置于 readPosMemory.onScroll 250ms 节流前与 scrollDismissKeyboard touchstart 焦点检查前导致每帧全文档扫描的问题，内部改为 O(1) activeElement/body.tt-mobile-editing 短路 + 200ms 缓存 + #chat 局部 querySelector，并为 _srToken 非字符串兜底读取补 400ms 节流；③【P1】修复切入「遥测」页误调重型 buildExportReport()（含全页 auditCss）导致的卡顿，新增零样式表扫描的轻量 scanQuickFindings()，并解除 _sampleRafBurst() 被飞行记录仪开关 (!en) 拦死的限制；④【P1】修复 iframe-budget.min.js 切后台 syncHibernateOffscreen() 把 visible===null 未探测卡片误脱水的问题（改为严格 visible===false），补齐 TT 编辑框选择器（#curEditTextarea/.tt-codemirror-editor/.mes.is-editing），并在回前台时触发 reconcile()；⑤【P2】放开 iOS 防刷新护盾纯光栅减负规则（backdrop-filter/shadow/filter/will-change）对 TT 虚拟化历史楼层的兼容，_checkIosRescueBanner() 补齐跨房间 key 校验防止串房提示，fm() 中 hasTtNativeLazyMedia 联动 ttPanelRuntimeRemoved 兜底无 version 字符串的 Canary 12/27+。保留 v5.2.0 + v5.1.0 正式版离线回退快照（与 cf4ee29 字节一致）。"
+      "note": "v6.6.10 实验版（lab 分支 · 全量胶囊按钮统一 + 审计修复 + 标准语法压缩构建版（零混淆））：①【按钮系统全面统一】参考象牙白高光胶囊风格，重构 modal-css.min.js 统一全胶囊按钮体系（border-radius:999px、日/夜双套渐变斜角与顶缘高光、零 backdrop-filter），新增 .is-icon / .is-full / .is-dashed / .is-card / .is-card-row / .omnic-btn-grid-diag，同步将 tabs、probe-tabs、xray-seg、entry-pill、orbit-chip、xray-pill 统一为圆润胶囊风格，移除 panel.min.js 4 处内联 <style> 冲突高度覆盖与全部 69 处按钮内联样式硬编码；②【按钮排序合理化】全站统一为「主操作 → 辅助/复制/导出 → 清空/危险操作」逻辑顺序（探测中心 DOM/切房/后台刷新、聊天体积透视头部与主操作栏、诊断日志三栏网格、孤儿扫描与安全回收站、本地存储占用独立操作行、版本切换检查更新主次）；③【核心审计修复】save-gzip.min.js（e21）补齐运行期 ckPlusFetch / rbChatGuard 双处旁路防护；diag.min.js Hs 与扩展配置保护正则补齐 RedBird（rbt/redbird）保护；runtime.min.js 主页「最近聊天」直达 _wdInFlight 增设 12s 超时解锁与 token 守卫防卡死；panel.min.js 核心基座清单补齐第 18 项「主页『最近聊天』直达」实时状态展示。保留 lab 口令门禁与 v6.5.1 + v5.2.0 正式版离线回退快照。"
     }
   ],
   "stable": [
+    {
+      "version": "6.5.1",
+      "date": "2026-12-31",
+      "channel": "stable",
+      "file": "./versions/v6.5.1.min.js",
+      "note": "v6.5.1 正式版（零入侵热路径回调 + 标准 AST 压缩 · 自包含离线回退快照）"
+    },
     {
       "version": "5.2.0",
       "date": "2026-12-30",
       "channel": "stable",
       "file": "./versions/v5.2.0.min.js",
       "note": "v5.2.0 正式版（iOS/WebKit 旁路 + 27 项审计修复 · 自包含离线回退快照）"
-    },
-    {
-      "version": "5.1.0",
-      "date": "2026-12-29",
-      "channel": "stable",
-      "file": "./versions/v5.1.0.min.js",
-      "note": "v5.1.0 正式版（功能注册表内核 + 误删撤销 + 预设分组 + 零闲置监听编辑防跳 · 自包含离线回退快照）"
     }
   ],
   "ecosystem": [],
   "versions": [
-    "6.6.8",
-    "5.2.0",
-    "5.1.0"
+    "6.6.10",
+    "6.5.1",
+    "5.2.0"
   ],
   "fileBase": "dist/"
 }
