@@ -1,6 +1,6 @@
 # 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine)
 
-> 当前版本：**`v6.6.7`**（`experimental` 实验版 · `lab` 分支 · **标准语法压缩构建版（零混淆）** · 45 文件 / 34 引擎模块 / 2 回退快照）
+> 当前版本：**`v6.6.8`**（`experimental` 实验版 · `lab` 分支 · **未压缩私有源码（开发留档）** · 45 文件 / 34 引擎模块 / 2 回退快照）
 > 兼容环境：SillyTavern（经典 ST / 云酒馆）、TauriTavern（v2.5.1 / Canary 2026.12.30 / WebHost `web.zip` · Android / iOS / iPadOS / OHOS / Windows / macOS / Linux）
 
 ## 目录结构（`dist/engine/` 共 34 模块）
@@ -15,7 +15,7 @@ omnic-core-engine/
 │   ├── char-debounce.min.js (5.3 KB)
 │   ├── companion.min.js (9.5 KB)
 │   ├── delete-undo.min.js (19.2 KB)
-│   ├── diag.min.js (277.5 KB)
+│   ├── diag.min.js (279.5 KB)
 │   ├── eco-store.min.js (5.1 KB)
 │   ├── edit-scroll.min.js (8.4 KB)
 │   ├── event-gate.min.js (40.5 KB)
@@ -26,47 +26,48 @@ omnic-core-engine/
 │   ├── gen-sound.min.js (6.6 KB)
 │   ├── hazard.min.js (112.1 KB)
 │   ├── hidden-floor.min.js (32.5 KB)
-│   ├── iframe-budget.min.js (13.5 KB)
+│   ├── iframe-budget.min.js (13.6 KB)
 │   ├── iframe-height-coalescer.min.js (6.5 KB)
 │   ├── image-downscale.min.js (5.9 KB)
 │   ├── legacy-host-accel.min.js (3.0 KB)
-│   ├── panel.min.js (323.3 KB)
+│   ├── panel.min.js (324.2 KB)
 │   ├── plugin-scheduler.min.js (5.3 KB)
 │   ├── preset-groups.min.js (37.8 KB)
 │   ├── reasoning-regex-gate.min.js (10.0 KB)
 │   ├── regex-panel-opt.min.js (6.9 KB)
 │   ├── registry.min.js (25.5 KB)
-│   ├── runtime.min.js (331.0 KB)
+│   ├── runtime.min.js (331.2 KB)
 │   ├── save-coalesce.min.js (7.2 KB)
 │   ├── save-gzip.min.js (4.0 KB)
 │   ├── stream-takeover.min.js (16.1 KB)
 │   ├── string-intern.min.js (9.2 KB)
 │   ├── theme-css-guard.min.js (7.0 KB)
-│   ├── ui-fold.min.js (131.4 KB)
+│   ├── ui-fold.min.js (131.8 KB)
 │   ├── worldinfo-save-guard.min.js (6.0 KB)
 │   └── worldinfo-scan-cache.min.js (7.2 KB)
-└── dist/versions/ (2 槽正式版离线回退快照 · 未改动)
-    ├── v5.1.0.min.js (1202.7 KB)
-    └── v5.2.0.min.js (1240.4 KB)
+└── dist/versions/ (2 槽正式版离线回退快照 · 与 cf4ee29 字节一致)
+    ├── v5.1.0.min.js (1201.8 KB)
+    └── v5.2.0.min.js (1239.5 KB)
 ```
 
 ## 运行时完整性校验（SHA-256 前 8 位）
 
 | 模块 | 文件 | Hash |
 |---|---|---|
-| `diag` | `dist/engine/diag.min.js` | `47feec61` |
-| `uifold` | `dist/engine/ui-fold.min.js` | `7e5c5f7d` |
-| `hazard` | `dist/engine/hazard.min.js` | `a306bce6` |
-| `eg` | `dist/engine/event-gate.min.js` | `95189996` |
-| `panel` | `dist/engine/panel.min.js` | `d989470a` |
+| `diag` | `dist/engine/diag.min.js` | `2865b538` |
+| `uifold` | `dist/engine/ui-fold.min.js` | `019da299` |
+| `hazard` | `dist/engine/hazard.min.js` | `0324defb` |
+| `eg` | `dist/engine/event-gate.min.js` | `198e0f37` |
+| `panel` | `dist/engine/panel.min.js` | `2e49738c` |
 
-## 本版重点（v6.6.7 实验版）
+## 本版重点（v6.6.8 实验版）
 
 - **标准语法压缩构建版（零混淆）**：使用 `esbuild` AST 级压缩与去注释。
-- **P0 直接清理防崩闭环**：严格 `directNoBackup` 零备份 / 零 Blob / 零思维链下载；低内存分块构建跳过 `structuredClone` 与内存撤回栈；移动端 60 楼让帧、iOS 8s `revokeObjectURL`。
-- **P0 孤儿扫描与 iPhonie 护盾**：全量保护 `iphonie` / `st-iphonie-sync:*`；驼峰/短横线/下划线归一化消除 `stTtsDialogue`、`bakemonoMemory` 误报；补齐 `styleSheets` / `extensionManifests` 与深度 4 DOM 探针。
-- **iOS / iPadOS 防刷新专属护盾**：仅 iOS 显示独立卡片，默认联动离屏大图释放与滚屏防黑块护盾；切后台同步瘦身闭合抽屉图片与前端卡（iPhone 3 / iPad 4 槽）；单键草稿防刷新自救横幅。
-- **多端兼容与零侵入增强**：TT `WebHost` (`web.zip`) 识别、OHOS 无原生后台服务保留静音保活、Canary 12/26+ 原生图片懒加载自动退让、`ttPanelRuntimeRemoved` 阈值对齐 `20261227`、3 个只读 TT Agent 工具单例幂等注册；WebKit 流式弱网感知（18s 首字 / 22s 断流）；编辑态浮层静音；聊天体积 X 光「📋 复制给 AI」脱敏报告；样式表路径点按展开；VRAM / 旧 Agent / iOS ER 智能体检建议。
+- **P0 修复 iOS 引擎页白屏崩溃**：移除 `panel.min.js` 中误将字符串 `fe` 当函数调用的 Bug，并同步 TT 原生托管提示文案。
+- **P0 修复滚屏/触屏热路径卡顿**：`ui-fold.min.js` 中 `_isEditing` 改为 O(1) 短路 + 200ms 缓存 + `#chat` 局部单节点探测，移入 `onScroll` 250ms 节流与 `scrollDismissKeyboard` 焦点判定之后；`_srToken` 非字符串兜底读取补 400ms 节流。
+- **P1 遥测切页零卡顿 + WebKit 按需采样**：新增轻量 `scanQuickFindings()` 替代切页重扫 `buildExportReport()`；`sampleRafBurst()` 解除 `!en` 限制，默认关闭飞行记录仪时也能完成按需帧采样。
+- **P1 `iframe-budget` 后台护盾修正**：`syncHibernateOffscreen()` 严格仅脱水 `visible === false` 卡片，补齐 TT 编辑选择器，回前台自动 `reconcile()`。
+- **P2 细节收口**：iOS 防刷新纯光栅减负兼容 TT 虚拟化、iOS 草稿自救横幅核对聊天 Key、`hasTtNativeLazyMedia` 联动 `ttPanelRuntimeRemoved` 兜底无版本号 Canary。
 
 ## 历史回退快照
 
@@ -75,4 +76,4 @@ omnic-core-engine/
 
 ## 更新日志
 
-- **`v6.6.7`** (2027-01-01)：v6.6.7 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 对齐 TauriTavern v2.5.1 & Canary 2026.12.30 & WebHost 多端全覆盖 + Checklist 10 项全量落地）：①【P0】直接清理防崩闭环（strict directNoBackup 零备份/零 Blob/零思维链下载、低内存分块构建跳过 structuredClone 与内存撤回栈、移动端 60 楼让帧、iOS 8s revokeObjectURL）；②【P0】iPhonie 全量保护与孤儿扫描驼峰/短横线/下划线归一化（修复 stTtsDialogue、bakemonoMemory 等活跃插件误报，补 styleSheets/extensionManifests 与深度 4 探针）；③【P1】iOS / iPhone 防刷新护盾专属卡片（仅 iOS 显示，联动离屏大图释放与滚屏防黑块护盾）、切后台即时同步瘦身与草稿自救横幅、iPad/iPhone 前端卡驻留预算分级（3/4 槽）、WebKit 组合内存代理阈值与按需 rAF 采样 + 硬件估算档位；④【P1】多渠道适配（TauriTavern WebHost web.zip 识别、OHOS 无原生后台服务保留静音保活、Canary 12/26+ 原生图片懒加载自动让权、ttPanelRuntimeRemoved 兼容 20261227+、3 个只读 TT Agent 工具单例幂等注册）；⑤【P1】WebKit 无 Network Information API 时切换零劫持流式弱网感知（首字 18s / 断流 22s 软提醒），编辑态全面静音浮层（tripleTapEdit/草稿恢复/键盘收起/续读胶囊）；⑥【P2】聊天体积 X 光「📋 复制给 AI」脱敏报告（含 Top 10 楼层）、样式表路径点按展开、动图悬浮球/高清原图/旧 Agent 残留/iOS ER 高卡数智能体检建议。保留 v5.2.0 + v5.1.0 正式版离线回退快照。
+- **`v6.6.8`** (2027-01-01)：v6.6.8 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 紧急修复 v6.6.7 全量审计 6 项问题）：①【P0 致命】修复 iPhone/iPad 打开「引擎」页白屏崩溃（panel.min.js renderPanel 内误把环境字符串 fe 当 _fmtStatus 调用），并区分 TT 虚拟化/沙盒接管文案；②【P0 热路径卡顿】修复 ui-fold.min.js _isEditing(doc) 置于 readPosMemory.onScroll 250ms 节流前与 scrollDismissKeyboard touchstart 焦点检查前导致每帧全文档扫描的问题，内部改为 O(1) activeElement/body.tt-mobile-editing 短路 + 200ms 缓存 + #chat 局部 querySelector，并为 _srToken 非字符串兜底读取补 400ms 节流；③【P1】修复切入「遥测」页误调重型 buildExportReport()（含全页 auditCss）导致的卡顿，新增零样式表扫描的轻量 scanQuickFindings()，并解除 _sampleRafBurst() 被飞行记录仪开关 (!en) 拦死的限制；④【P1】修复 iframe-budget.min.js 切后台 syncHibernateOffscreen() 把 visible===null 未探测卡片误脱水的问题（改为严格 visible===false），补齐 TT 编辑框选择器（#curEditTextarea/.tt-codemirror-editor/.mes.is-editing），并在回前台时触发 reconcile()；⑤【P2】放开 iOS 防刷新护盾纯光栅减负规则（backdrop-filter/shadow/filter/will-change）对 TT 虚拟化历史楼层的兼容，_checkIosRescueBanner() 补齐跨房间 key 校验防止串房提示，fm() 中 hasTtNativeLazyMedia 联动 ttPanelRuntimeRemoved 兜底无 version 字符串的 Canary 12/27+。保留 v5.2.0 + v5.1.0 正式版离线回退快照（与 cf4ee29 字节一致）。
