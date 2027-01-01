@@ -1,15 +1,15 @@
 {
-  "version": "6.6.6",
+  "version": "6.6.7",
   "channel": "experimental",
-  "latest": "6.6.6",
+  "latest": "6.6.7",
   "updatedAt": "2027-01-01",
   "experimental": [
     {
-      "version": "6.6.6",
+      "version": "6.6.7",
       "date": "2027-01-01",
       "channel": "experimental",
       "file": "./engine/runtime.min.js",
-      "note": "v6.6.6 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 0入侵底座升级与审计收口）：①核心基座升级（0入侵，TT 虚拟化/外部优化自动让权）：施密特双层迟滞（休眠唤醒与入睡保留 2 楼迟滞带，滚动方向变更同步刷新签名，消除临界区反复抖动）、后台标签页 250ms 降频与尾回调排期、固定 4ms 稳定切片预算（无任务零空转 rAF）、实测高度按 mesid 缓存回填占位（关闭预热或楼层失效时一并清理）；②清理潜在侵入与多余开销：移除灯箱 blob: URL 吊销与第三方插件选择器监听、移除隐藏 API 表单无效 CSS、移除与浏览器原生 overflow-anchor 叠加的反向滚动补偿；③体验区打磨与补全：inputDraftGuard 新增流式断线半截回复防丢抢救（流式仅驻留内存，4s 节流/切后台/断流写单键，过滤 quiet 后台静默生成，昼夜主题适配与安全区避让，检测 VeridisTavern 实时运行态精准退让并在面板标注状态）；presetEntryGroups 分组菜单新增整组开关并记忆组内原有启用态（按帧分片点选防卡顿）；超宽代码块自动换行按钮读写分离并补齐卸载清理；genDoneReplyTop 仅在刚结束生成 4s 内响应切 swipe，不打断手动翻卡；④lab 专属 🔒 悬浮球口令解锁（SHA-256 校验，16px 防 iOS 放大、去毛玻璃并适配昼夜主题、放行 ?omnic_ver= 紧急回滚、按 6.6 系列记忆解锁、卸载清理定时器与未决 Promise），保留 v5.2.0 + v5.1.0 正式版离线回退快照。"
+      "note": "v6.6.7 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 对齐 TauriTavern v2.5.1 & Canary 2026.12.30 & WebHost 多端全覆盖 + Checklist 10 项全量落地）：①【P0】直接清理防崩闭环（strict directNoBackup 零备份/零 Blob/零思维链下载、低内存分块构建跳过 structuredClone 与内存撤回栈、移动端 60 楼让帧、iOS 8s revokeObjectURL）；②【P0】iPhonie 全量保护与孤儿扫描驼峰/短横线/下划线归一化（修复 stTtsDialogue、bakemonoMemory 等活跃插件误报，补 styleSheets/extensionManifests 与深度 4 探针）；③【P1】iOS / iPhone 防刷新护盾专属卡片（仅 iOS 显示，联动离屏大图释放与滚屏防黑块护盾）、切后台即时同步瘦身与草稿自救横幅、iPad/iPhone 前端卡驻留预算分级（3/4 槽）、WebKit 组合内存代理阈值与按需 rAF 采样 + 硬件估算档位；④【P1】多渠道适配（TauriTavern WebHost web.zip 识别、OHOS 无原生后台服务保留静音保活、Canary 12/26+ 原生图片懒加载自动让权、ttPanelRuntimeRemoved 兼容 20261227+、3 个只读 TT Agent 工具单例幂等注册）；⑤【P1】WebKit 无 Network Information API 时切换零劫持流式弱网感知（首字 18s / 断流 22s 软提醒），编辑态全面静音浮层（tripleTapEdit/草稿恢复/键盘收起/续读胶囊）；⑥【P2】聊天体积 X 光「📋 复制给 AI」脱敏报告（含 Top 10 楼层）、样式表路径点按展开、动图悬浮球/高清原图/旧 Agent 残留/iOS ER 高卡数智能体检建议。保留 v5.2.0 + v5.1.0 正式版离线回退快照。"
     }
   ],
   "stable": [
@@ -30,7 +30,7 @@
   ],
   "ecosystem": [],
   "versions": [
-    "6.6.6",
+    "6.6.7",
     "5.2.0",
     "5.1.0"
   ],

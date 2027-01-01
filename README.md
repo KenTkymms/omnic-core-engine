@@ -1,7 +1,7 @@
 # 智械核芯 · 星仪重铸引擎 (Chrono Astrolabe Engine)
 
-> 当前版本：**`v6.6.6`**（`experimental` 实验版 · `lab` 分支 · **标准语法压缩构建版（零混淆）** · 45 文件 / 34 引擎模块 / 2 回退快照）
-> 兼容环境：SillyTavern（经典 ST / 云酒馆）、TauriTavern（老版 TT 与 TT 2.5+）
+> 当前版本：**`v6.6.7`**（`experimental` 实验版 · `lab` 分支 · **标准语法压缩构建版（零混淆）** · 45 文件 / 34 引擎模块 / 2 回退快照）
+> 兼容环境：SillyTavern（经典 ST / 云酒馆）、TauriTavern（v2.5.1 / Canary 2026.12.30 / WebHost `web.zip` · Android / iOS / iPadOS / OHOS / Windows / macOS / Linux）
 
 ## 目录结构（`dist/engine/` 共 34 模块）
 
@@ -9,63 +9,64 @@
 omnic-core-engine/
 ├── manifest.json (0.4 KB)
 ├── dist/
-│   ├── core.min.js (34.7 KB)
-│   ├── releases.json (2.2 KB)
+│   ├── core.min.js (42.2 KB)
+│   ├── releases.json (2.5 KB)
 │   ├── cdn-cache-breaker.min.js (8.5 KB)
 │   ├── char-debounce.min.js (5.3 KB)
 │   ├── companion.min.js (9.5 KB)
 │   ├── delete-undo.min.js (19.2 KB)
-│   ├── diag.min.js (265.6 KB)
+│   ├── diag.min.js (277.5 KB)
 │   ├── eco-store.min.js (5.1 KB)
 │   ├── edit-scroll.min.js (8.4 KB)
-│   ├── event-gate.min.js (40.6 KB)
+│   ├── event-gate.min.js (40.5 KB)
 │   ├── extreme-peers.min.js (9.7 KB)
-│   ├── extreme-table.min.js (21.8 KB)
+│   ├── extreme-table.min.js (21.7 KB)
 │   ├── fetch-singleflight.min.js (4.0 KB)
 │   ├── format-block-cache.min.js (8.0 KB)
 │   ├── gen-sound.min.js (6.6 KB)
 │   ├── hazard.min.js (112.1 KB)
 │   ├── hidden-floor.min.js (32.5 KB)
-│   ├── iframe-budget.min.js (13.0 KB)
+│   ├── iframe-budget.min.js (13.5 KB)
 │   ├── iframe-height-coalescer.min.js (6.5 KB)
 │   ├── image-downscale.min.js (5.9 KB)
 │   ├── legacy-host-accel.min.js (3.0 KB)
-│   ├── panel.min.js (315.8 KB)
+│   ├── panel.min.js (323.3 KB)
 │   ├── plugin-scheduler.min.js (5.3 KB)
-│   ├── preset-groups.min.js (36.3 KB)
+│   ├── preset-groups.min.js (37.8 KB)
 │   ├── reasoning-regex-gate.min.js (10.0 KB)
-│   ├── regex-panel-opt.min.js (6.0 KB)
-│   ├── registry.min.js (25.3 KB)
-│   ├── runtime.min.js (318.3 KB)
+│   ├── regex-panel-opt.min.js (6.9 KB)
+│   ├── registry.min.js (25.5 KB)
+│   ├── runtime.min.js (331.0 KB)
 │   ├── save-coalesce.min.js (7.2 KB)
 │   ├── save-gzip.min.js (4.0 KB)
 │   ├── stream-takeover.min.js (16.1 KB)
 │   ├── string-intern.min.js (9.2 KB)
 │   ├── theme-css-guard.min.js (7.0 KB)
-│   ├── ui-fold.min.js (122.8 KB)
+│   ├── ui-fold.min.js (131.4 KB)
 │   ├── worldinfo-save-guard.min.js (6.0 KB)
 │   └── worldinfo-scan-cache.min.js (7.2 KB)
-└── dist/versions/ (2 槽正式版离线回退快照)
-    ├── v5.1.0.min.js (1201.8 KB)
-    └── v5.2.0.min.js (1239.5 KB)
+└── dist/versions/ (2 槽正式版离线回退快照 · 未改动)
+    ├── v5.1.0.min.js (1202.7 KB)
+    └── v5.2.0.min.js (1240.4 KB)
 ```
 
 ## 运行时完整性校验（SHA-256 前 8 位）
 
 | 模块 | 文件 | Hash |
 |---|---|---|
-| `diag` | `dist/engine/diag.min.js` | `f04e6ff2` |
-| `uifold` | `dist/engine/ui-fold.min.js` | `16a82c61` |
-| `hazard` | `dist/engine/hazard.min.js` | `64cffac2` |
-| `eg` | `dist/engine/event-gate.min.js` | `0e4a6286` |
-| `panel` | `dist/engine/panel.min.js` | `38f37e32` |
+| `diag` | `dist/engine/diag.min.js` | `47feec61` |
+| `uifold` | `dist/engine/ui-fold.min.js` | `7e5c5f7d` |
+| `hazard` | `dist/engine/hazard.min.js` | `a306bce6` |
+| `eg` | `dist/engine/event-gate.min.js` | `95189996` |
+| `panel` | `dist/engine/panel.min.js` | `d989470a` |
 
-## 本版重点（v6.6.6 实验版）
+## 本版重点（v6.6.7 实验版）
 
 - **标准语法压缩构建版（零混淆）**：使用 `esbuild` AST 级压缩与去注释。
-- **离屏前端卡预算保活（`iframe-budget.min.js`）**：预算内原地保活（手机 7 / 桌面 16 槽），超预算按优先级脱水并留等高占位（满槽显示「点击恢复前端卡」），`blob:` 异步预缓存源码，单槽冷恢复不派发 `MESSAGE_UPDATED`；遇 TT 原生虚拟化 / ER / 超频 / 轻舟 / 砚台(`st-mate`) 休眠 100% 退让，并排除 `.stm-*` 小游戏浮窗 iframe。
-- **Canary 12.26 贴底窗口护盾**：进房（`CHAT_CHANGED`）与删楼（`MESSAGE_DELETED`）后 1.2s 内跳过历史图片 DOM 改写与深卸载。
-- **实测高度缓存 & 方向非对称预热**：实测 `offsetHeight` 按 `mesid` 缓存回填占位（400 上限，宽度变化 >20px 失效）；滚动方向 80px 滞回动态分配上下预热窗口。
+- **P0 直接清理防崩闭环**：严格 `directNoBackup` 零备份 / 零 Blob / 零思维链下载；低内存分块构建跳过 `structuredClone` 与内存撤回栈；移动端 60 楼让帧、iOS 8s `revokeObjectURL`。
+- **P0 孤儿扫描与 iPhonie 护盾**：全量保护 `iphonie` / `st-iphonie-sync:*`；驼峰/短横线/下划线归一化消除 `stTtsDialogue`、`bakemonoMemory` 误报；补齐 `styleSheets` / `extensionManifests` 与深度 4 DOM 探针。
+- **iOS / iPadOS 防刷新专属护盾**：仅 iOS 显示独立卡片，默认联动离屏大图释放与滚屏防黑块护盾；切后台同步瘦身闭合抽屉图片与前端卡（iPhone 3 / iPad 4 槽）；单键草稿防刷新自救横幅。
+- **多端兼容与零侵入增强**：TT `WebHost` (`web.zip`) 识别、OHOS 无原生后台服务保留静音保活、Canary 12/26+ 原生图片懒加载自动退让、`ttPanelRuntimeRemoved` 阈值对齐 `20261227`、3 个只读 TT Agent 工具单例幂等注册；WebKit 流式弱网感知（18s 首字 / 22s 断流）；编辑态浮层静音；聊天体积 X 光「📋 复制给 AI」脱敏报告；样式表路径点按展开；VRAM / 旧 Agent / iOS ER 智能体检建议。
 
 ## 历史回退快照
 
@@ -74,4 +75,4 @@ omnic-core-engine/
 
 ## 更新日志
 
-- **`v6.6.6`** (2027-01-01)：v6.6.6 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 0入侵底座升级与审计收口）：①核心基座升级（0入侵，TT 虚拟化/外部优化自动让权）：施密特双层迟滞（休眠唤醒与入睡保留 2 楼迟滞带，滚动方向变更同步刷新签名，消除临界区反复抖动）、后台标签页 250ms 降频与尾回调排期、固定 4ms 稳定切片预算（无任务零空转 rAF）、实测高度按 mesid 缓存回填占位（关闭预热或楼层失效时一并清理）；②清理潜在侵入与多余开销：移除灯箱 blob: URL 吊销与第三方插件选择器监听、移除隐藏 API 表单无效 CSS、移除与浏览器原生 overflow-anchor 叠加的反向滚动补偿；③体验区打磨与补全：inputDraftGuard 新增流式断线半截回复防丢抢救（流式仅驻留内存，4s 节流/切后台/断流写单键，过滤 quiet 后台静默生成，昼夜主题适配与安全区避让，检测 VeridisTavern 实时运行态精准退让并在面板标注状态）；presetEntryGroups 分组菜单新增整组开关并记忆组内原有启用态（按帧分片点选防卡顿）；超宽代码块自动换行按钮读写分离并补齐卸载清理；genDoneReplyTop 仅在刚结束生成 4s 内响应切 swipe，不打断手动翻卡；④lab 专属 🔒 悬浮球口令解锁（SHA-256 校验，16px 防 iOS 放大、去毛玻璃并适配昼夜主题、放行 ?omnic_ver= 紧急回滚、按 6.6 系列记忆解锁、卸载清理定时器与未决 Promise），保留 v5.2.0 + v5.1.0 正式版离线回退快照。
+- **`v6.6.7`** (2027-01-01)：v6.6.7 实验版（lab 分支 · 标准语法压缩构建版（零混淆） · 对齐 TauriTavern v2.5.1 & Canary 2026.12.30 & WebHost 多端全覆盖 + Checklist 10 项全量落地）：①【P0】直接清理防崩闭环（strict directNoBackup 零备份/零 Blob/零思维链下载、低内存分块构建跳过 structuredClone 与内存撤回栈、移动端 60 楼让帧、iOS 8s revokeObjectURL）；②【P0】iPhonie 全量保护与孤儿扫描驼峰/短横线/下划线归一化（修复 stTtsDialogue、bakemonoMemory 等活跃插件误报，补 styleSheets/extensionManifests 与深度 4 探针）；③【P1】iOS / iPhone 防刷新护盾专属卡片（仅 iOS 显示，联动离屏大图释放与滚屏防黑块护盾）、切后台即时同步瘦身与草稿自救横幅、iPad/iPhone 前端卡驻留预算分级（3/4 槽）、WebKit 组合内存代理阈值与按需 rAF 采样 + 硬件估算档位；④【P1】多渠道适配（TauriTavern WebHost web.zip 识别、OHOS 无原生后台服务保留静音保活、Canary 12/26+ 原生图片懒加载自动让权、ttPanelRuntimeRemoved 兼容 20261227+、3 个只读 TT Agent 工具单例幂等注册）；⑤【P1】WebKit 无 Network Information API 时切换零劫持流式弱网感知（首字 18s / 断流 22s 软提醒），编辑态全面静音浮层（tripleTapEdit/草稿恢复/键盘收起/续读胶囊）；⑥【P2】聊天体积 X 光「📋 复制给 AI」脱敏报告（含 Top 10 楼层）、样式表路径点按展开、动图悬浮球/高清原图/旧 Agent 残留/iOS ER 高卡数智能体检建议。保留 v5.2.0 + v5.1.0 正式版离线回退快照。
