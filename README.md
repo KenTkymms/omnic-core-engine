@@ -1,31 +1,31 @@
 # 智械核芯 · 星仪引擎（omnic-core-engine）
 
-- 当前版本：**v6.6.10 LAB（experimental）** · 更新日期：2027-01-01
-- 构建形式：**标准语法压缩构建版（零混淆）**（esbuild AST 级压缩，无控制流平坦化 / 无字符串加密）
-- 访问说明：保留 lab 分支口令门禁（`dist/core.min.js`），兼容新老版本 TauriTavern（含 v2.5.1 / Canary）与经典 SillyTavern
+- 当前版本：**v6.7.6 LAB（experimental）** · 更新日期：2027-01-02
+- 构建形式：**标准语法 AST 压缩构建版（零混淆、零代码注释）**（esbuild AST 级压缩，无控制流平坦化 / 无字符串加密）
+- 访问说明：含 `lab` 分支口令门禁（`dist/core.min.js`），基于 v6.7.5 `main` 构建，兼容新老版本 TauriTavern（含 v2.5.1 / Canary）与经典 SillyTavern
 - 离线回退快照：`v6.5.1.min.js`、`v5.2.0.min.js`（`dist/versions/`）
-- 发行包总大小：**4.28 MB**
+- 发行包总大小：**4.32 MB**
 
-## v6.6.10 更新要点
+## v6.7.6 更新要点
 
-v6.6.10 实验版（lab 分支 · 全量胶囊按钮统一 + 审计修复 + 标准语法压缩构建版（零混淆））：①【按钮系统全面统一】参考象牙白高光胶囊风格，重构 modal-css.min.js 统一全胶囊按钮体系（border-radius:999px、日/夜双套渐变斜角与顶缘高光、零 backdrop-filter），新增 .is-icon / .is-full / .is-dashed / .is-card / .is-card-row / .omnic-btn-grid-diag，同步将 tabs、probe-tabs、xray-seg、entry-pill、orbit-chip、xray-pill 统一为圆润胶囊风格，移除 panel.min.js 4 处内联 <style> 冲突高度覆盖与全部 69 处按钮内联样式硬编码；②【按钮排序合理化】全站统一为「主操作 → 辅助/复制/导出 → 清空/危险操作」逻辑顺序（探测中心 DOM/切房/后台刷新、聊天体积透视头部与主操作栏、诊断日志三栏网格、孤儿扫描与安全回收站、本地存储占用独立操作行、版本切换检查更新主次）；③【核心审计修复】save-gzip.min.js（e21）补齐运行期 ckPlusFetch / rbChatGuard 双处旁路防护；diag.min.js Hs 与扩展配置保护正则补齐 RedBird（rbt/redbird）保护；runtime.min.js 主页「最近聊天」直达 _wdInFlight 增设 12s 超时解锁与 token 守卫防卡死；panel.min.js 核心基座清单补齐第 18 项「主页『最近聊天』直达」实时状态展示。保留 lab 口令门禁与 v6.5.1 + v5.2.0 正式版离线回退快照。
+v6.7.6 LAB（experimental 分支 · 基于 v6.7.5 main · 标准语法 AST 压缩构建版（零混淆、零代码注释） · 含口令门禁 · 严格 0 侵入）：①【新手 3 步速通引导（纯懒加载 · 零常驻开销）】完整实现于 dist/engine/panel.min.js，不触碰 runtime.min.js、进酒馆不弹窗挡屏；仅新用户首次打开面板时在「仪表」顶部展开轻量引导卡（已升级老用户、手动调过挡位/开关或存在历史配置键默认折叠不打扰）；顶栏主题切换左侧常驻「?」回看按钮，随时可重开；3 步覆盖「选挡位（18 项核心基座自动生效）」「3 个最实用体验开关（草稿与断流防丢 / 后台音频保活含 TT 双保险与省电无限制备注 / 防误触重生成）」「状态含义与异常自救（绿字 0 / 红字已自动让权 / 中风险 / 一键脱困与 v6.5.1、v5.2.0 离线快照）」，含放大字体提示「行墨喵喵喵不准用」，支持 1/3→2/3→3/3 翻页、不再提示/知道了（写入 omnic-core-tt:guide-seen，已自动豁免孤儿清理且 onClean 可净清）；复用 --om-* 双主题变量与 360px 窄屏适配（零 backdrop-filter）；②【LAB 口令门禁】基于 v6.7.5 main 迁入 lab 分支口令门禁（dist/core.min.js，omnic_dc_auth_ver 校验）；③【完整继承 v6.7.5 全部改进】通知避让与音频保活彻底拆分（TT Android/iOS 手动开启 bgAudioKeepAlive 可与原生后台服务双保险协同，通知继续去重）、MediaStreamDestination 静音无限流 + 16044B WAV 回退 + 3 项保活 bug 修复、pluginTurbo PiP/流媒体豁免、前端卡片防横溢护盾重构、滑屏热路径专项减负与 v6.5.1 + v5.2.0 离线回退快照。
 
 ## 5 个懒加载模块校验哈希（SHA-256 前 8 位）
 
 | 模块 | 文件 | 体积 | SHA-256[:8] |
 |---|---|---|---|
-| `diag` | `dist/engine/diag.min.js` | 280.4 KB | `b6f2ee22` |
-| `uifold` | `dist/engine/ui-fold.min.js` | 132.7 KB | `0151e67c` |
-| `hazard` | `dist/engine/hazard.min.js` | 112.1 KB | `e82a1fec` |
-| `eg` | `dist/engine/event-gate.min.js` | 40.5 KB | `0467e83c` |
-| `panel` | `dist/engine/panel.min.js` | 319.7 KB | `1459c522` |
+| `diag` | `dist/engine/diag.min.js` | 281.6 KB | `c508ffa8` |
+| `uifold` | `dist/engine/ui-fold.min.js` | 135.7 KB | `b25b04af` |
+| `hazard` | `dist/engine/hazard.min.js` | 128.1 KB | `33a15e65` |
+| `eg` | `dist/engine/event-gate.min.js` | 40.5 KB | `c7f5505a` |
+| `panel` | `dist/engine/panel.min.js` | 331.8 KB | `c3c7226b` |
 
 ## 核心产物说明
 
 | 文件 | 体积 | 说明 |
 |---|---|---|
-| `dist/core.min.js` | 42.2 KB | 入口路由与 lab 口令门禁 / 离线回退切换 |
-| `dist/engine/runtime.min.js` | 337.4 KB | 运行时核心与 18 项常驻基座 |
-| `dist/theme/modal-css.min.js` | 54.1 KB | 象牙/黑曜双主题全胶囊按钮样式（CSS AST 压缩，零 backdrop-filter） |
+| `dist/core.min.js` | 42.3 KB | 入口路由与 lab 口令门禁 / 离线回退切换 |
+| `dist/engine/runtime.min.js` | 345.0 KB | 运行时核心与 18 项常驻基座（未混入引导代码） |
+| `dist/theme/modal-css.min.js` | 54.5 KB | 象牙/黑曜双主题全胶囊按钮样式（CSS AST 压缩，零 backdrop-filter） |
 | `dist/versions/v6.5.1.min.js` | 1502.2 KB | 正式版离线回退快照 |
 | `dist/versions/v5.2.0.min.js` | 1239.5 KB | 正式版离线回退快照 |
